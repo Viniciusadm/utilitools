@@ -182,7 +182,7 @@ export default function JsonFormatter() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
             <Label className="text-sm font-medium text-foreground">{copy.indentLabel}</Label>
-            <ToggleGroup
+            <ToggleGroup aria-label={copy.indentLabel}
               type="single"
               value={indent}
               onValueChange={(value) => value && setIndent(value as JsonIndent)}

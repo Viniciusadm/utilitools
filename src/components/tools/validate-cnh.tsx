@@ -171,8 +171,8 @@ export default function ValidateCNH() {
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-5">
         <div className="space-y-2 sm:w-80">
-          <Label className="text-sm font-medium text-foreground">CNH</Label>
-          <Input
+          <Label htmlFor="field-cnh" className="text-sm font-medium text-foreground">CNH</Label>
+          <Input id="field-cnh"
             value={cnh}
             onChange={(e) => { setCnh(e.target.value.replace(/\D/g, "").slice(0, 11)); setIsValid(null); }}
 

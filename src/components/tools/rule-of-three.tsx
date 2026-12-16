@@ -135,21 +135,21 @@ export default function RuleOfThree() {
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.valueA}</Label>
-          <Input type="number" value={a} onChange={(e) => setA(e.target.value)} placeholder={copy.placeholderA} />
+          <Label htmlFor="field-value-a" className="text-sm font-medium text-foreground">{copy.valueA}</Label>
+          <Input id="field-value-a" type="number" value={a} onChange={(e) => setA(e.target.value)} placeholder={copy.placeholderA} />
         </div>
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.valueB}</Label>
-          <Input type="number" value={b} onChange={(e) => setB(e.target.value)} placeholder={copy.placeholderB} />
+          <Label htmlFor="field-value-b" className="text-sm font-medium text-foreground">{copy.valueB}</Label>
+          <Input id="field-value-b" type="number" value={b} onChange={(e) => setB(e.target.value)} placeholder={copy.placeholderB} />
         </div>
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.valueC}</Label>
-          <Input type="number" value={c} onChange={(e) => setC(e.target.value)} placeholder={copy.placeholderC} />
+          <Label htmlFor="field-value-c" className="text-sm font-medium text-foreground">{copy.valueC}</Label>
+          <Input id="field-value-c" type="number" value={c} onChange={(e) => setC(e.target.value)} placeholder={copy.placeholderC} />
         </div>
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.resultX}</Label>
+          <Label htmlFor="field-result-x" className="text-sm font-medium text-foreground">{copy.resultX}</Label>
           <div className="flex gap-2">
-            <Input readOnly value={output ?? ""} className="font-mono" placeholder="—" />
+            <Input id="field-result-x" readOnly value={output ?? ""} className="font-mono" placeholder="—" />
             <Button variant="outline" size="icon" onClick={handleCopy} disabled={!output} aria-label={copy.copyResult}>
               <Copy className="h-4 w-4" />
             </Button>

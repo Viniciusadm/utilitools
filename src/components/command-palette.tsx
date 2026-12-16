@@ -121,11 +121,10 @@ export function CommandPalette() {
       <Dialog.Trigger asChild>
         <button
           type="button"
-          aria-label={copy.palette.label}
           className="group flex h-9 items-center gap-2 rounded-lg border border-input bg-card px-2.5 text-sm text-muted-foreground shadow-xs transition-colors hover:border-primary/40 hover:text-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 sm:w-64 sm:px-3"
         >
           <Search className="h-4 w-4 shrink-0" aria-hidden />
-          <span className="hidden flex-1 text-left sm:inline">{copy.palette.trigger}</span>
+          <span className="sr-only text-left sm:not-sr-only sm:flex-1">{copy.palette.trigger}</span>
           <kbd className={cn(kbdClassName, "hidden sm:inline-flex")}>
             {shortcut}
           </kbd>

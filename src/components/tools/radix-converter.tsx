@@ -209,9 +209,9 @@ export default function RadixConverter() {
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
         {BASES.map((base) => (
           <div key={base} className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{copy.labels[base]}</Label>
+            <Label htmlFor={`field-${base}`} className="text-sm font-medium text-foreground">{copy.labels[base]}</Label>
             <div className="flex gap-2">
-              <Input
+              <Input id={`field-${base}`}
                 value={values[base]}
                 onChange={(e) => handleChange(base, e.target.value)}
                 className="font-mono"

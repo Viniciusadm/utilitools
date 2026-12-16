@@ -19,7 +19,10 @@ const {
   absoluteUrl,
 } = await import(serverEntry);
 
-const template = await readFile(`${dist}index.html`, "utf-8");
+const page = await readFile(`${dist}index.html`, "utf-8");
+const [stylesheetTag, stylesheetPath] = page.match(/<link rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/);
+const styles = await readFile(`${dist}${stylesheetPath}`, "utf-8");
+const template = page.replace(stylesheetTag, () => `<style>${styles}</style>`);
 
 async function writePage(route, file) {
   const body = await render(route);

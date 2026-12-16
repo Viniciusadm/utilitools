@@ -49,7 +49,7 @@ const pt = {
   bulkHint: (
     <>
       Precisa de vários de uma vez? Use o{" "}
-      <ToolLink id="gerar-cnpj" className="text-primary hover:underline">
+      <ToolLink id="gerar-cnpj" className="text-primary underline underline-offset-2">
         gerador de CNPJ
       </ToolLink>
       .
@@ -120,7 +120,7 @@ const en: typeof pt = {
   bulkHint: (
     <>
       Need many at once? Use the{" "}
-      <ToolLink id="gerar-cnpj" className="text-primary hover:underline">
+      <ToolLink id="gerar-cnpj" className="text-primary underline underline-offset-2">
         CNPJ generator
       </ToolLink>
       .
@@ -267,7 +267,7 @@ export default function CnpjAlphanumeric() {
 
         <section>
           <h2 className="text-lg font-semibold text-foreground mb-2">{copy.exampleTitle}</h2>
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="w-full min-w-[480px] text-center font-mono text-sm">
               <tbody>
                 {exampleRows.map((row) => (

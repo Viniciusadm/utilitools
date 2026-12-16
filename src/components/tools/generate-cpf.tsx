@@ -159,9 +159,9 @@ export default function GenerateCPF() {
       related={["validar-cpf", "gerar-cnpj", "gerar-pis", "gerar-nomes", "gerar-rg", "gerar-rj", "gerar-numeros", "gerar-lorem"]}
       extraControls={
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.stateLabel}</Label>
+          <Label htmlFor="field-state-label" className="text-sm font-medium text-foreground">{copy.stateLabel}</Label>
           <Select value={selectedState} onValueChange={setSelectedState}>
-            <SelectTrigger>
+            <SelectTrigger id="field-state-label">
               <SelectValue placeholder={copy.anyState} />
             </SelectTrigger>
             <SelectContent>

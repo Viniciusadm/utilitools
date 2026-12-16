@@ -1,11 +1,23 @@
 import { useUiCopy } from "@/i18n/ui";
 import { useLocale } from "@/lib/i18n";
-import { getToolSeo } from "@/lib/tool-seo";
+import { getToolSeo, type FaqItem } from "@/lib/tool-seo";
+
+type PageSchema = {
+  "@graph"?: { "@type": string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] }[];
+};
+
+function faqFromPage(): FaqItem[] {
+  const source = document.querySelector('script[type="application/ld+json"]')?.textContent;
+  if (!source) return [];
+  const schema: PageSchema = JSON.parse(source);
+  const entries = schema["@graph"]?.find((node) => node["@type"] === "FAQPage")?.mainEntity ?? [];
+  return entries.map(({ name, acceptedAnswer }) => ({ question: name, answer: acceptedAnswer.text }));
+}
 
 export function ToolFaq({ toolId }: { toolId: string }) {
   const locale = useLocale();
   const copy = useUiCopy();
-  const faq = getToolSeo(toolId, locale)?.faq;
+  const faq = import.meta.env.SSR || import.meta.env.DEV ? getToolSeo(toolId, locale)?.faq : faqFromPage();
   if (!faq?.length) return null;
 
   return (

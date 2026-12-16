@@ -117,9 +117,9 @@ export default function GenerateVoterId() {
       related={["validar-titulo-de-eleitor", "gerar-cpf", "gerar-pis", "gerar-rg"]}
       extraControls={
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.state}</Label>
+          <Label htmlFor="field-state" className="text-sm font-medium text-foreground">{copy.state}</Label>
           <Select value={stateCode} onValueChange={setStateCode}>
-            <SelectTrigger>
+            <SelectTrigger id="field-state">
               <SelectValue placeholder={copy.anyState} />
             </SelectTrigger>
             <SelectContent>

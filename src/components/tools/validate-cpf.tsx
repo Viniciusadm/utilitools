@@ -156,8 +156,8 @@ export default function ValidateCPF() {
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-5">
         <div className="space-y-2 sm:w-80">
-          <Label className="text-sm font-medium text-foreground">CPF</Label>
-          <Input
+          <Label htmlFor="field-cpf" className="text-sm font-medium text-foreground">CPF</Label>
+          <Input id="field-cpf"
             value={cpf}
             onChange={(e) => handleChange(e.target.value)}
 

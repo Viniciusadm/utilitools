@@ -130,8 +130,8 @@ export default function ValidateCNPJ() {
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-5">
         <div className="space-y-2 sm:w-80">
-          <Label className="text-sm font-medium text-foreground">CNPJ</Label>
-          <Input
+          <Label htmlFor="field-cnpj" className="text-sm font-medium text-foreground">CNPJ</Label>
+          <Input id="field-cnpj"
             value={cnpj}
             onChange={(e) => handleChange(e.target.value)}
 

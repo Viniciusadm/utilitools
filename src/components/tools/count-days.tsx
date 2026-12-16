@@ -142,10 +142,10 @@ export default function CountDays() {
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.startDate}</Label>
+          <Label htmlFor="field-start-date" className="text-sm font-medium text-foreground">{copy.startDate}</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !startDate && "text-muted-foreground")}>
+              <Button id="field-start-date" aria-label={`${copy.startDate}: ${startDate ? format(startDate, copy.dateFormat, { locale: dateLocale }) : copy.selectDate}`} variant="outline" className={cn("w-full justify-start text-left font-normal", !startDate && "text-muted-foreground")}>
                 <CalendarIcon className="mr-2 h-4 w-4" />
                 {startDate ? format(startDate, copy.dateFormat, { locale: dateLocale }) : copy.selectDate}
               </Button>
@@ -157,10 +157,10 @@ export default function CountDays() {
         </div>
 
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.endDate}</Label>
+          <Label htmlFor="field-end-date" className="text-sm font-medium text-foreground">{copy.endDate}</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !endDate && "text-muted-foreground")}>
+              <Button id="field-end-date" aria-label={`${copy.endDate}: ${endDate ? format(endDate, copy.dateFormat, { locale: dateLocale }) : copy.selectDate}`} variant="outline" className={cn("w-full justify-start text-left font-normal", !endDate && "text-muted-foreground")}>
                 <CalendarIcon className="mr-2 h-4 w-4" />
                 {endDate ? format(endDate, copy.dateFormat, { locale: dateLocale }) : copy.selectDate}
               </Button>

@@ -176,8 +176,8 @@ export default function NumbersSpellOut() {
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-2">
-        <Label className="text-sm font-medium text-foreground">{copy.inputLabel}</Label>
-        <Input
+        <Label htmlFor="field-input-label" className="text-sm font-medium text-foreground">{copy.inputLabel}</Label>
+        <Input id="field-input-label"
           type="text"
           inputMode="numeric"
           placeholder={copy.placeholder}

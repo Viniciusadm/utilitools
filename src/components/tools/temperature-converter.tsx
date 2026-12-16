@@ -214,9 +214,9 @@ export default function TemperatureConverter() {
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-3">
         {SCALES.map((scale) => (
           <div key={scale} className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{labels[scale]}</Label>
+            <Label htmlFor={`field-${scale}`} className="text-sm font-medium text-foreground">{labels[scale]}</Label>
             <div className="flex gap-2">
-              <Input
+              <Input id={`field-${scale}`}
                 type="text"
                 inputMode="decimal"
                 value={values[scale]}

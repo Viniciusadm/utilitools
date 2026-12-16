@@ -38,7 +38,7 @@ const pt = {
           Desde julho de 2026, a Receita Federal emite CNPJs que combinam letras e números nas 12 primeiras posições, como
           12.ABC.345/01DE-35. Os dois dígitos verificadores continuam numéricos, e os CNPJs já existentes não mudam. Saiba
           mais na página sobre o{" "}
-          <ToolLink id="cnpj-alfanumerico" className="text-primary hover:underline">
+          <ToolLink id="cnpj-alfanumerico" className="text-primary underline underline-offset-2">
             CNPJ alfanumérico
           </ToolLink>
           .
@@ -103,7 +103,7 @@ const en: typeof pt = {
           Since July 2026, the Receita Federal has been issuing CNPJs that mix letters and numbers in the first 12
           positions, such as 12.ABC.345/01DE-35. The two check digits remain numeric, and existing CNPJs do not change.
           Learn more on the{" "}
-          <ToolLink id="cnpj-alfanumerico" className="text-primary hover:underline">
+          <ToolLink id="cnpj-alfanumerico" className="text-primary underline underline-offset-2">
             alphanumeric CNPJ
           </ToolLink>{" "}
           page.

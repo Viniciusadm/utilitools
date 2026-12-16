@@ -216,7 +216,7 @@ export default function RegexTester() {
         </Field>
         <div className="space-y-2">
           <Label className="text-sm font-medium text-foreground">{copy.flagsLabel}</Label>
-          <ToggleGroup
+          <ToggleGroup aria-label={copy.flagsLabel}
             type="multiple"
             value={flags}
             onValueChange={(value) => setFlags(REGEX_FLAGS.filter((flag) => value.includes(flag)))}
@@ -281,7 +281,7 @@ export default function RegexTester() {
             </div>
 
             {matches.length > 0 && (
-              <div className="overflow-x-auto rounded-lg border border-border">
+              <div tabIndex={0} className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full min-w-[420px] text-sm">
                   <thead className="bg-muted/60 text-xs text-muted-foreground">
                     <tr>

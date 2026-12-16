@@ -169,21 +169,21 @@ export default function TruncateText() {
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-5">
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.textLabel}</Label>
-          <Textarea value={text} onChange={(e) => setText(e.target.value)} className="min-h-[120px]" placeholder={copy.placeholder} />
+          <Label htmlFor="field-text-label" className="text-sm font-medium text-foreground">{copy.textLabel}</Label>
+          <Textarea id="field-text-label" value={text} onChange={(e) => setText(e.target.value)} className="min-h-[120px]" placeholder={copy.placeholder} />
           <p className="text-xs text-muted-foreground">{copy.characters(text.length)}</p>
         </div>
 
         <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{copy.maxLength}</Label>
-            <Input type="number" min="1" value={maxLength} onChange={(e) => setMaxLength(e.target.value)} placeholder={copy.maxLengthPlaceholder} />
+            <Label htmlFor="field-max-length" className="text-sm font-medium text-foreground">{copy.maxLength}</Label>
+            <Input id="field-max-length" type="number" min="1" value={maxLength} onChange={(e) => setMaxLength(e.target.value)} placeholder={copy.maxLengthPlaceholder} />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{copy.ellipsis}</Label>
+            <Label htmlFor="field-ellipsis" className="text-sm font-medium text-foreground">{copy.ellipsis}</Label>
             <div className="flex items-center gap-3 pt-1">
-              <Switch checked={ellipsis} onCheckedChange={setEllipsis} />
+              <Switch id="field-ellipsis" checked={ellipsis} onCheckedChange={setEllipsis} />
               <span className="text-sm text-muted-foreground">{ellipsis ? copy.yes : copy.no}</span>
             </div>
           </div>

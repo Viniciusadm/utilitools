@@ -171,7 +171,7 @@ export default function GenerateNames() {
       <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">
         <div className="space-y-2">
           <Label className="text-sm font-medium text-foreground">{copy.genderLabel}</Label>
-          <div className="flex gap-2">
+          <div role="group" className="flex gap-2" aria-label={copy.genderLabel}>
             <Button
               size="sm"
               variant={gender === "male" ? "default" : "secondary"}

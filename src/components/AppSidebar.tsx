@@ -33,7 +33,12 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="offcanvas" className="border-r border-sidebar-border">
-      <SidebarContent id={SIDEBAR_CONTENT_ID} className="bg-sidebar scrollbar-sidebar py-2">
+      <SidebarContent
+        id={SIDEBAR_CONTENT_ID}
+        role="navigation"
+        aria-label={copy.toolsLabel}
+        className="bg-sidebar scrollbar-sidebar py-2"
+      >
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>

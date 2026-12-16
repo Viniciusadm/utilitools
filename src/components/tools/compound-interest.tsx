@@ -218,7 +218,7 @@ export default function CompoundInterest() {
             ))}
           </dl>
 
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div tabIndex={0} className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full min-w-[480px] text-sm">
               <thead className="bg-muted/60 text-xs text-muted-foreground">
                 <tr>

@@ -115,8 +115,8 @@ export default function DivideRemainder() {
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.dividend}</Label>
-          <Input
+          <Label htmlFor="field-dividend" className="text-sm font-medium text-foreground">{copy.dividend}</Label>
+          <Input id="field-dividend"
             type="number"
             value={dividend}
             onChange={(e) => setDividend(e.target.value)}
@@ -124,8 +124,8 @@ export default function DivideRemainder() {
           />
         </div>
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.divisor}</Label>
-          <Input
+          <Label htmlFor="field-divisor" className="text-sm font-medium text-foreground">{copy.divisor}</Label>
+          <Input id="field-divisor"
             type="number"
             value={divisor}
             onChange={(e) => setDivisor(e.target.value)}

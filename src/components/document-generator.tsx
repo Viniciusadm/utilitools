@@ -93,8 +93,8 @@ export function DocumentGenerator({
           />
           {extraControls}
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{copy.generator.quantity}</Label>
-            <Input
+            <Label htmlFor="field-quantity" className="text-sm font-medium text-foreground">{copy.generator.quantity}</Label>
+            <Input id="field-quantity"
               type="number"
               min={1}
               max={MAX_QUANTITY}

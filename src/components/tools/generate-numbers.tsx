@@ -149,8 +149,8 @@ export default function GenerateRandomNumbers() {
       <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">
         <div className="grid grid-cols-3 gap-3 sm:gap-5">
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{copy.min}</Label>
-            <Input
+            <Label htmlFor="field-min" className="text-sm font-medium text-foreground">{copy.min}</Label>
+            <Input id="field-min"
               type="number"
               value={minVal}
               onChange={(e) => setMinVal(Number(e.target.value))}
@@ -158,8 +158,8 @@ export default function GenerateRandomNumbers() {
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{copy.max}</Label>
-            <Input
+            <Label htmlFor="field-max" className="text-sm font-medium text-foreground">{copy.max}</Label>
+            <Input id="field-max"
               type="number"
               value={maxVal}
               onChange={(e) => setMaxVal(Number(e.target.value))}
@@ -167,8 +167,8 @@ export default function GenerateRandomNumbers() {
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{copy.quantity}</Label>
-            <Input
+            <Label htmlFor="field-quantity" className="text-sm font-medium text-foreground">{copy.quantity}</Label>
+            <Input id="field-quantity"
               type="number"
               min={1}
               max={1000}

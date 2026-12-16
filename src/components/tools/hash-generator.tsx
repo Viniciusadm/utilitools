@@ -180,21 +180,21 @@ export default function HashGenerator() {
 
       {unavailable && <p className="text-sm text-destructive">{copy.unavailable}</p>}
 
-      <dl className="space-y-3">
+      <div className="space-y-3">
         {HASH_ALGORITHMS.map((algorithm) => {
           const hash = hashes[algorithm] ?? "";
           const value = uppercase ? hash.toUpperCase() : hash;
           return (
             <div key={algorithm} className="rounded-lg border border-border bg-card p-4 space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-sm font-semibold text-foreground">{algorithm}</dt>
+                <h2 className="text-sm font-semibold text-foreground">{algorithm}</h2>
                 <CopyButton value={value} />
               </div>
-              <dd className="min-h-5 break-all font-mono text-[13px] text-muted-foreground">{value}</dd>
+              <p className="min-h-5 break-all font-mono text-[13px] text-muted-foreground">{value}</p>
             </div>
           );
         })}
-      </dl>
+      </div>
 
       <div className="space-y-8 border-t border-border pt-10">
         {copy.content}

@@ -146,9 +146,9 @@ export default function GenerateCreditCard() {
       <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">
         <div className="grid grid-cols-2 gap-4 sm:gap-5">
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{copy.brand}</Label>
+            <Label htmlFor="field-brand" className="text-sm font-medium text-foreground">{copy.brand}</Label>
             <Select value={brandId} onValueChange={setBrandId}>
-              <SelectTrigger>
+              <SelectTrigger id="field-brand">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -161,8 +161,8 @@ export default function GenerateCreditCard() {
             </Select>
           </div>
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{ui.generator.quantity}</Label>
-            <Input
+            <Label htmlFor="field-quantity" className="text-sm font-medium text-foreground">{ui.generator.quantity}</Label>
+            <Input id="field-quantity"
               type="number"
               min={1}
               max={MAX_QUANTITY}
@@ -182,7 +182,7 @@ export default function GenerateCreditCard() {
         </div>
       </div>
 
-      <div className="overflow-x-auto max-md:min-h-[92px] max-md:max-h-56 max-md:overflow-y-auto rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5">
+      <div tabIndex={0} className="overflow-x-auto max-md:min-h-[92px] max-md:max-h-56 max-md:overflow-y-auto rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5">
         <table className="w-full text-left sm:min-w-[420px]">
           <thead>
             <tr className="text-xs font-medium text-muted-foreground">

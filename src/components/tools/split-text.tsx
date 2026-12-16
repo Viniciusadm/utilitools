@@ -157,13 +157,13 @@ export default function SplitText() {
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-5">
         <div className="space-y-2">
-          <Label className="text-sm font-medium text-foreground">{copy.textLabel}</Label>
-          <Textarea value={text} onChange={(e) => setText(e.target.value)} className="min-h-[120px]" placeholder={copy.placeholder} />
+          <Label htmlFor="field-text-label" className="text-sm font-medium text-foreground">{copy.textLabel}</Label>
+          <Textarea id="field-text-label" value={text} onChange={(e) => setText(e.target.value)} className="min-h-[120px]" placeholder={copy.placeholder} />
         </div>
 
         <div className="space-y-2 sm:w-80">
-          <Label className="text-sm font-medium text-foreground">{copy.delimiter}</Label>
-          <Input value={delimiter} onChange={(e) => setDelimiter(e.target.value)} placeholder={copy.delimiterPlaceholder} />
+          <Label htmlFor="field-delimiter" className="text-sm font-medium text-foreground">{copy.delimiter}</Label>
+          <Input id="field-delimiter" value={delimiter} onChange={(e) => setDelimiter(e.target.value)} placeholder={copy.delimiterPlaceholder} />
         </div>
       </div>
 

@@ -251,7 +251,7 @@ export default function GenerateLorem() {
         <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label className="text-sm font-medium text-foreground">{copy.unit}</Label>
-            <ToggleGroup
+            <ToggleGroup aria-label={copy.unit}
               type="single"
               value={unit}
               onValueChange={(v) => v && setUnit(v as LoremUnit)}
@@ -264,8 +264,8 @@ export default function GenerateLorem() {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">{copy.quantity}</Label>
-            <Input
+            <Label htmlFor="field-quantity" className="text-sm font-medium text-foreground">{copy.quantity}</Label>
+            <Input id="field-quantity"
               type="number"
               min={1}
               max={1000}
@@ -289,6 +289,7 @@ export default function GenerateLorem() {
         <Textarea
           value={output}
           readOnly
+          aria-label={copy.generatedText}
           className="min-h-[140px] md:min-h-[200px] bg-background border-border font-mono text-sm"
         />
         <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">

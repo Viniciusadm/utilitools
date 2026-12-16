@@ -9,6 +9,7 @@ const pt = {
   },
   breadcrumbLabel: "Navegação estrutural",
   languageLabel: "Idioma",
+  toolsLabel: "Ferramentas",
   directory: {
     search: "Buscar ferramenta",
     empty: "Nenhuma ferramenta encontrada. Tente “CPF” ou “texto”.",
@@ -61,6 +62,7 @@ const en: typeof pt = {
   },
   breadcrumbLabel: "Breadcrumb",
   languageLabel: "Language",
+  toolsLabel: "Tools",
   directory: {
     search: "Search tools",
     empty: "No tools found. Try “CPF” or “text”.",

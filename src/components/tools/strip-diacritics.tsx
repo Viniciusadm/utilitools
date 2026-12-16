@@ -166,8 +166,8 @@ export default function StripDiacritics() {
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-2">
-        <Label className="text-sm font-medium text-foreground">{copy.textLabel}</Label>
-        <Textarea
+        <Label htmlFor="field-text-label" className="text-sm font-medium text-foreground">{copy.textLabel}</Label>
+        <Textarea id="field-text-label"
           placeholder={copy.placeholder}
           value={text}
           onChange={(e) => setText(e.target.value)}

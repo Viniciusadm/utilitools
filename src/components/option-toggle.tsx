@@ -1,5 +1,5 @@
+import { useId } from "react";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 
 type OptionToggleProps = {
   label: string;
@@ -10,14 +10,18 @@ type OptionToggleProps = {
 };
 
 export function OptionToggle({ label, value, onChange, trueLabel, falseLabel }: OptionToggleProps) {
+  const labelId = useId();
+
   return (
-    <div className="space-y-2">
-      <Label className="text-sm font-medium text-foreground">{label}</Label>
+    <div role="group" aria-labelledby={labelId} className="space-y-2">
+      <span id={labelId} className="text-sm font-medium leading-none text-foreground">
+        {label}
+      </span>
       <div className="flex gap-2">
-        <Button size="sm" variant={value ? "default" : "secondary"} onClick={() => onChange(true)} className="flex-1 max-sm:px-1">
+        <Button size="sm" aria-pressed={value} variant={value ? "default" : "secondary"} onClick={() => onChange(true)} className="flex-1 max-sm:px-1">
           {trueLabel}
         </Button>
-        <Button size="sm" variant={!value ? "default" : "secondary"} onClick={() => onChange(false)} className="flex-1 max-sm:px-1">
+        <Button size="sm" aria-pressed={!value} variant={!value ? "default" : "secondary"} onClick={() => onChange(false)} className="flex-1 max-sm:px-1">
           {falseLabel}
         </Button>
       </div>
