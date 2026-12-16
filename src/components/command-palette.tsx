@@ -193,7 +193,7 @@ export function CommandPalette() {
                         <span
                           className={cn(
                             "flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-colors",
-                            selected ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary",
+                            selected ? "bg-primary-solid text-primary-foreground" : "bg-primary/10 text-primary",
                           )}
                         >
                           <tool.icon className="h-4 w-4" aria-hidden />

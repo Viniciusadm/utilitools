@@ -29,6 +29,7 @@
   --popover-foreground: #171a21;
 
   --primary: #2346c8;
+  --primary-solid: #2346c8;
   --primary-foreground: #ffffff;
 
   --secondary: #eceef2;
@@ -41,6 +42,7 @@
   --accent-foreground: #171a21;
 
   --destructive: #c8312b;
+  --destructive-solid: #c8312b;
   --destructive-foreground: #ffffff;
 
   --success: #1d7a4c;
@@ -74,7 +76,8 @@
     --popover-foreground: #e6e8ec;
 
     --primary: #6f8bff;
-    --primary-foreground: #0f1216;
+    --primary-solid: #4263eb;
+    --primary-foreground: #ffffff;
 
     --secondary: #1f242c;
     --secondary-foreground: #e6e8ec;
@@ -86,7 +89,8 @@
     --accent-foreground: #e6e8ec;
 
     --destructive: #f0605a;
-    --destructive-foreground: #0f1216;
+    --destructive-solid: #d13a34;
+    --destructive-foreground: #ffffff;
 
     --success: #4cc38a;
     --success-foreground: #0f1216;
@@ -116,12 +120,14 @@
   --color-foreground: var(--foreground);
 
   --color-primary: var(--primary);
+  --color-primary-solid: var(--primary-solid);
   --color-primary-foreground: var(--primary-foreground);
 
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
 
   --color-destructive: var(--destructive);
+  --color-destructive-solid: var(--destructive-solid);
   --color-destructive-foreground: var(--destructive-foreground);
 
   --color-success: var(--success);

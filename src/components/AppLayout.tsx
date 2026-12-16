@@ -24,7 +24,7 @@ export function AppLayout({ children, alternates }: { children: ReactNode; alter
               >
                 <span
                   aria-hidden
-                  className="flex h-7 w-7 items-center justify-center rounded-md bg-primary font-display text-sm font-bold text-primary-foreground"
+                  className="flex h-7 w-7 items-center justify-center rounded-md bg-primary-solid font-display text-sm font-bold text-primary-foreground"
                 >
                   U
                 </span>
