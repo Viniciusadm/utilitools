@@ -247,8 +247,8 @@ export default function GenerateLorem() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label className="text-sm font-medium text-foreground">{copy.unit}</Label>
             <ToggleGroup
@@ -276,7 +276,7 @@ export default function GenerateLorem() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 max-md:order-first max-md:[&>*]:flex-1">
           <Button onClick={handleGenerate} className="px-8">{copy.generate}</Button>
           <Button variant="secondary" onClick={handleCopy} className="gap-2">
             <Copy className="h-4 w-4" /> {copy.copy}
@@ -284,21 +284,19 @@ export default function GenerateLorem() {
         </div>
       </div>
 
-      {output && (
-        <div className="rounded-lg border border-primary/20 bg-primary/5 p-5 space-y-3">
-          <p className="text-sm font-medium text-muted-foreground">{copy.generatedText}</p>
-          <Textarea
-            value={output}
-            readOnly
-            className="min-h-[200px] bg-background border-border font-mono text-sm"
-          />
-          <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
-            <span>{copy.stats.characters} <strong className="text-foreground">{stats.chars}</strong></span>
-            <span>{copy.stats.words} <strong className="text-foreground">{stats.words}</strong></span>
-            <span>{copy.stats.lines} <strong className="text-foreground">{stats.lines}</strong></span>
-          </div>
+      <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5 space-y-3">
+        <p className="text-sm font-medium text-muted-foreground">{copy.generatedText}</p>
+        <Textarea
+          value={output}
+          readOnly
+          className="min-h-[140px] md:min-h-[200px] bg-background border-border font-mono text-sm"
+        />
+        <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
+          <span>{copy.stats.characters} <strong className="text-foreground">{stats.chars}</strong></span>
+          <span>{copy.stats.words} <strong className="text-foreground">{stats.words}</strong></span>
+          <span>{copy.stats.lines} <strong className="text-foreground">{stats.lines}</strong></span>
         </div>
-      )}
+      </div>
 
       <div className="space-y-8 border-t border-border pt-10">
         {copy.content}

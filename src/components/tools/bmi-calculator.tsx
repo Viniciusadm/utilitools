@@ -148,8 +148,8 @@ export default function BmiCalculator() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-xs">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 shadow-xs">
+        <div className="grid grid-cols-2 gap-4 sm:gap-5">
           <Field label={copy.weight}>
             {(id) => (
               <Input id={id} inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="70" />

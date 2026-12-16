@@ -138,7 +138,7 @@ export default function ValidateRGSP() {
         </ToolLink>
       }
     >
-      <div className="space-y-4 rounded-lg border border-border bg-card p-5 sm:p-6 shadow-xs">
+      <div className="space-y-4 rounded-lg border border-border bg-card p-4 sm:p-6 shadow-xs">
         <div className="space-y-2">
           <Label htmlFor="rg-sp-input">RG</Label>
           <Input

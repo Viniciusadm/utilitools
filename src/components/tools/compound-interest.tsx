@@ -169,8 +169,8 @@ export default function CompoundInterest() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-xs">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 shadow-xs">
+        <div className="grid grid-cols-2 gap-x-3 max-sm:items-end gap-y-4 sm:gap-5">
           <Field label={copy.initialLabel}>
             {(id) => <Input id={id} inputMode="decimal" value={initial} onChange={(e) => setInitial(e.target.value)} />}
           </Field>
@@ -202,7 +202,7 @@ export default function CompoundInterest() {
 
       {result ? (
         <div className="space-y-4">
-          <dl className="grid gap-3 sm:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {[
               { label: copy.total, value: result.total, highlight: true },
               { label: copy.invested, value: result.invested, highlight: false },
@@ -210,10 +210,10 @@ export default function CompoundInterest() {
             ].map(({ label, value, highlight }) => (
               <div
                 key={label}
-                className={highlight ? "rounded-lg border border-primary/20 bg-primary/5 p-4" : "rounded-lg border border-border bg-card p-4"}
+                className={highlight ? "rounded-lg border border-primary/20 bg-primary/5 p-4 max-sm:col-span-2" : "rounded-lg border border-border bg-card p-4"}
               >
                 <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
-                <dd className="mt-1 font-mono text-xl font-semibold text-foreground">{currency.format(value)}</dd>
+                <dd className="mt-1 font-mono text-base font-semibold sm:text-xl text-foreground">{currency.format(value)}</dd>
               </div>
             ))}
           </dl>

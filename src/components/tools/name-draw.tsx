@@ -152,7 +152,7 @@ export default function NameDraw() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
         <div className="space-y-2">
           <div className="flex justify-between">
             <Label htmlFor={namesId} className="text-sm font-medium text-foreground">
@@ -167,11 +167,11 @@ export default function NameDraw() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={copy.namesPlaceholder}
-            className="min-h-[180px] text-base"
+            className="min-h-[110px] md:min-h-[180px] text-base"
           />
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 sm:items-end">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 sm:items-end">
           <div className="space-y-2">
             <Label htmlFor={quantityId} className="text-sm font-medium text-foreground">
               {copy.quantityLabel}
@@ -192,8 +192,8 @@ export default function NameDraw() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3">
-          <Button onClick={handleDraw} disabled={names.length === 0} className="gap-2 px-8">
+        <div className="flex flex-wrap gap-2 md:gap-3">
+          <Button onClick={handleDraw} disabled={names.length === 0} className="gap-2 px-5 md:px-8">
             <Trophy className="h-4 w-4" /> {copy.draw}
           </Button>
           <Button variant="secondary" onClick={copyWinners} disabled={winners.length === 0} className="gap-2">

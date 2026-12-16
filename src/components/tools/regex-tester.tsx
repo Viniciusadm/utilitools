@@ -198,7 +198,7 @@ export default function RegexTester() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
         <Field label={copy.patternLabel}>
           {(id) => (
             <div className="flex items-center gap-1 font-mono">
@@ -223,8 +223,9 @@ export default function RegexTester() {
             className="flex-wrap justify-start"
           >
             {REGEX_FLAGS.map((flag) => (
-              <ToggleGroupItem key={flag} value={flag} className="text-xs px-3">
-                {copy.flagNames[flag]}
+              <ToggleGroupItem key={flag} value={flag} aria-label={copy.flagNames[flag]} className="text-xs px-3">
+                <span className="font-mono text-sm md:hidden">{flag}</span>
+                <span className="max-md:hidden">{copy.flagNames[flag]}</span>
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
@@ -237,7 +238,7 @@ export default function RegexTester() {
               onChange={(e) => setText(e.target.value)}
               rows={5}
               spellCheck={false}
-              className="font-mono text-[13px] resize-y"
+              className="font-mono text-[13px] resize-y max-md:h-20"
             />
           )}
         </Field>

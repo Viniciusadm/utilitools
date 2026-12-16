@@ -174,7 +174,7 @@ export default function TruncateText() {
           <p className="text-xs text-muted-foreground">{copy.characters(text.length)}</p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label className="text-sm font-medium text-foreground">{copy.maxLength}</Label>
             <Input type="number" min="1" value={maxLength} onChange={(e) => setMaxLength(e.target.value)} placeholder={copy.maxLengthPlaceholder} />

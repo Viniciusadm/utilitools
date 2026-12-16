@@ -161,8 +161,8 @@ export default function UrlEncoder() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           <OptionToggle
             label={copy.modeLabel}
             value={encoding}
@@ -186,7 +186,7 @@ export default function UrlEncoder() {
               onChange={(e) => setInput(e.target.value)}
               rows={4}
               spellCheck={false}
-              className="font-mono text-[13px] resize-y"
+              className="font-mono text-[13px] resize-y max-md:h-20"
             />
           )}
         </Field>

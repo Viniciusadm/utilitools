@@ -153,8 +153,8 @@ export default function AgeCalculator() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-xs">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 shadow-xs">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor={birthId} className="text-sm font-medium text-foreground">
               {copy.birthDate}

@@ -145,7 +145,7 @@ export default function Base64Tool() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
         <OptionToggle
           label={copy.modeLabel}
           value={encoding}
@@ -161,7 +161,7 @@ export default function Base64Tool() {
               onChange={(e) => setInput(e.target.value)}
               rows={5}
               spellCheck={false}
-              className="font-mono text-[13px] resize-y"
+              className="font-mono text-[13px] resize-y max-md:h-20"
             />
           )}
         </Field>

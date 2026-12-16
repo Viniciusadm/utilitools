@@ -27,7 +27,7 @@ function ToolPage({ category, Tool }: { category: NavCategory; Tool: ComponentTy
   const copy = useUiCopy();
   return (
     <>
-      <nav aria-label={copy.breadcrumbLabel} className="mb-2 text-sm text-muted-foreground md:mb-6">
+      <nav aria-label={copy.breadcrumbLabel} className="mb-6 text-sm text-muted-foreground max-md:hidden">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
             <a href={homePath(locale)} className="hover:text-foreground transition-colors">

@@ -21,6 +21,7 @@ import {
   type PixKeyError,
   type PixKeyType,
 } from "@/lib/pix";
+import { cn } from "@/lib/utils";
 
 const KEY_TYPES: PixKeyType[] = ["document", "phone", "email", "random"];
 
@@ -64,6 +65,7 @@ const pt = {
   txidLabel: "Identificador (opcional)",
   txidHint: (max: number) => `Letras e números, até ${max} caracteres.`,
   txidPlaceholder: "PEDIDO123",
+  moreOptions: "Mais opções",
   descriptionLabel: "Descrição (opcional)",
   descriptionPlaceholder: "Pagamento do pedido",
   qrAlt: "QR Code Pix gerado",
@@ -139,6 +141,7 @@ const en: typeof pt = {
   txidLabel: "Reference ID (optional)",
   txidHint: (max: number) => `Letters and numbers, up to ${max} characters.`,
   txidPlaceholder: "ORDER123",
+  moreOptions: "More options",
   descriptionLabel: "Description (optional)",
   descriptionPlaceholder: "Order payment",
   qrAlt: "Generated Pix QR code",
@@ -201,6 +204,7 @@ export default function PixQrCode() {
   const [amount, setAmount] = useState("");
   const [txid, setTxid] = useState("");
   const [description, setDescription] = useState("");
+  const [showMore, setShowMore] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState("");
 
   const keyError = key ? pixKeyError(keyType, key) : null;
@@ -234,8 +238,13 @@ export default function PixQrCode() {
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
-          <div className="grid gap-5 sm:grid-cols-2">
+        <div className="rounded-lg border border-border bg-card p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
+          <div
+            className={cn(
+              "grid grid-cols-2 gap-x-3 gap-y-4 max-sm:[&>:nth-child(-n+2)]:col-span-2 max-sm:[&>:nth-child(n+5)]:col-span-2 sm:gap-5",
+              !showMore && "max-sm:[&>:nth-child(6)]:hidden",
+            )}
+          >
             <Field label={copy.keyTypeLabel}>
               {(id) => (
                 <Select value={keyType} onValueChange={(value) => setKeyType(value as PixKeyType)}>
@@ -285,16 +294,23 @@ export default function PixQrCode() {
               {(id) => <Input id={id} value={txid} onChange={(e) => setTxid(e.target.value)} placeholder={copy.txidPlaceholder} />}
             </Field>
           </div>
-          <Field label={copy.descriptionLabel}>
-            {(id) => (
-              <Input
-                id={id}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder={copy.descriptionPlaceholder}
-              />
-            )}
-          </Field>
+          {!showMore && (
+            <Button variant="ghost" size="sm" onClick={() => setShowMore(true)} className="w-full text-primary sm:hidden">
+              {copy.moreOptions}
+            </Button>
+          )}
+          <div className={cn(!showMore && "max-sm:hidden")}>
+            <Field label={copy.descriptionLabel}>
+              {(id) => (
+                <Input
+                  id={id}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder={copy.descriptionPlaceholder}
+                />
+              )}
+            </Field>
+          </div>
         </div>
 
         <div className="rounded-lg border border-primary/20 bg-primary/5 p-5 space-y-4">

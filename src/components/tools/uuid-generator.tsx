@@ -167,8 +167,8 @@ export default function UuidGenerator() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           <OptionToggle label={copy.versionLabel} value={isV4} onChange={setIsV4} trueLabel="UUID v4" falseLabel="UUID v7" />
           <Field label={copy.quantityLabel} hint={copy.quantityHint}>
             {(id) => (
@@ -194,18 +194,18 @@ export default function UuidGenerator() {
             {copy.hyphens}
           </label>
         </div>
-        <Button onClick={regenerate}>
+        <Button onClick={regenerate} className="max-md:order-first md:w-fit">
           <RefreshCw className="h-4 w-4" /> {copy.generate}
         </Button>
       </div>
 
       {formatted.length > 0 && (
-        <div className="rounded-lg border border-primary/20 bg-primary/5 p-5 space-y-3">
+        <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5 space-y-3">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-medium text-muted-foreground">{copy.result(formatted.length)}</p>
             <CopyButton value={formatted.join("\n")} label={formatted.length > 1 ? copy.copyAll : undefined} />
           </div>
-          <ul className="max-h-[420px] overflow-auto space-y-1 font-mono text-sm text-foreground">
+          <ul className="max-h-44 md:max-h-[420px] overflow-auto space-y-1 font-mono text-sm text-foreground">
             {formatted.map((uuid, i) => (
               <li key={i} className="break-all">
                 {uuid}

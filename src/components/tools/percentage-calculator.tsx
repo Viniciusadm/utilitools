@@ -44,7 +44,7 @@ function CalculatorCard({
   result: string | null;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-xs space-y-4">
+    <div className="rounded-lg border border-border bg-card p-4 sm:p-6 shadow-xs space-y-4">
       <h2 className="text-base font-semibold text-foreground">{title}</h2>
       <div className="flex flex-wrap items-center gap-2 text-[15px] text-muted-foreground">
         {fields.map((field) => (

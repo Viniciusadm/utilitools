@@ -199,7 +199,7 @@ export default function PasswordGenerator() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-6 shadow-xs">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 space-y-4 sm:space-y-6 shadow-xs">
         <div className="space-y-3">
           <output
             aria-live="polite"
@@ -218,8 +218,8 @@ export default function PasswordGenerator() {
               )}
             </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button onClick={regenerate} disabled={!hasCharset} className="gap-2 px-6">
+          <div className="flex flex-wrap gap-2 md:gap-3">
+            <Button onClick={regenerate} disabled={!hasCharset} className="gap-2 px-4 max-md:flex-1 md:px-6">
               <RefreshCw className="h-4 w-4" /> {copy.regenerate}
             </Button>
             <Button variant="secondary" onClick={copyPassword} disabled={!password} className="gap-2">
@@ -228,7 +228,7 @@ export default function PasswordGenerator() {
           </div>
         </div>
 
-        <div className="space-y-2 border-t border-border pt-5">
+        <div className="space-y-2 border-t border-border pt-4 sm:pt-5">
           <div className="flex justify-between">
             <Label htmlFor={lengthId} className="text-sm font-medium text-foreground">
               {copy.lengthLabel}

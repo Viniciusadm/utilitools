@@ -73,8 +73,8 @@ export function DocumentGenerator({
         </ToolLink>
       }
     >
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           {supportsPunctuation && (
             <OptionToggle
               label={copy.generator.punctuation}
@@ -104,7 +104,7 @@ export function DocumentGenerator({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 max-md:order-first max-md:[&>*]:flex-1">
           <Button onClick={handleGenerate} className="px-8">
             {copy.generator.generate}
           </Button>
@@ -114,24 +114,22 @@ export function DocumentGenerator({
         </div>
       </div>
 
-      {results.length > 0 && (
-        <div className="rounded-lg border border-primary/20 bg-primary/5 p-5">
-          <p className="text-sm font-medium text-muted-foreground mb-2">{resultLabel}</p>
-          <div className="font-mono text-lg text-foreground">
-            {newlineSeparator ? (
-              <div className="space-y-1">
-                {results.map((result, i) => (
-                  <div key={i} className="font-semibold">
-                    {result}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="font-semibold break-words">{results.join(", ")}</div>
-            )}
-          </div>
+      <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5">
+        <p className="text-sm font-medium text-muted-foreground mb-2">{resultLabel}</p>
+        <div className="min-h-7 font-mono text-lg text-foreground max-md:max-h-44 max-md:overflow-y-auto">
+          {newlineSeparator ? (
+            <div className="space-y-1">
+              {results.map((result, i) => (
+                <div key={i} className="font-semibold">
+                  {result}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="font-semibold break-words">{results.join(", ")}</div>
+          )}
         </div>
-      )}
+      </div>
 
       <div className="space-y-8 border-t border-border pt-10">
         {children}

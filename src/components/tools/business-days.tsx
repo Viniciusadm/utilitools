@@ -166,7 +166,7 @@ export default function BusinessDays() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
         <OptionToggle
           label={copy.modeLabel}
           value={countMode}
@@ -174,7 +174,7 @@ export default function BusinessDays() {
           trueLabel={copy.countMode}
           falseLabel={copy.addMode}
         />
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           <Field label={countMode ? copy.startDate : copy.deadlineStart}>
             {(id) => <Input id={id} type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />}
           </Field>

@@ -127,13 +127,13 @@ export default function SlugGenerator() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
         <Field label={copy.inputLabel}>
           {(id) => (
-            <Textarea id={id} value={input} onChange={(e) => setInput(e.target.value)} rows={5} className="resize-y" />
+            <Textarea id={id} value={input} onChange={(e) => setInput(e.target.value)} rows={5} className="resize-y max-md:h-24" />
           )}
         </Field>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
           <OptionToggle
             label={copy.separatorLabel}
             value={hyphen}

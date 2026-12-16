@@ -143,8 +143,8 @@ export default function GenerateCreditCard() {
         </ToolLink>
       }
     >
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">
+        <div className="grid grid-cols-2 gap-4 sm:gap-5">
           <div className="space-y-2">
             <Label className="text-sm font-medium text-foreground">{copy.brand}</Label>
             <Select value={brandId} onValueChange={setBrandId}>
@@ -172,7 +172,7 @@ export default function GenerateCreditCard() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 max-md:order-first max-md:[&>*]:flex-1">
           <Button onClick={handleGenerate} className="px-8">
             {ui.generator.generate}
           </Button>
@@ -182,30 +182,28 @@ export default function GenerateCreditCard() {
         </div>
       </div>
 
-      {cards.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-primary/20 bg-primary/5 p-5">
-          <table className="w-full min-w-[420px] text-left">
-            <thead>
-              <tr className="text-xs font-medium text-muted-foreground">
-                <th className="pb-2 font-medium">{copy.brand}</th>
-                <th className="pb-2 font-medium">{copy.number}</th>
-                <th className="pb-2 font-medium">{copy.expiry}</th>
-                <th className="pb-2 font-medium">CVV</th>
+      <div className="overflow-x-auto max-md:min-h-[92px] max-md:max-h-56 max-md:overflow-y-auto rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5">
+        <table className="w-full text-left sm:min-w-[420px]">
+          <thead>
+            <tr className="text-xs font-medium text-muted-foreground">
+              <th className="pb-2 font-medium max-sm:hidden">{copy.brand}</th>
+              <th className="pb-2 font-medium">{copy.number}</th>
+              <th className="pb-2 font-medium">{copy.expiry}</th>
+              <th className="pb-2 font-medium">CVV</th>
+            </tr>
+          </thead>
+          <tbody className="font-mono text-foreground">
+            {cards.map((card, i) => (
+              <tr key={i}>
+                <td className="py-1 pr-4 font-sans text-sm text-muted-foreground max-sm:hidden">{card.brand}</td>
+                <td className="py-1 pr-4 font-semibold whitespace-nowrap sm:text-lg">{card.number}</td>
+                <td className="py-1 pr-4">{card.expiry}</td>
+                <td className="py-1">{card.cvv}</td>
               </tr>
-            </thead>
-            <tbody className="font-mono text-foreground">
-              {cards.map((card, i) => (
-                <tr key={i}>
-                  <td className="py-1 pr-4 font-sans text-sm text-muted-foreground">{card.brand}</td>
-                  <td className="py-1 pr-4 text-lg font-semibold">{card.number}</td>
-                  <td className="py-1 pr-4">{card.expiry}</td>
-                  <td className="py-1">{card.cvv}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <div className="space-y-8 border-t border-border pt-10">
         {copy.content}

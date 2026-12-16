@@ -206,7 +206,7 @@ export default function RadixConverter() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
         {BASES.map((base) => (
           <div key={base} className="space-y-2">
             <Label className="text-sm font-medium text-foreground">{copy.labels[base]}</Label>

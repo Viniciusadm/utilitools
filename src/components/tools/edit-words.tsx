@@ -202,17 +202,18 @@ export default function EditWords() {
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div>
         <Card>
-          <CardHeader>
+          <CardHeader className="max-md:hidden">
             <CardTitle className="text-lg">{copy.cardTitle}</CardTitle>
             <CardDescription>{copy.cardDescription}</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-5">
+          <CardContent className="space-y-4 max-md:p-4 md:space-y-5">
             <Textarea
               placeholder={copy.placeholder}
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={6}
-              className="resize-y"
+              aria-label={copy.cardTitle}
+              className="resize-y max-md:h-28"
             />
 
             <div className="flex items-center justify-between flex-wrap gap-2">

@@ -164,13 +164,13 @@ export default function CharacterCounter() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
         <Textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={copy.placeholder}
           aria-label={copy.textareaLabel}
-          className="min-h-[200px] text-base"
+          className="min-h-[112px] md:min-h-[200px] text-base"
         />
         <div className="flex flex-wrap gap-3">
           <Button variant="secondary" onClick={copyText} className="gap-2">
@@ -184,7 +184,7 @@ export default function CharacterCounter() {
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {metrics.map(({ label, value }) => (
-          <div key={label} className="rounded-lg border border-primary/20 bg-primary/5 p-4">
+          <div key={label} className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 md:p-4">
             <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
             <dd className="mt-1 font-mono text-xl font-semibold text-foreground">{value}</dd>
           </div>

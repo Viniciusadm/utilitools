@@ -113,7 +113,7 @@ export default function DivideRemainder() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label className="text-sm font-medium text-foreground">{copy.dividend}</Label>
           <Input

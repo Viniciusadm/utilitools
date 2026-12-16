@@ -179,7 +179,7 @@ export default function JwtDecoder() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-xs">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 shadow-xs">
         <Field label={copy.tokenLabel}>
           {(id) => (
             <Textarea
@@ -188,7 +188,7 @@ export default function JwtDecoder() {
               onChange={(e) => setToken(e.target.value)}
               rows={5}
               spellCheck={false}
-              className="break-all font-mono text-[13px] resize-y"
+              className="break-all font-mono text-[13px] resize-y max-md:h-24"
             />
           )}
         </Field>

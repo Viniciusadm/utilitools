@@ -168,7 +168,7 @@ export default function GenerateNames() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
-      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">
         <div className="space-y-2">
           <Label className="text-sm font-medium text-foreground">{copy.genderLabel}</Label>
           <div className="flex gap-2">
@@ -191,7 +191,7 @@ export default function GenerateNames() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 max-md:order-first max-md:[&>*]:flex-1">
           <Button onClick={handleGenerate} className="px-8">{copy.generate}</Button>
           <Button variant="secondary" onClick={handleCopy} disabled={!output} className="gap-2">
             <Copy className="h-4 w-4" /> {copy.copy}
@@ -199,12 +199,10 @@ export default function GenerateNames() {
         </div>
       </div>
 
-      {output && (
-        <div className="rounded-lg border border-primary/20 bg-primary/5 p-5">
-          <p className="text-sm font-medium text-muted-foreground mb-2">{copy.generatedName}</p>
-          <p className="text-xl font-semibold text-foreground tracking-wide">{output}</p>
-        </div>
-      )}
+      <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5">
+        <p className="text-sm font-medium text-muted-foreground mb-2">{copy.generatedName}</p>
+        <p className="min-h-7 text-xl font-semibold text-foreground tracking-wide">{output}</p>
+      </div>
 
       <div className="space-y-8 border-t border-border pt-10">
         {copy.content}
