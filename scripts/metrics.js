@@ -191,7 +191,7 @@ async function analytics(token) {
 }
 
 async function measureSpeed(token, path, strategy) {
-  const params = new URLSearchParams({ url: `${siteUrl}${path}`, strategy, locale: "pt-BR" });
+  const params = new URLSearchParams({ url: `${siteUrl}${path}?pagespeed`, strategy, locale: "pt-BR" });
   for (const category of SPEED_CATEGORIES) params.append("category", category);
   const url = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${params}`;
   const { lighthouseResult, loadingExperience, originLoadingExperience } = await request(url, { token }).catch(() =>

@@ -6,6 +6,7 @@ export function analyticsScript() {
   const hostname = new URL(getSiteUrl()).hostname;
   return [
     `if(location.hostname===${JSON.stringify(hostname)}){`,
+    `if(/[?&]pagespeed\\b/.test(location.search))window['ga-disable-${MEASUREMENT_ID}']=true;`,
     "window.dataLayer=window.dataLayer||[];",
     "function gtag(){dataLayer.push(arguments)}",
     "gtag('js',new Date());",

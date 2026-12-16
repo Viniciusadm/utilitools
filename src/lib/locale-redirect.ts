@@ -4,7 +4,7 @@ type RedirectOptions = { storageKey: string; hreflang: Record<string, string> };
 
 function redirectToPreferredLocale({ storageKey, hreflang }: RedirectOptions) {
   try {
-    if (navigator.webdriver) return;
+    if (/[?&]pagespeed\b/.test(location.search)) return;
     if (/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) return;
     if (localStorage.getItem(storageKey)) return;
     const preferred = (navigator.languages && navigator.languages[0]) || navigator.language || "";
