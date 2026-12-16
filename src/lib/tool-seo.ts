@@ -894,14 +894,19 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "calcular-idade": {
-    title: "Calcular Idade Exata pela Data de Nascimento",
+    title: "Calculadora de Idade Exata pela Data de Nascimento",
     description:
-      "Calcule sua idade exata em anos, meses e dias a partir da data de nascimento. Veja também o total de dias vividos e quantos dias faltam para o aniversário.",
+      "Descubra quantos anos você tem: idade exata em anos, meses e dias pela data de nascimento e tabela com a idade de quem nasceu em cada ano.",
     faq: [
       {
         question: "Como calcular a idade pela data de nascimento?",
         answer:
           "Subtraia o ano de nascimento do ano atual e diminua 1 se o aniversário deste ano ainda não chegou. A calculadora faz isso automaticamente e mostra também meses e dias.",
+      },
+      {
+        question: "Se eu tenho 18 anos, em que ano eu nasci?",
+        answer:
+          "Subtraia a idade do ano atual. Se você já fez aniversário neste ano, o resultado é o seu ano de nascimento. Se ainda não fez, diminua mais 1. A conta é a mesma para qualquer idade.",
       },
       {
         question: "Como fica a idade de quem nasceu em 29 de fevereiro?",

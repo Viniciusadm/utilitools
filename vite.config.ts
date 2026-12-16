@@ -8,6 +8,7 @@ const siteUrl = (process.env.VITE_SITE_URL || 'https://utilitools.com.br').repla
 export default defineConfig({
   define: {
     'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl),
+    'import.meta.env.VITE_BUILD_YEAR': JSON.stringify(new Date().getFullYear()),
   },
   plugins: [react(), tailwindcss()],
   resolve: {

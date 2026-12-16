@@ -8,6 +8,7 @@ import { calculateAge, type Age } from "@/lib/age";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
 
 const ISO_DATE = "yyyy-MM-dd";
+const OLDEST_AGE = 100;
 
 type CountFormatter = (value: number) => string;
 
@@ -33,6 +34,13 @@ const pt = {
   nextBirthday: "Próximo aniversário",
   birthdayToday: "Hoje! 🎉",
   daysUntil: (days: number, n: CountFormatter) => `em ${n(days)} ${days === 1 ? "dia" : "dias"}`,
+  tableTitle: (year: number) => `Quem nasceu em cada ano tem quantos anos em ${year}?`,
+  tableIntro: (year: number) =>
+    `Quem nasceu em 1990 tem ${year - 1990} anos em ${year} se já fez aniversário, ou ${year - 1991} se ainda vai fazer. Veja a idade para os outros anos de nascimento:`,
+  tableBirthYear: "Nasceu em",
+  tableAfterBirthday: "Já fez aniversário",
+  tableBeforeBirthday: "Ainda vai fazer",
+  tableAge: (years: number) => `${years} ${years === 1 ? "ano" : "anos"}`,
   content: (
     <>
       <section>
@@ -81,6 +89,13 @@ const en: typeof pt = {
   nextBirthday: "Next birthday",
   birthdayToday: "Today! 🎉",
   daysUntil: (days: number, n: CountFormatter) => `in ${n(days)} ${days === 1 ? "day" : "days"}`,
+  tableTitle: (year: number) => `How old are you in ${year} by birth year?`,
+  tableIntro: (year: number) =>
+    `Someone born in 1990 is ${year - 1990} in ${year} if their birthday has passed, or ${year - 1991} if it is still to come. Find the age for other birth years:`,
+  tableBirthYear: "Born in",
+  tableAfterBirthday: "Birthday has passed",
+  tableBeforeBirthday: "Birthday still to come",
+  tableAge: (years: number) => `${years} ${years === 1 ? "year" : "years"}`,
   content: (
     <>
       <section>
@@ -119,9 +134,12 @@ export default function AgeCalculator() {
   const referenceId = useId();
   const [birthDate, setBirthDate] = useState("");
   const [referenceDate, setReferenceDate] = useState("");
+  const [currentYear, setCurrentYear] = useState(import.meta.env.VITE_BUILD_YEAR);
 
   useEffect(() => {
-    setReferenceDate(format(new Date(), ISO_DATE));
+    const today = new Date();
+    setReferenceDate(format(today, ISO_DATE));
+    setCurrentYear(today.getFullYear());
   }, []);
 
   const integerFormat = new Intl.NumberFormat(INTL_LOCALE[locale]);
@@ -184,6 +202,36 @@ export default function AgeCalculator() {
       )}
 
       <div className="space-y-8 border-t border-border pt-10">
+        <section>
+          <h2 className="text-lg font-semibold text-foreground mb-2">{copy.tableTitle(currentYear)}</h2>
+          <p className="text-[15px] leading-7 text-muted-foreground">{copy.tableIntro(currentYear)}</p>
+          <div
+            className="mt-4 max-h-96 overflow-auto rounded-lg border border-border"
+            tabIndex={0}
+            role="region"
+            aria-label={copy.tableTitle(currentYear)}
+          >
+            <table className="w-full text-left text-sm">
+              <thead className="sticky top-0 bg-muted text-foreground">
+                <tr>
+                  <th scope="col" className="px-4 py-2 font-medium">{copy.tableBirthYear}</th>
+                  <th scope="col" className="px-4 py-2 font-medium">{copy.tableAfterBirthday}</th>
+                  <th scope="col" className="px-4 py-2 font-medium">{copy.tableBeforeBirthday}</th>
+                </tr>
+              </thead>
+              <tbody className="text-muted-foreground">
+                {Array.from({ length: OLDEST_AGE }, (_, index) => index + 1).map((years) => (
+                  <tr key={years} className="border-t border-border">
+                    <th scope="row" className="px-4 py-2 font-mono font-medium text-foreground">{currentYear - years}</th>
+                    <td className="px-4 py-2">{copy.tableAge(years)}</td>
+                    <td className="px-4 py-2">{copy.tableAge(years - 1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         {copy.content}
 
         <ToolFaq toolId="calcular-idade" />

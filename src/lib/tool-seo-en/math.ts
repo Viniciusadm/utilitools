@@ -37,6 +37,11 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
           "Subtract the birth year from the current year, then subtract 1 if this year's birthday has not happened yet. The calculator does this automatically and also shows the months and days.",
       },
       {
+        question: "If I am 18, what year was I born?",
+        answer:
+          "Subtract your age from the current year. If you have already had your birthday this year, the result is your birth year. If not, subtract 1 more. The same steps work for any age.",
+      },
+      {
         question: "How is age calculated for someone born on February 29?",
         answer: "In non-leap years, the calculator treats February 28 as the birthday.",
       },
