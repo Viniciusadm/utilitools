@@ -166,17 +166,21 @@ function parseDateTimeInput(value: string, utc: boolean) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function ValueRow({ label, value, copyable = false }: { label: string; value: string; copyable?: boolean }) {
+type ValueRowProps = { label: string; value: string; copyable?: boolean; pending?: boolean };
+
+function ValueRow({ label, value, copyable = false, pending = false }: ValueRowProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border py-2 first:border-t-0">
       <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd className="flex items-center gap-2 font-mono text-sm text-foreground">
-        <span className="break-all">{value}</span>
-        {copyable && <CopyButton value={value} label="" variant="ghost" className="h-7 px-2" />}
+        <span className={pending ? "invisible break-all" : "break-all"}>{value}</span>
+        {copyable && <CopyButton value={pending ? "" : value} label="" variant="ghost" className="h-7 px-2" />}
       </dd>
     </div>
   );
 }
+
+const PLACEHOLDER_DATE = new Date(Number(DEFAULT_TIMESTAMP) * 1000);
 
 export default function UnixTimestamp() {
   const copy = useCopy({ pt, en });
@@ -197,6 +201,7 @@ export default function UnixTimestamp() {
 
   const parsed = useMemo(() => parseTimestamp(timestamp), [timestamp]);
   const typedDate = useMemo(() => parseDateTimeInput(dateInput, utcInput), [dateInput, utcInput]);
+  const shownDate = now ? typedDate : PLACEHOLDER_DATE;
 
   const utcFormat = new Intl.DateTimeFormat(intlLocale, { dateStyle: "full", timeStyle: "long", timeZone: "UTC" });
   const localFormat = new Intl.DateTimeFormat(intlLocale, { dateStyle: "full", timeStyle: "long" });
@@ -206,8 +211,8 @@ export default function UnixTimestamp() {
       <div className="rounded-lg border border-primary/20 bg-primary/5 p-5">
         <p className="text-sm font-medium text-muted-foreground">{copy.now}</p>
         <dl className="mt-1">
-          <ValueRow label={copy.seconds} value={now ? String(toUnixSeconds(now)) : "—"} copyable={now !== null} />
-          <ValueRow label={copy.milliseconds} value={now ? String(now.getTime()) : "—"} copyable={now !== null} />
+          <ValueRow label={copy.seconds} value={String(toUnixSeconds(now ?? PLACEHOLDER_DATE))} copyable pending={!now} />
+          <ValueRow label={copy.milliseconds} value={String((now ?? PLACEHOLDER_DATE).getTime())} copyable pending={!now} />
         </dl>
       </div>
 
@@ -228,8 +233,8 @@ export default function UnixTimestamp() {
           <dl>
             <ValueRow label={copy.iso} value={parsed.date.toISOString()} copyable />
             <ValueRow label={copy.utc} value={utcFormat.format(parsed.date)} />
-            {now && <ValueRow label={copy.local} value={localFormat.format(parsed.date)} />}
-            {now && <ValueRow label={copy.relative} value={relativeTime(parsed.date, now, intlLocale)} />}
+            <ValueRow label={copy.local} value={(now ? localFormat : utcFormat).format(parsed.date)} pending={!now} />
+            <ValueRow label={copy.relative} value={now ? relativeTime(parsed.date, now, intlLocale) : "—"} pending={!now} />
           </dl>
         ) : (
           timestamp.trim() && <p className="text-sm text-destructive">{copy.invalid}</p>
@@ -258,11 +263,11 @@ export default function UnixTimestamp() {
             falseLabel={copy.localZone}
           />
         </div>
-        {typedDate && (
+        {shownDate && (
           <dl>
-            <ValueRow label={copy.seconds} value={String(toUnixSeconds(typedDate))} copyable />
-            <ValueRow label={copy.milliseconds} value={String(typedDate.getTime())} copyable />
-            <ValueRow label={copy.iso} value={typedDate.toISOString()} copyable />
+            <ValueRow label={copy.seconds} value={String(toUnixSeconds(shownDate))} copyable pending={!now} />
+            <ValueRow label={copy.milliseconds} value={String(shownDate.getTime())} copyable pending={!now} />
+            <ValueRow label={copy.iso} value={shownDate.toISOString()} copyable pending={!now} />
           </dl>
         )}
       </section>

@@ -1,5 +1,5 @@
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -68,6 +68,12 @@ const LOREM_WORDS = [
   "ullam","unde","ut","vel","velit","veniam","veritatis","vero",
   "vitae","voluptas","voluptatem","voluptatibus","voluptatum"
 ];
+
+const CLASSIC_LOREM = [
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+  "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+  "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+].join("\n\n");
 
 function randomWord() {
   return LOREM_WORDS[Math.floor(Math.random() * LOREM_WORDS.length)];
@@ -207,11 +213,7 @@ export default function GenerateLorem() {
   const uiCopy = useUiCopy();
   const [unit, setUnit] = useState<LoremUnit>("paragraphs");
   const [quantity, setQuantity] = useState(3);
-  const [output, setOutput] = useState("");
-
-  useEffect(() => {
-    setOutput(generateByParagraphs(3));
-  }, []);
+  const [output, setOutput] = useState(CLASSIC_LOREM);
 
   const stats = useMemo(() => {
     if (!output) return { chars: 0, words: 0, lines: 0 };

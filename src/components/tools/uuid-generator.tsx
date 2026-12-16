@@ -142,6 +142,8 @@ function clampQuantity(value: string) {
   return Number.isNaN(parsed) ? 1 : Math.min(Math.max(parsed, 1), MAX_QUANTITY);
 }
 
+const PLACEHOLDER_UUIDS = Array.from({ length: 5 }, () => "00000000-0000-4000-8000-000000000000");
+
 export default function UuidGenerator() {
   const copy = useCopy({ pt, en });
   const [isV4, setIsV4] = useState(true);
@@ -163,7 +165,8 @@ export default function UuidGenerator() {
     regenerate();
   }, [regenerate]);
 
-  const formatted = uuids.map((uuid) => formatUuid(uuid, { uppercase, hyphens }));
+  const ready = uuids.length > 0;
+  const formatted = (ready ? uuids : PLACEHOLDER_UUIDS).map((uuid) => formatUuid(uuid, { uppercase, hyphens }));
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
@@ -199,21 +202,19 @@ export default function UuidGenerator() {
         </Button>
       </div>
 
-      {formatted.length > 0 && (
-        <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5 space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-medium text-muted-foreground">{copy.result(formatted.length)}</p>
-            <CopyButton value={formatted.join("\n")} label={formatted.length > 1 ? copy.copyAll : undefined} />
-          </div>
-          <ul className="max-h-44 md:max-h-[420px] overflow-auto space-y-1 font-mono text-sm text-foreground">
-            {formatted.map((uuid, i) => (
-              <li key={i} className="break-all">
-                {uuid}
-              </li>
-            ))}
-          </ul>
+      <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5 space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm font-medium text-muted-foreground">{copy.result(formatted.length)}</p>
+          <CopyButton value={ready ? formatted.join("\n") : ""} label={formatted.length > 1 ? copy.copyAll : undefined} />
         </div>
-      )}
+        <ul className="max-h-44 md:max-h-[420px] overflow-auto space-y-1 font-mono text-sm text-foreground">
+          {formatted.map((uuid, i) => (
+            <li key={i} className={ready ? "break-all" : "invisible break-all"}>
+              {uuid}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="space-y-8 border-t border-border pt-10">
         {copy.content}

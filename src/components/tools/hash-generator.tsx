@@ -14,7 +14,6 @@ const pt = {
   title: "Gerador de Hash MD5, SHA-1 e SHA-256",
   intro:
     "Gere hash MD5, SHA-1, SHA-256, SHA-384 e SHA-512 de qualquer texto, todos ao mesmo tempo. Útil para conferir integridade de arquivos, comparar valores e testar integrações.",
-  defaultText: "UtiliTools",
   inputLabel: "Texto",
   uppercase: "Hash em letras maiúsculas",
   unavailable: "Seu navegador não liberou a API de criptografia nesta página. Os hashes SHA precisam de HTTPS.",
@@ -76,7 +75,6 @@ const en: typeof pt = {
   title: "MD5, SHA-1 and SHA-256 Hash Generator",
   intro:
     "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text, all at once. Handy for checking file integrity, comparing values and testing integrations.",
-  defaultText: "UtiliTools",
   inputLabel: "Text",
   uppercase: "Uppercase hash",
   unavailable: "Your browser blocked the Web Crypto API on this page. SHA hashes require HTTPS.",
@@ -136,11 +134,23 @@ const en: typeof pt = {
 
 type Hashes = Partial<Record<HashAlgorithm, string>>;
 
+const SAMPLE_TEXT = "UtiliTools";
+
+const SAMPLE_HASHES: Hashes = {
+  "MD5": "d34dc7c3d86a1b41d9e0a65082c08b67",
+  "SHA-1": "5a3c2023c971a10fa6d95a2f63df9fede542bec0",
+  "SHA-256": "d38fbc03a0f2605c377d0136f78fbbd704131cc25d590aa1769ac8549a51276d",
+  "SHA-384":
+    "d922e23f55fbaa76d3b5eee7724978b44546f62436b16e411d02c872abbb134632bd3966f0ca428b0152c0ee1d2b73b1",
+  "SHA-512":
+    "2aabd78f5a95209434449a8807b8389f504afee1632a56c42dc57f029465a640928d9af2bc88afac9712989c366f8a5682a707572be9d099f2229c2d323de6f9",
+};
+
 export default function HashGenerator() {
   const copy = useCopy({ pt, en });
-  const [input, setInput] = useState(copy.defaultText);
+  const [input, setInput] = useState(SAMPLE_TEXT);
   const [uppercase, setUppercase] = useState(false);
-  const [hashes, setHashes] = useState<Hashes>({});
+  const [hashes, setHashes] = useState<Hashes>(SAMPLE_HASHES);
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
