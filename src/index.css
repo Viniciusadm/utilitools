@@ -10,10 +10,70 @@
   }
 }
 
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 106.17%;
+  ascent-override: 91.27%;
+  descent-override: 22.70%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  size-adjust: 101.06%;
+  ascent-override: 95.88%;
+  descent-override: 23.85%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback Roboto";
+  font-weight: 100 500;
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  size-adjust: 105.36%;
+  ascent-override: 91.97%;
+  descent-override: 22.87%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback Roboto";
+  font-weight: 600 900;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 100.29%;
+  ascent-override: 96.62%;
+  descent-override: 24.03%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Fallback";
+  font-weight: 100 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  size-adjust: 100.00%;
+  ascent-override: 93.00%;
+  descent-override: 27.00%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Fallback Roboto";
+  font-weight: 100 900;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 99.24%;
+  ascent-override: 93.72%;
+  descent-override: 27.21%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   :root {
-    --font-inter: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-bricolage: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-inter: "Inter Variable", "Inter Fallback", "Inter Fallback Roboto", ui-sans-serif, system-ui, sans-serif;
+    --font-bricolage: "Bricolage Grotesque Variable", "Bricolage Fallback", "Bricolage Fallback Roboto", ui-sans-serif, system-ui, sans-serif;
     --font-jetbrains-mono: "JetBrains Mono Variable", ui-monospace, monospace;
   }
 }

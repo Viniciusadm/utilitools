@@ -182,7 +182,7 @@ export default function GenerateCreditCard() {
         </div>
       </div>
 
-      <div tabIndex={0} className="overflow-x-auto max-md:min-h-[92px] max-md:max-h-56 max-md:overflow-y-auto rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5">
+      <div tabIndex={0} className="overflow-x-auto max-md:max-h-56 max-md:overflow-y-auto rounded-lg border border-primary/20 bg-primary/5 p-4 max-md:-order-1 md:p-5">
         <table className="w-full text-left sm:min-w-[420px]">
           <thead>
             <tr className="text-xs font-medium text-muted-foreground">
@@ -193,6 +193,14 @@ export default function GenerateCreditCard() {
             </tr>
           </thead>
           <tbody className="font-mono text-foreground">
+            {cards.length === 0 && (
+              <tr className="invisible">
+                <td className="py-1 max-sm:hidden">—</td>
+                <td className="py-1 font-semibold sm:text-lg">—</td>
+                <td className="py-1">—</td>
+                <td className="py-1">—</td>
+              </tr>
+            )}
             {cards.map((card, i) => (
               <tr key={i}>
                 <td className="py-1 pr-4 font-sans text-sm text-muted-foreground max-sm:hidden">{card.brand}</td>
