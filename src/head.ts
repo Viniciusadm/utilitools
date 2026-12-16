@@ -1,3 +1,4 @@
+import { analyticsScript } from "@/lib/analytics";
 import { HTML_LANG, OG_LOCALE, LOCALES, type Locale, type Localized } from "@/lib/i18n";
 import { localeRedirectScript } from "@/lib/locale-redirect";
 import { absoluteUrl } from "@/lib/site";
@@ -205,5 +206,6 @@ export function renderHead(route: Route) {
       ? [`<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`]
       : []),
     ...(index ? [`<script>${localeRedirectScript()}</script>`] : []),
+    `<script>${analyticsScript()}</script>`,
   ].join("\n    ");
 }
