@@ -3,6 +3,7 @@ import { format, parseISO } from "date-fns";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { calculateAge, type Age } from "@/lib/age";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
@@ -151,12 +152,7 @@ export default function AgeCalculator() {
   const invalidRange = birth !== null && reference !== null && age === null;
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-xs">
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
@@ -238,6 +234,6 @@ export default function AgeCalculator() {
 
         <RelatedTools ids={["contar-dias", "calculadora-de-porcentagem", "calcular-tres"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

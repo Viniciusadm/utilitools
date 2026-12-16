@@ -3,6 +3,7 @@ import { Copy, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -162,12 +163,7 @@ export default function CharacterCounter() {
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
         <Textarea
           value={text}
@@ -226,6 +222,6 @@ export default function CharacterCounter() {
 
         <RelatedTools ids={["editar-texto", "cortar-texto", "remover-acentos", "editar-palavras", "gerar-lorem"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

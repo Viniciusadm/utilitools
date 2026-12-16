@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { useCopy, useLocale, type Locale } from "@/lib/i18n";
 import {
@@ -276,12 +277,7 @@ export default function PercentageCalculator() {
   const [changeTo, setChangeTo] = useState("65");
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="grid gap-4">
         <CalculatorCard
           title={copy.percentOf.title}
@@ -332,6 +328,6 @@ export default function PercentageCalculator() {
 
         <RelatedTools ids={["calcular-tres", "calcular-resto", "numeros-por-extenso", "calcular-idade"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

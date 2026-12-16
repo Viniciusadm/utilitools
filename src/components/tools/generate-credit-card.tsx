@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolLink } from "@/components/tool-link";
 import { ToolSection } from "@/components/tool-section";
@@ -133,15 +134,15 @@ export default function GenerateCreditCard() {
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-        <ToolLink id="validar-cartao-de-credito" className="text-primary text-sm hover:underline mt-1 inline-block">
+    <ToolLayout
+      title={copy.title}
+      intro={copy.intro}
+      action={
+        <ToolLink id="validar-cartao-de-credito" className="text-primary text-sm hover:underline inline-block">
           {ui.generator.switchToValidate}
         </ToolLink>
-      </div>
-
+      }
+    >
       <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
@@ -211,6 +212,6 @@ export default function GenerateCreditCard() {
         <ToolFaq toolId="gerar-cartao-de-credito" />
         <RelatedTools ids={["validar-cartao-de-credito", "gerar-cpf", "gerar-cnpj", "gerador-de-senha"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

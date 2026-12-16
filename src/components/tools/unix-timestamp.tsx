@@ -4,6 +4,7 @@ import { CopyButton } from "@/components/copy-button";
 import { Field } from "@/components/form-field";
 import { OptionToggle } from "@/components/option-toggle";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolSection } from "@/components/tool-section";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
@@ -201,12 +202,7 @@ export default function UnixTimestamp() {
   const localFormat = new Intl.DateTimeFormat(intlLocale, { dateStyle: "full", timeStyle: "long" });
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="rounded-lg border border-primary/20 bg-primary/5 p-5">
         <p className="text-sm font-medium text-muted-foreground">{copy.now}</p>
         <dl className="mt-1">
@@ -276,6 +272,6 @@ export default function UnixTimestamp() {
         <ToolFaq toolId="converter-timestamp" />
         <RelatedTools ids={["decodificar-jwt", "contar-dias", "calcular-dias-uteis", "gerador-de-uuid"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

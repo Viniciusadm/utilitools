@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { OptionToggle } from "@/components/option-toggle";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLink } from "@/components/tool-link";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { toast } from "@/hooks/use-toast";
 import { useUiCopy } from "@/i18n/ui";
@@ -63,15 +64,15 @@ export function DocumentGenerator({
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{intro}</p>
-        <ToolLink id={validateToolId} className="text-primary text-sm hover:underline mt-1 inline-block">
+    <ToolLayout
+      title={title}
+      intro={intro}
+      action={
+        <ToolLink id={validateToolId} className="text-primary text-sm hover:underline inline-block">
           {copy.generator.switchToValidate}
         </ToolLink>
-      </div>
-
+      }
+    >
       <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
         <div className="grid gap-5 sm:grid-cols-2">
           {supportsPunctuation && (
@@ -137,6 +138,6 @@ export function DocumentGenerator({
         <ToolFaq toolId={toolId} />
         <RelatedTools ids={related} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

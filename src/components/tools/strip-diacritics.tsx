@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { Copy } from "lucide-react";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
 import { useUiCopy } from "@/i18n/ui";
@@ -163,12 +164,7 @@ export default function StripDiacritics() {
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-2">
         <Label className="text-sm font-medium text-foreground">{copy.textLabel}</Label>
         <Textarea
@@ -200,6 +196,6 @@ export default function StripDiacritics() {
 
         <RelatedTools ids={["editar-texto", "dividir-texto", "cortar-texto", "editar-palavras"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

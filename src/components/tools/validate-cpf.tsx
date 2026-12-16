@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CheckCircle, XCircle } from "lucide-react";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { useCopy } from "@/lib/i18n";
 
@@ -31,7 +32,7 @@ function validateCpfDigits(value: string): boolean {
 const pt = {
   title: "Validar CPF",
   intro:
-    "Valide rapidamente um CPF para verificar se ele é válido de acordo com as regras oficiais da Receita Federal. Basta digitar o número no campo abaixo e clicar em validar para obter o resultado instantaneamente.",
+    "Valide rapidamente um CPF para verificar se ele é válido de acordo com as regras oficiais da Receita Federal. Basta digitar o número no campo e clicar em validar para obter o resultado instantaneamente.",
   validate: "Validar",
   valid: "CPF válido",
   validDetail: "O número informado possui dígitos verificadores corretos.",
@@ -84,7 +85,7 @@ const pt = {
 const en: typeof pt = {
   title: "CPF Validator",
   intro:
-    "Quickly check whether a Brazilian CPF number is valid according to the official rules of the Receita Federal (Brazil's federal tax authority). Type the number in the field below and click validate to get the result instantly.",
+    "Quickly check whether a Brazilian CPF number is valid according to the official rules of the Receita Federal (Brazil's federal tax authority). Type the number in the field and click validate to get the result instantly.",
   validate: "Validate",
   valid: "Valid CPF",
   validDetail: "The number has correct check digits.",
@@ -152,12 +153,7 @@ export default function ValidateCPF() {
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-5">
         <div className="space-y-2 sm:w-80">
           <Label className="text-sm font-medium text-foreground">CPF</Label>
@@ -202,6 +198,6 @@ export default function ValidateCPF() {
 
         <RelatedTools ids={["gerar-cpf", "validar-cnpj", "validar-cnh", "validar-rg", "validar-rj"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { toast } from "@/hooks/use-toast";
 import { useCopy } from "@/lib/i18n";
@@ -197,12 +198,7 @@ export default function PasswordGenerator() {
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-6 shadow-xs">
         <div className="space-y-3">
           <output
@@ -264,6 +260,6 @@ export default function PasswordGenerator() {
 
         <RelatedTools ids={["gerar-numeros", "sorteador-de-nomes", "gerar-nomes", "gerar-cpf"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLink } from "@/components/tool-link";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { useUiCopy } from "@/i18n/ui";
 
@@ -50,15 +51,15 @@ export function DocumentValidator({
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{intro}</p>
-        <ToolLink id={generateToolId} className="text-primary text-sm hover:underline mt-1 inline-block">
+    <ToolLayout
+      title={title}
+      intro={intro}
+      action={
+        <ToolLink id={generateToolId} className="text-primary text-sm hover:underline inline-block">
           {copy.validator.switchToGenerate}
         </ToolLink>
-      </div>
-
+      }
+    >
       <form
         className="space-y-5"
         onSubmit={(e) => {
@@ -110,6 +111,6 @@ export function DocumentValidator({
         <ToolFaq toolId={toolId} />
         <RelatedTools ids={related} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

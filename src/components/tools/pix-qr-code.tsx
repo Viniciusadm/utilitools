@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Field } from "@/components/form-field";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolSection } from "@/components/tool-section";
 import { toast } from "@/hooks/use-toast";
@@ -231,12 +232,7 @@ export default function PixQrCode() {
   const keyPlaceholder = keyType === "email" ? copy.emailPlaceholder : KEY_PLACEHOLDERS[keyType];
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5 shadow-xs">
           <div className="grid gap-5 sm:grid-cols-2">
@@ -330,6 +326,6 @@ export default function PixQrCode() {
         <ToolFaq toolId="gerador-de-qr-code-pix" />
         <RelatedTools ids={["calculadora-de-juros-compostos", "calculadora-de-porcentagem", "validar-cpf", "validar-cnpj"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

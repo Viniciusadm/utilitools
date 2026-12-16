@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CheckCircle, XCircle } from "lucide-react";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { useCopy } from "@/lib/i18n";
 
@@ -167,12 +168,7 @@ export default function ValidateCNH() {
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="space-y-5">
         <div className="space-y-2 sm:w-80">
           <Label className="text-sm font-medium text-foreground">CNH</Label>
@@ -218,6 +214,6 @@ export default function ValidateCNH() {
 
         <RelatedTools ids={["gerar-cnh", "validar-cpf", "validar-cnpj", "validar-rg", "validar-rj"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

@@ -22,10 +22,11 @@ const {
 const template = await readFile(`${dist}index.html`, "utf-8");
 
 async function writePage(route, file) {
+  const body = await render(route);
   const html = template
     .replace('lang="pt-BR"', `lang="${renderHtmlLang(route)}"`)
-    .replace("<!--app-head-->", renderHead(route))
-    .replace("<!--app-html-->", await render(route));
+    .replace("<!--app-head-->", () => renderHead(route))
+    .replace("<!--app-html-->", () => body);
   await mkdir(`${dist}${file}`.replace(/[^/]+$/, ""), { recursive: true });
   await writeFile(`${dist}${file}`, html);
   console.log(`Prerendered dist/${file}`);

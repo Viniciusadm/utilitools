@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toast } from "@/hooks/use-toast";
 import { ArrowUpDown, Shuffle, Copy, Undo2, Trash2, ArrowDownUp } from "lucide-react";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
@@ -198,12 +199,7 @@ export default function EditWords() {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-2 text-muted-foreground leading-relaxed max-w-prose">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div>
         <Card>
           <CardHeader>
@@ -270,6 +266,6 @@ export default function EditWords() {
 
         <RelatedTools ids={["editar-texto"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

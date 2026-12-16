@@ -37,7 +37,7 @@ export function AppLayout({ children, alternates }: { children: ReactNode; alter
             </div>
           </header>
 
-          <main className="flex-1 px-5 py-10 md:px-10 md:py-14 max-w-4xl w-full mx-auto">{children}</main>
+          <main className="flex-1 px-5 py-5 md:px-10 md:py-14 max-w-4xl w-full mx-auto">{children}</main>
 
           <footer className="border-t border-border">
             <div className="max-w-4xl mx-auto px-5 md:px-10 py-6 text-sm text-muted-foreground">

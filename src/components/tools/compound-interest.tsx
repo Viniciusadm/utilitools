@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { OptionToggle } from "@/components/option-toggle";
 import { Field } from "@/components/form-field";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolSection } from "@/components/tool-section";
 import { simulateCompoundInterest } from "@/lib/compound-interest";
@@ -167,12 +168,7 @@ export default function CompoundInterest() {
   }, [initial, monthly, rate, yearlyRate, period, periodInYears, locale]);
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-xs">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label={copy.initialLabel}>
@@ -254,6 +250,6 @@ export default function CompoundInterest() {
         <ToolFaq toolId="calculadora-de-juros-compostos" />
         <RelatedTools ids={["calculadora-de-porcentagem", "gerador-de-qr-code-pix", "calcular-tres", "calcular-dias-uteis"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

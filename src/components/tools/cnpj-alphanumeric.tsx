@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolLink } from "@/components/tool-link";
 import { toast } from "@/hooks/use-toast";
@@ -204,12 +205,7 @@ export default function CnpjAlphanumeric() {
   ];
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-4 shadow-xs">
           <h2 className="text-base font-semibold text-foreground">{copy.validateTitle}</h2>
@@ -308,6 +304,6 @@ export default function CnpjAlphanumeric() {
 
         <RelatedTools ids={["validar-cnpj", "gerar-cnpj", "validar-cpf", "gerar-cpf"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { CheckCircle, XCircle, ShieldCheck } from "lucide-react";
 import { RelatedTools } from "@/components/related-tools";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolLink } from "@/components/tool-link";
 import { useUiCopy } from "@/i18n/ui";
@@ -14,7 +15,7 @@ import { isValidRGSP } from "@/lib/rg-sp";
 const pt = {
   title: "Validar RG – SSP SP",
   intro:
-    "Valide números de RG no padrão SSP SP de forma rápida e gratuita. Digite o RG abaixo e descubra se ele é válido de acordo com a regra de cálculo do dígito verificador.",
+    "Valide números de RG no padrão SSP SP de forma rápida e gratuita. Digite o RG e descubra se ele é válido de acordo com a regra de cálculo do dígito verificador.",
   lengthError: "Digite um RG com 9 caracteres",
   content: (
     <>
@@ -64,7 +65,7 @@ const pt = {
 const en: typeof pt = {
   title: "RG Validator – SSP SP (São Paulo)",
   intro:
-    "Validate Brazilian RG (state ID card) numbers in the São Paulo SSP SP format, quickly and for free. Enter the RG below to check whether it is valid according to the check digit rule.",
+    "Validate Brazilian RG (state ID card) numbers in the São Paulo SSP SP format, quickly and for free. Enter the RG to check whether it is valid according to the check digit rule.",
   lengthError: "Enter an RG with 9 characters",
   content: (
     <>
@@ -128,15 +129,15 @@ export default function ValidateRGSP() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-2 text-muted-foreground">{copy.intro}</p>
-        <ToolLink id="gerar-rg" className="text-primary hover:underline text-sm mt-2 inline-block">
+    <ToolLayout
+      title={copy.title}
+      intro={copy.intro}
+      action={
+        <ToolLink id="gerar-rg" className="text-primary hover:underline text-sm inline-block">
           {ui.validator.switchToGenerate}
         </ToolLink>
-      </div>
-
+      }
+    >
       <div className="space-y-4 rounded-lg border border-border bg-card p-5 sm:p-6 shadow-xs">
         <div className="space-y-2">
           <Label htmlFor="rg-sp-input">RG</Label>
@@ -174,11 +175,13 @@ export default function ValidateRGSP() {
         </div>
       )}
 
-      <div className="space-y-6 text-muted-foreground">{copy.content}</div>
+      <div className="space-y-8">
+        <div className="space-y-6 text-muted-foreground">{copy.content}</div>
 
-      <ToolFaq toolId="validar-rg" />
+        <ToolFaq toolId="validar-rg" />
 
-      <RelatedTools ids={["gerar-rg", "validar-cpf", "validar-cnpj", "validar-rj", "validar-cnh"]} />
-    </div>
+        <RelatedTools ids={["gerar-rg", "validar-cpf", "validar-cnpj", "validar-rj", "validar-cnh"]} />
+      </div>
+    </ToolLayout>
   );
 }

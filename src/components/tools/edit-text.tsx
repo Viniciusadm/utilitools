@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
 import { Copy, Undo2, Trash2, Shuffle, ArrowDownUp, CaseSensitive, CaseUpper, CaseLower, Type } from "lucide-react";
+import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
 import { useCopy } from "@/lib/i18n";
@@ -186,12 +187,7 @@ export default function EditText() {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
-        <p className="mt-2 text-muted-foreground leading-relaxed max-w-prose">{copy.intro}</p>
-      </div>
-
+    <ToolLayout title={copy.title} intro={copy.intro}>
       <div>
         <Card>
           <CardHeader>
@@ -253,6 +249,6 @@ export default function EditText() {
 
         <RelatedTools ids={["contador-de-caracteres", "editar-palavras", "dividir-texto", "cortar-texto"]} />
       </div>
-    </div>
+    </ToolLayout>
   );
 }

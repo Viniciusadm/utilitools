@@ -12,10 +12,10 @@ import { alternatePaths, routePath, type Route } from "./routes";
 function Home() {
   const copy = useUiCopy();
   return (
-    <div className="space-y-10">
-      <header className="max-w-2xl">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{copy.home.heading}</h1>
-        <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">{copy.home.intro}</p>
+    <div className="max-md:flex max-md:flex-col max-md:gap-5 md:space-y-10">
+      <header className="max-w-2xl max-md:contents">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-5xl">{copy.home.heading}</h1>
+        <p className="mt-4 text-[15px] leading-7 text-muted-foreground max-md:order-1 md:text-lg">{copy.home.intro}</p>
       </header>
       <ToolDirectory />
     </div>
@@ -27,7 +27,7 @@ function ToolPage({ category, Tool }: { category: NavCategory; Tool: ComponentTy
   const copy = useUiCopy();
   return (
     <>
-      <nav aria-label={copy.breadcrumbLabel} className="mb-6 text-sm text-muted-foreground">
+      <nav aria-label={copy.breadcrumbLabel} className="mb-2 text-sm text-muted-foreground md:mb-6">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
             <a href={homePath(locale)} className="hover:text-foreground transition-colors">

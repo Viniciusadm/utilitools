@@ -14,7 +14,7 @@ export function ToolDirectory() {
   const groups = useMemo(() => groupToolsByCategory(searchTools(query, locale)), [query, locale]);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 md:space-y-12">
       <div className="relative max-w-md">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <input
