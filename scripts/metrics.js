@@ -14,6 +14,24 @@ const siteUrl = `https://${domain}`;
 const withIndexing = process.argv.includes("--index");
 const PERIOD_DAYS = 28;
 const SEARCH_CONSOLE_LAG_DAYS = 3;
+const SPEED_PATHS = [
+  "/",
+  "/gerar-cpf/",
+  "/calcular-idade/",
+  "/contar-dias/",
+  "/gerador-de-qr-code-pix/",
+  "/formatar-json/",
+  "/en/cpf-generator/",
+];
+const SPEED_CONCURRENCY = 4;
+const SPEED_CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
+const SPEED_METRICS = {
+  fcp: "first-contentful-paint",
+  lcp: "largest-contentful-paint",
+  tbt: "total-blocking-time",
+  cls: "cumulative-layout-shift",
+  speedIndex: "speed-index",
+};
 
 function fail(message) {
   console.error(message);
@@ -41,7 +59,8 @@ async function accessToken() {
   const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
   const unsigned = `${encode({ alg: "RS256", typ: "JWT" })}.${encode({
     iss: key.client_email,
-    scope: "https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/analytics.readonly",
+    scope:
+      "openid https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/analytics.readonly",
     aud: "https://oauth2.googleapis.com/token",
     iat: now,
     exp: now + 3600,
@@ -171,8 +190,60 @@ async function analytics(token) {
   return { current, previous, total: total[0], previousTotal: previousTotal[0], pages, previousPages, channels, countries, events };
 }
 
+async function measureSpeed(token, path, strategy) {
+  const params = new URLSearchParams({ url: `${siteUrl}${path}`, strategy, locale: "pt-BR" });
+  for (const category of SPEED_CATEGORIES) params.append("category", category);
+  const url = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${params}`;
+  const { lighthouseResult, loadingExperience, originLoadingExperience } = await request(url, { token }).catch(() =>
+    request(url, { token }),
+  );
+  const { audits, categories, finalDisplayedUrl } = lighthouseResult;
+  const measuredPath = new URL(finalDisplayedUrl).pathname;
+  if (measuredPath !== path) throw new Error(`Redirecionou para ${measuredPath}`);
+  const failed = (category) =>
+    categories[category].auditRefs
+      .map(({ id }) => audits[id])
+      .filter(({ score, scoreDisplayMode }) => score !== null && score < 0.9 && scoreDisplayMode !== "informative")
+      .map(({ id, title, displayValue, metricSavings }) => ({ id, title, displayValue, metricSavings }));
+  return {
+    path,
+    strategy,
+    scores: Object.fromEntries(SPEED_CATEGORIES.map((id) => [id, Math.round(categories[id].score * 100)])),
+    metrics: Object.fromEntries(
+      Object.entries(SPEED_METRICS).map(([name, id]) => [name, Number(audits[id].numericValue.toFixed(3))]),
+    ),
+    failed: Object.fromEntries(SPEED_CATEGORIES.map((id) => [id, failed(id)])),
+    realUsers: {
+      page: loadingExperience?.origin_fallback ? null : (loadingExperience?.metrics ?? null),
+      origin: originLoadingExperience?.metrics ?? null,
+    },
+  };
+}
+
+async function pageSpeed(token) {
+  const queue = SPEED_PATHS.flatMap((path) => ["mobile", "desktop"].map((strategy) => ({ path, strategy })));
+  const results = [];
+  const worker = async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      const { path, strategy } = job;
+      results.push(
+        await measureSpeed(token, path, strategy).catch((error) => ({ path, strategy, error: error.message })),
+      );
+    }
+  };
+  await Promise.all(Array.from({ length: SPEED_CONCURRENCY }, worker));
+  if (results.every(({ error }) => error)) throw new Error(results[0].error);
+  results.sort(
+    (a, b) => b.strategy.localeCompare(a.strategy) || SPEED_PATHS.indexOf(a.path) - SPEED_PATHS.indexOf(b.path),
+  );
+  console.table(
+    results.map(({ path, strategy, scores, metrics, error }) => ({ path, strategy, ...scores, ...metrics, ...(error ? { error } : {}) })),
+  );
+  return results;
+}
+
 const token = await accessToken().catch((error) => fail(`Falha na autenticação: ${error.message}`));
-const sources = { searchConsole, analytics, ...(withIndexing ? { indexing } : {}) };
+const sources = { searchConsole, analytics, pageSpeed, ...(withIndexing ? { indexing } : {}) };
 const snapshot = { collectedAt: new Date().toISOString() };
 for (const [name, collect] of Object.entries(sources)) {
   try {

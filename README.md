@@ -36,7 +36,7 @@ Without it the site uses `https://utilitools.com.br`.
 
 ## Analytics and metrics
 
-Pages load Google Analytics only on the production hostname (`src/lib/analytics.ts`). `npm run metrics` collects Search Console and Analytics data into `.metrics/`, which is not committed. It needs a Google service account key in `~/.config/utilitools/google.json` (or `GOOGLE_KEY_FILE`) and `GA4_PROPERTY_ID` in `.env`. Add `-- --index` to also check the indexing status of every URL in the sitemap.
+Pages load Google Analytics only on the production hostname (`src/lib/analytics.ts`). `npm run metrics` collects Search Console, Analytics and PageSpeed Insights data into `.metrics/`, which is not committed. It needs a Google service account key in `~/.config/utilitools/google.json` (or `GOOGLE_KEY_FILE`) and `GA4_PROPERTY_ID` in `.env`. Add `-- --index` to also check the indexing status of every URL in the sitemap.
 
 ## Running locally
 
