@@ -173,7 +173,7 @@ function ValueRow({ label, value, copyable = false, pending = false }: ValueRowP
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border py-2 first:border-t-0">
       <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd className="flex items-center gap-2 font-mono text-sm text-foreground">
-        <span className={pending ? "invisible break-all" : "break-all"}>{value}</span>
+        <span className={pending ? "invisible wrap-anywhere" : "wrap-anywhere"}>{value}</span>
         {copyable && <CopyButton value={pending ? "" : value} label="" variant="ghost" className="h-7 px-2" />}
       </dd>
     </div>
@@ -201,10 +201,13 @@ export default function UnixTimestamp() {
 
   const parsed = useMemo(() => parseTimestamp(timestamp), [timestamp]);
   const typedDate = useMemo(() => parseDateTimeInput(dateInput, utcInput), [dateInput, utcInput]);
+  const localPlaceholder = new Intl.DateTimeFormat(intlLocale, { dateStyle: "long", timeStyle: "long", timeZone: "UTC" }).format(
+    parsed?.date ?? PLACEHOLDER_DATE,
+  );
   const shownDate = now ? typedDate : PLACEHOLDER_DATE;
 
   const utcFormat = new Intl.DateTimeFormat(intlLocale, { dateStyle: "full", timeStyle: "long", timeZone: "UTC" });
-  const localFormat = new Intl.DateTimeFormat(intlLocale, { dateStyle: "full", timeStyle: "long" });
+  const localFormat = new Intl.DateTimeFormat(intlLocale, { dateStyle: "long", timeStyle: "long" });
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
@@ -233,7 +236,7 @@ export default function UnixTimestamp() {
           <dl>
             <ValueRow label={copy.iso} value={parsed.date.toISOString()} copyable />
             <ValueRow label={copy.utc} value={utcFormat.format(parsed.date)} />
-            <ValueRow label={copy.local} value={(now ? localFormat : utcFormat).format(parsed.date)} pending={!now} />
+            <ValueRow label={copy.local} value={now ? localFormat.format(parsed.date) : localPlaceholder} pending={!now} />
             <ValueRow label={copy.relative} value={now ? relativeTime(parsed.date, now, intlLocale) : "—"} pending={!now} />
           </dl>
         ) : (
