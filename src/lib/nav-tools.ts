@@ -368,7 +368,7 @@ export const NAV_TOOLS: readonly NavTool[] = [
     id: "contar-dias",
     slugs: { pt: "contar-dias", en: "days-between-dates" },
     title: { pt: "Contar Dias", en: "Days Between Dates" },
-    desc: { pt: "Conte dias entre duas datas", en: "Count the days between two dates" },
+    desc: { pt: "Conte dias entre datas ou some dias", en: "Count days between dates or add days" },
     category: "math",
     icon: CalendarDays,
   },

@@ -193,13 +193,23 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "contar-dias": {
-    title: "Days Between Dates Calculator – Count Days Online",
+    title: "Date Calculator – Days Between Dates and Add Days",
     description:
-      "Count how many days there are between two dates. Great for working out deadlines, intervals, trips and time periods quickly and for free.",
+      "Count the days between two dates or find the date 30, 45 or 90 days from now. Instant result in days, weeks, months and years.",
     faq: [
       {
         question: "How do I calculate the number of days between two dates?",
-        answer: "Pick the start date and the end date and click Calculate. The total number of days appears instantly.",
+        answer: "Pick the start date and the end date. The total number of calendar days appears instantly, also in weeks and in years, months and days.",
+      },
+      {
+        question: "What date will it be in 30 days?",
+        answer:
+          "Use the Add days to a date mode: the start date is already set to today. Type 30, or tap the 30-day shortcut, and the tool shows the date and the day of the week.",
+      },
+      {
+        question: "What is the difference between calendar days and business days?",
+        answer:
+          "Calendar days count every day, including weekends and holidays. To count only business days, use the Business Days Calculator.",
       },
       {
         question: "Does the count include the start date?",

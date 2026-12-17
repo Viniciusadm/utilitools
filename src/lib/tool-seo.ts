@@ -756,13 +756,23 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "contar-dias": {
-    title: "Calculadora de Dias Entre Datas Online",
+    title: "Calculadora de Datas: Contar Dias e Somar Dias Corridos",
     description:
-      "Conte quantos dias existem entre duas datas. Ideal para calcular prazos, intervalos, viagens e períodos de forma rápida e gratuita.",
+      "Conte quantos dias há entre duas datas ou descubra que dia será daqui a 30, 45 ou 90 dias corridos. Resultado na hora, em dias, semanas, meses e anos.",
     faq: [
       {
         question: "Como calcular quantos dias tem entre duas datas?",
-        answer: "Selecione a data inicial e a data final e clique em Calcular. O total de dias aparece na hora.",
+        answer: "Escolha a data inicial e a data final. O total de dias corridos aparece na hora, também em semanas e em anos, meses e dias.",
+      },
+      {
+        question: "Que dia será daqui a 30 dias?",
+        answer:
+          "Use o modo Somar dias a uma data: a data inicial já vem com hoje. Digite 30, ou toque no atalho de 30 dias, e a ferramenta mostra a data e o dia da semana.",
+      },
+      {
+        question: "Qual a diferença entre dias corridos e dias úteis?",
+        answer:
+          "Dias corridos contam todos os dias do calendário, inclusive fins de semana e feriados. Para contar só os dias úteis, use a ferramenta Calcular Dias Úteis.",
       },
       {
         question: "A contagem inclui o dia inicial?",
