@@ -27,9 +27,9 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "calcular-idade": {
-    title: "Age Calculator – Exact Age from Date of Birth",
+    title: "Age Calculator by Date of Birth – Age on a Specific Date",
     description:
-      "Calculate your exact age in years, months and days from your date of birth. See the total days lived and how many days are left until your next birthday.",
+      "Calculate exact age from a date of birth (DOB), today or on any specific date. Years, months and days, plus weeks for a child or baby. Free and instant.",
     faq: [
       {
         question: "How do I calculate age from a date of birth?",
@@ -44,6 +44,11 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
       {
         question: "How is age calculated for someone born on February 29?",
         answer: "In non-leap years, the calculator treats February 28 as the birthday.",
+      },
+      {
+        question: "How do I calculate a child's or baby's age?",
+        answer:
+          "Enter the date of birth. For children under one year old the result shows months and days, and the total weeks are listed too, which is how a baby's age is usually counted in the first months.",
       },
       {
         question: "Can I calculate age on a specific date?",

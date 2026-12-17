@@ -28,7 +28,9 @@ const pt = {
   invalidRange: "A data de nascimento precisa ser anterior à data de referência.",
   age: "Idade",
   ageSummary: (age: Age, n: CountFormatter) =>
-    `${n(age.years)} ${age.years === 1 ? "ano" : "anos"}, ${n(age.months)} ${age.months === 1 ? "mês" : "meses"} e ${n(age.days)} ${age.days === 1 ? "dia" : "dias"}`,
+    age.years === 0
+      ? `${n(age.months)} ${age.months === 1 ? "mês" : "meses"} e ${n(age.days)} ${age.days === 1 ? "dia" : "dias"}`
+      : `${n(age.years)} ${age.years === 1 ? "ano" : "anos"}, ${n(age.months)} ${age.months === 1 ? "mês" : "meses"} e ${n(age.days)} ${age.days === 1 ? "dia" : "dias"}`,
   totalMonths: "Total em meses",
   totalWeeks: "Total em semanas",
   totalDays: "Total em dias",
@@ -77,13 +79,15 @@ const pt = {
 const en: typeof pt = {
   title: "Age Calculator",
   intro:
-    "Calculate exact age in years, months and days from a date of birth. See how many days, weeks and months someone has lived and how many days are left until their next birthday.",
+    "Calculate exact age in years, months and days from a date of birth (DOB), today or on any specific date. Works for adults, children and babies, with the total months, weeks and days lived and the days left until the next birthday.",
   birthDate: "Date of birth",
-  referenceDate: "Age on",
+  referenceDate: "Age on this date",
   invalidRange: "The date of birth must be before the reference date.",
   age: "Age",
   ageSummary: (age: Age, n: CountFormatter) =>
-    `${n(age.years)} ${age.years === 1 ? "year" : "years"}, ${n(age.months)} ${age.months === 1 ? "month" : "months"} and ${n(age.days)} ${age.days === 1 ? "day" : "days"}`,
+    age.years === 0
+      ? `${n(age.months)} ${age.months === 1 ? "month" : "months"} and ${n(age.days)} ${age.days === 1 ? "day" : "days"}`
+      : `${n(age.years)} ${age.years === 1 ? "year" : "years"}, ${n(age.months)} ${age.months === 1 ? "month" : "months"} and ${n(age.days)} ${age.days === 1 ? "day" : "days"}`,
   totalMonths: "Total months",
   totalWeeks: "Total weeks",
   totalDays: "Total days",
@@ -104,6 +108,24 @@ const en: typeof pt = {
         <p className="text-[15px] leading-7 text-muted-foreground">
           To calculate age, subtract the birth year from the current year. If this year's birthday has not happened
           yet, subtract 1. The remaining months and days are counted from the last birthday up to the reference date.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-semibold text-foreground mb-2">Age on a specific date</h2>
+        <p className="text-[15px] leading-7 text-muted-foreground">
+          The second date starts as today, but you can change it to any past or future day. Use it to check how old
+          someone will be on an exam, a school cutoff date, a visa application or a trip, or how old they were on a
+          given day in the past.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-semibold text-foreground mb-2">Child and baby age</h2>
+        <p className="text-[15px] leading-7 text-muted-foreground">
+          For children under one year old, the result shows months and days, such as{" "}
+          <strong className="text-foreground font-mono">5 months and 12 days</strong>. The total weeks are also shown,
+          which is how pediatricians often count a baby's age in the first months.
         </p>
       </section>
 
