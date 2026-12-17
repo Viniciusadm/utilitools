@@ -4,9 +4,9 @@ import { useCopy } from "@/lib/i18n";
 import { generateRGSP } from "@/lib/rg-sp";
 
 const pt = {
-  title: "Gerador de RG – SSP SP",
+  title: "Gerador de RG Válido – SSP SP",
   intro:
-    "Gere números de RG válidos no padrão SSP SP de forma rápida e prática. Escolha com ou sem pontuação e gere múltiplos registros para testes, cadastros e validações.",
+    "Gere números de RG válidos, com dígito verificador correto, no padrão SSP SP. Escolha com ou sem pontuação e gere vários de uma vez para testes, cadastros e validações.",
   resultLabel: "RG(s) gerado(s)",
   content: (
     <>
