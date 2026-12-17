@@ -156,9 +156,9 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "validar-cartao-de-credito": {
-    title: "Validar Cartão de Crédito e Descobrir a Bandeira",
+    title: "Como Saber a Bandeira do Cartão pelo Número e Validar",
     description:
-      "Verifique se o número de um cartão de crédito é válido pelo algoritmo de Luhn e descubra a bandeira. Grátis, sem envio de dados e direto no navegador.",
+      "Digite os primeiros dígitos e veja a bandeira do cartão na hora: Visa, Mastercard, Elo, Amex, Hipercard ou Diners. Valide o número completo pelo algoritmo de Luhn.",
     faq: [
       {
         question: "Como saber se um número de cartão é válido?",
@@ -475,10 +475,15 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "gerar-rg": {
-    title: "Gerador de RG SP Válido Online (SSP)",
+    title: "Gerador de RG Válido Online – Gerar RG para Testes",
     description:
-      "Gere números de RG de São Paulo (SSP SP) válidos para testes, com ou sem pontuação. Gere vários RGs de uma vez e copie com um clique.",
+      "Gerador de RG válido: gere números de RG de SP (SSP) com dígito verificador correto, com ou sem pontuação. Vários de uma vez, grátis e sem cadastro.",
     faq: [
+      {
+        question: "O RG gerado é válido?",
+        answer:
+          "Sim. O número tem o dígito verificador calculado pela regra do RG de São Paulo, então passa em qualquer validador. Ele não pertence a ninguém e serve só para testes.",
+      },
       {
         question: "O RG gerado é de uma pessoa real?",
         answer:
@@ -848,10 +853,15 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "contador-de-caracteres": {
-    title: "Contador de Caracteres e Palavras Online",
+    title: "Contador de Caracteres e Palavras Online com Limite",
     description:
-      "Conte caracteres com e sem espaços, palavras, linhas e parágrafos em tempo real. Veja o tempo de leitura e os limites do X, Instagram e meta description.",
+      "Conte caracteres com e sem espaços e palavras em tempo real. Defina seu limite de caracteres e veja quantos faltam. Inclui X, Instagram, YouTube, SMS e SEO.",
     faq: [
+      {
+        question: "Como saber se o texto cabe em um limite de caracteres?",
+        answer:
+          "Digite o limite no campo Limite, ao lado dos botões, e cole o texto. A ferramenta mostra quantos caracteres faltam, ou quantos precisa cortar, e a barra fica vermelha quando passa do limite.",
+      },
       {
         question: "Espaços contam como caracteres?",
         answer:

@@ -1,21 +1,25 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Copy, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { useCopy } from "@/lib/i18n";
+import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
 import { formatDuration, textStats } from "@/lib/text-stats";
 
 const LIMITS = [
   { id: "xPost", max: 280 },
   { id: "seoTitle", max: 60 },
   { id: "metaDescription", max: 160 },
+  { id: "sms", max: 160 },
   { id: "instagramBio", max: 150 },
+  { id: "youtubeTitle", max: 100 },
   { id: "instagramCaption", max: 2200 },
+  { id: "linkedinPost", max: 3000 },
 ] as const;
 
 type LimitId = (typeof LIMITS)[number]["id"];
@@ -23,7 +27,7 @@ type LimitId = (typeof LIMITS)[number]["id"];
 const pt = {
   title: "Contador de Caracteres",
   intro:
-    "Conte caracteres, palavras, linhas e parágrafos em tempo real. Cole ou digite seu texto e veja também o total sem espaços, o tempo de leitura e se ele cabe nos limites do X (Twitter), do Instagram e das tags de SEO.",
+    "Conte caracteres, palavras, linhas e parágrafos em tempo real. Defina o seu limite de caracteres para ver quantos faltam e confira se o texto cabe no X (Twitter), Instagram, YouTube, LinkedIn, SMS e tags de SEO.",
   placeholder: "Digite ou cole seu texto aqui...",
   textareaLabel: "Texto para contar caracteres",
   copy: "Copiar",
@@ -40,12 +44,19 @@ const pt = {
     speakingTime: "Tempo de fala",
   },
   limitsTitle: "Limites de caracteres",
+  customLimit: "Seu limite de caracteres",
+  limitLabel: "Limite",
+  remaining: (n: string) => `Faltam ${n}`,
+  over: (n: string) => `${n} a mais`,
   limits: {
     xPost: "Post no X (Twitter)",
     seoTitle: "Title (SEO)",
     metaDescription: "Meta description (SEO)",
+    sms: "SMS",
     instagramBio: "Bio do Instagram",
+    youtubeTitle: "Título do YouTube",
     instagramCaption: "Legenda do Instagram",
+    linkedinPost: "Post no LinkedIn",
   } as Record<LimitId, string>,
   content: (
     <>
@@ -83,7 +94,7 @@ const pt = {
 const en: typeof pt = {
   title: "Character Counter",
   intro:
-    "Count characters, words, lines and paragraphs in real time. Paste or type your text and also see the count without spaces, the reading time and whether it fits the limits of X (Twitter), Instagram and SEO tags.",
+    "Count characters, words, lines and paragraphs in real time. Set your own character limit to see how many characters are left, and check whether your text fits X (Twitter), Instagram, YouTube, LinkedIn, SMS and SEO tags.",
   placeholder: "Type or paste your text here...",
   textareaLabel: "Text to count characters",
   copy: "Copy",
@@ -100,12 +111,19 @@ const en: typeof pt = {
     speakingTime: "Speaking time",
   },
   limitsTitle: "Character limits",
+  customLimit: "Your character limit",
+  limitLabel: "Limit",
+  remaining: (n: string) => `${n} left`,
+  over: (n: string) => `${n} over`,
   limits: {
     xPost: "X (Twitter) post",
     seoTitle: "Title tag (SEO)",
     metaDescription: "Meta description (SEO)",
+    sms: "SMS",
     instagramBio: "Instagram bio",
+    youtubeTitle: "YouTube title",
     instagramCaption: "Instagram caption",
+    linkedinPost: "LinkedIn post",
   },
   content: (
     <>
@@ -142,8 +160,15 @@ const en: typeof pt = {
 
 export default function CharacterCounter() {
   const copy = useCopy({ pt, en });
+  const locale = useLocale();
+  const limitId = useId();
   const [text, setText] = useState("");
+  const [customLimit, setCustomLimit] = useState("500");
   const stats = useMemo(() => textStats(text), [text]);
+  const numberFormat = new Intl.NumberFormat(INTL_LOCALE[locale]);
+  const customMax = Number(customLimit);
+  const validCustom = Number.isInteger(customMax) && customMax > 0;
+  const customLeft = customMax - stats.characters;
 
   const metrics = [
     { label: copy.metrics.characters, value: stats.characters },
@@ -179,6 +204,27 @@ export default function CharacterCounter() {
           <Button variant="outline" onClick={() => setText("")} className="gap-2">
             <Trash2 className="h-4 w-4" /> {copy.clear}
           </Button>
+          <div className="flex items-center gap-2 sm:ml-auto">
+            <label htmlFor={limitId} className="text-sm text-foreground">
+              {copy.limitLabel}
+            </label>
+            <Input
+              id={limitId}
+              type="number"
+              inputMode="numeric"
+              min={1}
+              value={customLimit}
+              onChange={(e) => setCustomLimit(e.target.value)}
+              className="h-9 w-20 font-mono"
+            />
+            <span
+              aria-live="polite"
+              className={cn("text-sm font-medium", validCustom && customLeft < 0 ? "text-destructive" : "text-muted-foreground")}
+            >
+              {validCustom &&
+                (customLeft < 0 ? copy.over(numberFormat.format(-customLeft)) : copy.remaining(numberFormat.format(customLeft)))}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -193,6 +239,22 @@ export default function CharacterCounter() {
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold text-foreground">{copy.limitsTitle}</h2>
+        {validCustom && (
+          <div className="space-y-1">
+            <div className="flex justify-between text-sm">
+              <span className="text-foreground">{copy.customLimit}</span>
+              <span className={cn("font-mono", customLeft < 0 ? "text-destructive" : "text-muted-foreground")}>
+                {stats.characters}/{customMax}
+              </span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-muted">
+              <div
+                className={cn("h-full rounded-full transition-all", customLeft < 0 ? "bg-destructive" : "bg-primary")}
+                style={{ width: `${Math.min(stats.characters / customMax, 1) * 100}%` }}
+              />
+            </div>
+          </div>
+        )}
         {LIMITS.map(({ id, max }) => {
           const ratio = Math.min(stats.characters / max, 1);
           const exceeded = stats.characters > max;

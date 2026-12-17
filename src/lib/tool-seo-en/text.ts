@@ -2,10 +2,15 @@ import type { ToolSeo } from "@/lib/tool-seo";
 
 export const SEO: Readonly<Record<string, ToolSeo>> = {
   "contador-de-caracteres": {
-    title: "Character Counter – Count Characters and Words Online",
+    title: "Character Counter – Check Any Character Limit Online",
     description:
-      "Count characters with and without spaces, words, lines and paragraphs in real time. See reading time and X, Instagram and meta description limits.",
+      "Count characters and words in real time and set your own character limit to see how many are left. Includes X, Instagram, YouTube, LinkedIn, SMS and SEO limits.",
     faq: [
+      {
+        question: "How do I check a text against a character limit?",
+        answer:
+          "Type your limit in the Limit field next to the buttons and paste the text. The tool shows how many characters are left, or how many you need to cut, and the bar turns red when you go over.",
+      },
       {
         question: "Do spaces count as characters?",
         answer:
