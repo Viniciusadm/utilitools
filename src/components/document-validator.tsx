@@ -25,6 +25,7 @@ type DocumentValidatorProps = {
   validate: (value: string) => ValidationResult;
   toolId: string;
   related: readonly string[];
+  hint?: (value: string) => ReactNode;
   children: ReactNode;
 };
 
@@ -39,6 +40,7 @@ export function DocumentValidator({
   validate,
   toolId,
   related,
+  hint,
   children,
 }: DocumentValidatorProps) {
   const copy = useUiCopy();
@@ -82,6 +84,11 @@ export function DocumentValidator({
             inputMode="numeric"
             className="font-mono"
           />
+          {hint && (
+            <p aria-live="polite" className="min-h-5 text-sm text-muted-foreground">
+              {hint(value)}
+            </p>
+          )}
         </div>
         <Button type="submit" disabled={!isComplete(value)}>
           {copy.validator.validate}

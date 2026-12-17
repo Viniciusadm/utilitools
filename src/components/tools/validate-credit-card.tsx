@@ -1,14 +1,18 @@
 import { DocumentValidator } from "@/components/document-validator";
 import { ToolSection } from "@/components/tool-section";
 import { onlyDigits } from "@/lib/check-digit";
-import { validateCard } from "@/lib/credit-card";
+import { detectCardBrand, validateCard } from "@/lib/credit-card";
 import { useCopy } from "@/lib/i18n";
 
 const pt = {
-  title: "Validar Cartão de Crédito",
+  title: "Validar Cartão e Saber a Bandeira",
   intro:
-    "Verifique se um número de cartão de crédito é válido pelo algoritmo de Luhn e descubra a bandeira: Visa, Mastercard, Elo, American Express, Hipercard ou Diners.",
+    "Descubra a bandeira do cartão pelo número: digite os primeiros dígitos e ela aparece na hora (Visa, Mastercard, Elo, American Express, Hipercard ou Diners). Com o número completo, verifique se ele é válido pelo algoritmo de Luhn.",
   documentName: "Cartão",
+  liveBrand: (name: string) => `Bandeira: ${name}`,
+  liveBrandUnsure: (name: string) => `Bandeira provável: ${name}`,
+  liveBrandUnknown: "Bandeira não identificada por esses dígitos",
+  liveHint: "Digite os primeiros dígitos para ver a bandeira",
   brandFound: (name: string) => `Bandeira identificada: ${name}.`,
   brandNotFound: "Bandeira não identificada.",
   passes: "O número passa no algoritmo de Luhn.",
@@ -62,10 +66,14 @@ const pt = {
 };
 
 const en: typeof pt = {
-  title: "Credit Card Validator",
+  title: "Credit Card Validator and Brand Checker",
   intro:
-    "Check whether a credit card number is valid with the Luhn algorithm and identify the card brand: Visa, Mastercard, Elo, American Express, Hipercard or Diners Club.",
+    "Find out the card brand from the number: type the first digits and it appears instantly (Visa, Mastercard, Elo, American Express, Hipercard or Diners Club). With the full number, check whether it is valid with the Luhn algorithm.",
   documentName: "Card",
+  liveBrand: (name: string) => `Brand: ${name}`,
+  liveBrandUnsure: (name: string) => `Likely brand: ${name}`,
+  liveBrandUnknown: "No brand matches these digits",
+  liveHint: "Type the first digits to see the brand",
   brandFound: (name: string) => `Brand detected: ${name}.`,
   brandNotFound: "Brand not detected.",
   passes: "The number passes the Luhn check.",
@@ -136,6 +144,15 @@ export default function ValidateCreditCard() {
       validate={validate}
       toolId="validar-cartao-de-credito"
       related={["gerar-cartao-de-credito", "validar-cpf", "validar-cnpj", "gerador-de-senha"]}
+      hint={(value) => {
+        const digits = onlyDigits(value);
+        if (!digits) return copy.liveHint;
+        const brand = detectCardBrand(digits);
+        if (!brand) return digits.length < 6 ? copy.liveHint : copy.liveBrandUnknown;
+        return digits.length < 6 && brand.id !== "amex" && brand.id !== "diners"
+          ? copy.liveBrandUnsure(brand.name)
+          : copy.liveBrand(brand.name);
+      }}
     >
       {copy.content}
     </DocumentValidator>
