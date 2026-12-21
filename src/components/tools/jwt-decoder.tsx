@@ -150,7 +150,7 @@ function JsonBlock({ title, value }: { title: string; value: string }) {
         <h2 className="text-sm font-semibold text-foreground">{title}</h2>
         <CopyButton value={value} />
       </div>
-      <pre className="overflow-auto rounded-lg border border-primary/20 bg-primary/5 p-4 font-mono text-[13px] leading-6 text-foreground">
+      <pre className="whitespace-pre-wrap wrap-anywhere rounded-lg border border-primary/20 bg-primary/5 p-4 font-mono text-[13px] leading-6 text-foreground">
         {value}
       </pre>
     </div>

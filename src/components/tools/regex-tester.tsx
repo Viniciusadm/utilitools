@@ -281,23 +281,23 @@ export default function RegexTester() {
             </div>
 
             {matches.length > 0 && (
-              <div tabIndex={0} className="overflow-x-auto rounded-lg border border-border">
-                <table className="w-full min-w-[420px] text-sm">
+              <div className="overflow-hidden rounded-lg border border-border">
+                <table className="w-full text-sm">
                   <thead className="bg-muted/60 text-xs text-muted-foreground">
                     <tr>
-                      <th className="px-4 py-2 text-left font-medium">#</th>
-                      <th className="px-4 py-2 text-left font-medium">{copy.matchColumn}</th>
-                      <th className="px-4 py-2 text-left font-medium">{copy.positionColumn}</th>
-                      <th className="px-4 py-2 text-left font-medium">{copy.groupsColumn}</th>
+                      <th className="px-2 py-2 text-left font-medium sm:px-4">#</th>
+                      <th className="px-2 py-2 text-left font-medium sm:px-4">{copy.matchColumn}</th>
+                      <th className="px-2 py-2 text-left font-medium sm:px-4">{copy.positionColumn}</th>
+                      <th className="px-2 py-2 text-left font-medium sm:px-4">{copy.groupsColumn}</th>
                     </tr>
                   </thead>
                   <tbody className="font-mono text-[13px]">
                     {matches.slice(0, 100).map((match, i) => (
                       <tr key={i} className="border-t border-border">
-                        <td className="px-4 py-2 text-muted-foreground">{i + 1}</td>
-                        <td className="px-4 py-2 break-all text-foreground">{match.text}</td>
-                        <td className="px-4 py-2 text-muted-foreground">{match.index}</td>
-                        <td className="px-4 py-2 break-all text-muted-foreground">
+                        <td className="px-2 py-2 sm:px-4 text-muted-foreground">{i + 1}</td>
+                        <td className="px-2 py-2 sm:px-4 break-all text-foreground">{match.text}</td>
+                        <td className="px-2 py-2 sm:px-4 text-muted-foreground">{match.index}</td>
+                        <td className="px-2 py-2 sm:px-4 break-all text-muted-foreground">
                           {match.groups.length > 0
                             ? match.groups.map((group, g) => `$${g + 1}: ${group ?? "—"}`).join("  ")
                             : "—"}

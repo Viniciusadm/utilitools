@@ -211,8 +211,9 @@ export default function JsonFormatter() {
             <CopyButton value={result.output} />
           </div>
           <pre
+            tabIndex={0}
             aria-label={copy.outputLabel}
-            className="max-h-[480px] overflow-auto rounded-lg border border-primary/20 bg-primary/5 p-4 font-mono text-[13px] leading-6 text-foreground"
+            className="max-h-[480px] overflow-y-auto whitespace-pre-wrap wrap-anywhere rounded-lg border border-primary/20 bg-primary/5 p-4 font-mono text-[13px] leading-6 text-foreground"
           >
             {result.output}
           </pre>

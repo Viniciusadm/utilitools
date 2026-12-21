@@ -213,28 +213,28 @@ export default function CompoundInterest() {
                 className={highlight ? "rounded-lg border border-primary/20 bg-primary/5 p-4 max-sm:col-span-2" : "rounded-lg border border-border bg-card p-4"}
               >
                 <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
-                <dd className="mt-1 font-mono text-base font-semibold sm:text-xl text-foreground">{currency.format(value)}</dd>
+                <dd className="mt-1 font-mono text-base font-semibold wrap-anywhere sm:text-xl text-foreground">{currency.format(value)}</dd>
               </div>
             ))}
           </dl>
 
-          <div tabIndex={0} className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full min-w-[480px] text-sm">
+          <div className="overflow-hidden rounded-lg border border-border">
+            <table className="w-full text-xs sm:text-sm">
               <thead className="bg-muted/60 text-xs text-muted-foreground">
                 <tr>
-                  <th className="px-4 py-2 text-left font-medium">{copy.yearColumn}</th>
-                  <th className="px-4 py-2 text-right font-medium">{copy.invested}</th>
-                  <th className="px-4 py-2 text-right font-medium">{copy.accumulatedInterest}</th>
-                  <th className="px-4 py-2 text-right font-medium">{copy.accumulatedTotal}</th>
+                  <th className="px-2 py-2 text-left font-medium sm:px-4">{copy.yearColumn}</th>
+                  <th className="px-2 py-2 text-right font-medium sm:px-4">{copy.invested}</th>
+                  <th className="px-2 py-2 text-right font-medium sm:px-4">{copy.accumulatedInterest}</th>
+                  <th className="px-2 py-2 text-right font-medium sm:px-4">{copy.accumulatedTotal}</th>
                 </tr>
               </thead>
               <tbody className="font-mono">
                 {result.years.map((row) => (
                   <tr key={row.year} className="border-t border-border">
-                    <td className="px-4 py-2 text-foreground">{row.year}</td>
-                    <td className="px-4 py-2 text-right text-muted-foreground">{currency.format(row.invested)}</td>
-                    <td className="px-4 py-2 text-right text-muted-foreground">{currency.format(row.interest)}</td>
-                    <td className="px-4 py-2 text-right font-semibold text-foreground">{currency.format(row.total)}</td>
+                    <td className="px-2 py-2 wrap-anywhere sm:px-4 text-foreground">{row.year}</td>
+                    <td className="px-2 py-2 wrap-anywhere sm:px-4 text-right text-muted-foreground">{currency.format(row.invested)}</td>
+                    <td className="px-2 py-2 wrap-anywhere sm:px-4 text-right text-muted-foreground">{currency.format(row.interest)}</td>
+                    <td className="px-2 py-2 wrap-anywhere sm:px-4 text-right font-semibold text-foreground">{currency.format(row.total)}</td>
                   </tr>
                 ))}
               </tbody>

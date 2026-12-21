@@ -267,8 +267,30 @@ export default function CnpjAlphanumeric() {
 
         <section>
           <h2 className="text-lg font-semibold text-foreground mb-2">{copy.exampleTitle}</h2>
-          <div tabIndex={0} className="overflow-x-auto">
-            <table className="w-full min-w-[480px] text-center font-mono text-sm">
+          <table className="w-full text-center font-mono text-sm lg:hidden">
+            <thead>
+              <tr className="border-b border-border">
+                {exampleRows.map((row) => (
+                  <th key={row.label} scope="col" className="py-2 font-sans text-xs font-medium text-muted-foreground">
+                    {row.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {EXAMPLE_STEPS.map((_, i) => (
+                <tr key={i} className="border-b border-border">
+                  {exampleRows.map((row) => (
+                    <td key={row.label} className="py-1.5 text-foreground">
+                      {row.values[i]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="max-lg:hidden">
+            <table className="w-full text-center font-mono text-sm">
               <tbody>
                 {exampleRows.map((row) => (
                   <tr key={row.label} className="border-b border-border">
