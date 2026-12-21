@@ -19,14 +19,24 @@ import { parseDecimal } from "@/lib/percentage";
 
 type NumberFormatter = (value: number) => string;
 
+const IDEAL_WEIGHT_HEIGHTS = Array.from({ length: 10 }, (_, i) => 150 + i * 5);
+
 const pt = {
-  title: "Calculadora de IMC",
+  title: "Calculadora de IMC e Peso Ideal",
   intro:
-    "Calcule seu IMC (Índice de Massa Corporal) com o peso e a altura. Veja a classificação segundo a Organização Mundial da Saúde e a faixa de peso considerada saudável para a sua altura.",
+    "Calcule seu IMC (Índice de Massa Corporal) com o peso e a altura. Veja a classificação da Organização Mundial da Saúde, o seu peso ideal e quantos quilos faltam para chegar à faixa saudável.",
   weight: "Peso (kg)",
   height: "Altura (cm ou m)",
   yourBmi: "Seu IMC",
-  healthyWeight: (min: string, max: string) => `Peso saudável para a sua altura: ${min} kg a ${max} kg.`,
+  healthyWeight: (min: string, max: string) => `Peso ideal para a sua altura: ${min} kg a ${max} kg.`,
+  toLose: (kg: string) => `Faltam ${kg} kg a perder para chegar ao peso ideal.`,
+  toGain: (kg: string) => `Faltam ${kg} kg a ganhar para chegar ao peso ideal.`,
+  idealTableTitle: "Tabela de peso ideal por altura",
+  idealTableIntro: "Faixa de peso com IMC entre 18,5 e 24,9, considerada saudável para adultos de qualquer sexo.",
+  heightColumn: "Altura",
+  idealColumn: "Peso ideal",
+  heightCell: (m: string) => `${m} m`,
+  weightRange: (min: string, max: string) => `${min} a ${max} kg`,
   tableTitle: "Tabela de IMC",
   bmiColumn: "IMC",
   categoryColumn: "Classificação",
@@ -51,6 +61,22 @@ const pt = {
         </p>
       </ToolSection>
 
+      <ToolSection title="IMC de homem e de mulher">
+        <p>
+          Para adultos, o cálculo e a tabela são os mesmos para homens e mulheres: a OMS usa as mesmas faixas para os
+          dois. O que muda é a composição do corpo. Com o mesmo IMC, mulheres costumam ter mais gordura corporal e
+          homens mais massa muscular, por isso o resultado deve ser lido junto com a medida da cintura.
+        </p>
+      </ToolSection>
+
+      <ToolSection title="IMC de idosos">
+        <p>
+          Para pessoas com 60 anos ou mais, o Ministério da Saúde usa faixas diferentes: IMC abaixo de 22 é baixo peso,
+          de 22 a 27 é peso adequado e acima de 27 é sobrepeso. A faixa é mais alta porque um pouco de reserva de peso
+          protege contra perda de massa muscular e doenças.
+        </p>
+      </ToolSection>
+
       <ToolSection title="Limitações do IMC">
         <p>
           O IMC é uma referência rápida, mas não diferencia gordura de massa muscular nem considera a distribuição de
@@ -70,13 +96,21 @@ const pt = {
 };
 
 const en: typeof pt = {
-  title: "BMI Calculator",
+  title: "BMI and Ideal Weight Calculator",
   intro:
-    "Calculate your BMI (Body Mass Index) from your weight and height in metric units. See your classification according to the World Health Organization (WHO) and the healthy weight range for your height.",
+    "Calculate your BMI (Body Mass Index) from your weight and height in metric units. See your WHO classification, your ideal weight and how many kilograms you are from the healthy range.",
   weight: "Weight (kg)",
   height: "Height (cm or m)",
   yourBmi: "Your BMI",
-  healthyWeight: (min: string, max: string) => `Healthy weight for your height: ${min} kg to ${max} kg.`,
+  healthyWeight: (min: string, max: string) => `Ideal weight for your height: ${min} kg to ${max} kg.`,
+  toLose: (kg: string) => `${kg} kg to lose to reach the ideal weight.`,
+  toGain: (kg: string) => `${kg} kg to gain to reach the ideal weight.`,
+  idealTableTitle: "Ideal weight by height chart",
+  idealTableIntro: "Weight range with a BMI between 18.5 and 24.9, considered healthy for adults of any sex.",
+  heightColumn: "Height",
+  idealColumn: "Ideal weight",
+  heightCell: (m: string) => `${m} m`,
+  weightRange: (min: string, max: string) => `${min} to ${max} kg`,
   tableTitle: "BMI chart",
   bmiColumn: "BMI",
   categoryColumn: "Classification",
@@ -93,6 +127,14 @@ const en: typeof pt = {
   },
   content: (
     <>
+      <ToolSection title="BMI for men and women">
+        <p>
+          For adults, the formula and the chart are the same for men and women: the WHO uses the same ranges for both.
+          What differs is body composition. At the same BMI, women usually have more body fat and men more muscle, so
+          the result is best read together with a waist measurement.
+        </p>
+      </ToolSection>
+
       <ToolSection title="How to calculate BMI">
         <p>
           BMI is your weight in kilograms divided by your height in meters squared:{" "}
@@ -131,6 +173,7 @@ export default function BmiCalculator() {
 
   const oneDecimal = new Intl.NumberFormat(INTL_LOCALE[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const formatOne: NumberFormatter = (value) => oneDecimal.format(value);
+  const twoDecimals = new Intl.NumberFormat(INTL_LOCALE[locale], { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const rangeLabel = (min: number, max: number) => {
     if (min === 0) return copy.below(formatOne(max));
@@ -169,6 +212,12 @@ export default function BmiCalculator() {
           <p className="text-3xl font-semibold font-mono text-foreground">{formatOne(bmi)}</p>
           <p className="text-base font-semibold text-foreground">{copy.categories[category.code]}</p>
           <p className="text-sm text-muted-foreground">{copy.healthyWeight(formatOne(healthy.min), formatOne(healthy.max))}</p>
+          {weightKg !== null && weightKg > healthy.max && (
+            <p className="text-sm text-muted-foreground">{copy.toLose(formatOne(weightKg - healthy.max))}</p>
+          )}
+          {weightKg !== null && weightKg < healthy.min && (
+            <p className="text-sm text-muted-foreground">{copy.toGain(formatOne(healthy.min - weightKg))}</p>
+          )}
         </div>
       )}
 
@@ -198,6 +247,36 @@ export default function BmiCalculator() {
       </section>
 
       <div className="space-y-8 border-t border-border pt-10">
+        <section>
+          <h2 className="text-lg font-semibold text-foreground mb-2">{copy.idealTableTitle}</h2>
+          <p className="text-[15px] leading-7 text-muted-foreground">{copy.idealTableIntro}</p>
+          <div className="mt-4 overflow-hidden rounded-lg border border-border">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/60 text-xs text-muted-foreground">
+                <tr>
+                  <th scope="col" className="px-4 py-2 text-left font-medium">{copy.heightColumn}</th>
+                  <th scope="col" className="px-4 py-2 text-left font-medium">{copy.idealColumn}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {IDEAL_WEIGHT_HEIGHTS.map((cm) => {
+                  const range = healthyWeightRange(cm / 100);
+                  return (
+                    <tr key={cm} className="border-t border-border">
+                      <th scope="row" className="px-4 py-2 text-left font-mono font-medium text-foreground">
+                        {copy.heightCell(twoDecimals.format(cm / 100))}
+                      </th>
+                      <td className="px-4 py-2 font-mono text-muted-foreground">
+                        {copy.weightRange(formatOne(range.min), formatOne(range.max))}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         {copy.content}
 
         <ToolFaq toolId="calculadora-imc" />

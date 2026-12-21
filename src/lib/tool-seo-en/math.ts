@@ -58,9 +58,9 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "calculadora-imc": {
-    title: "BMI Calculator – Body Mass Index (kg/cm, WHO Chart)",
+    title: "BMI Calculator and Ideal Weight by Height (kg/cm)",
     description:
-      "Calculate your BMI from weight (kg) and height (cm) and see the WHO classification: underweight, normal, overweight or obese. Get your healthy weight range.",
+      "Calculate your BMI from weight (kg) and height (cm), see the WHO classification, your ideal weight and how many kg to lose or gain. Includes an ideal weight chart.",
     faq: [
       {
         question: "How do I calculate BMI?",
