@@ -73,9 +73,9 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "calculadora-imc": {
-    title: "Calculadora de IMC: Índice de Massa Corporal",
+    title: "Calculadora de IMC e Peso Ideal: Calcular IMC Online",
     description:
-      "Calcule seu IMC online com peso e altura e veja a classificação da OMS: abaixo do peso, normal, sobrepeso ou obesidade. Veja também seu peso ideal.",
+      "Calcule seu IMC com peso e altura, veja a classificação da OMS, seu peso ideal e quantos quilos faltam. Com tabela de peso ideal por altura e IMC de idosos.",
     faq: [
       {
         question: "Como calcular o IMC?",
@@ -91,9 +91,19 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
           "Multiplique sua altura ao quadrado por 18,5 e por 24,9. Os dois resultados formam a faixa de peso saudável. A calculadora mostra essa faixa automaticamente.",
       },
       {
-        question: "O IMC vale para crianças e idosos?",
+        question: "O IMC é diferente para homem e mulher?",
         answer:
-          "Não. A tabela é para adultos. Crianças e adolescentes usam curvas de crescimento por idade, e idosos têm faixas de referência diferentes.",
+          "Não para adultos. A fórmula e as faixas da OMS são as mesmas para homens e mulheres. A diferença está na composição do corpo, não no cálculo.",
+      },
+      {
+        question: "Qual o IMC ideal para idosos?",
+        answer:
+          "Para quem tem 60 anos ou mais, o Ministério da Saúde considera adequado o IMC entre 22 e 27. Abaixo de 22 é baixo peso e acima de 27 é sobrepeso.",
+      },
+      {
+        question: "O IMC vale para crianças?",
+        answer:
+          "Não. Crianças e adolescentes são avaliados por curvas de crescimento que levam em conta a idade e o sexo.",
       },
     ],
   },
@@ -602,9 +612,9 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "dividir-texto": {
-    title: "Dividir Texto Online por Separador",
+    title: "Separador de Texto Online: Dividir Texto por Vírgula",
     description:
-      "Divida um texto em partes usando vírgula, ponto e vírgula, espaço ou qualquer outro separador. Transforme listas em linhas em segundos.",
+      "Separador de texto online: divida um texto em partes por vírgula, ponto e vírgula, espaço ou qualquer separador e transforme listas em linhas em segundos.",
     faq: [
       {
         question: "Como transformar uma lista separada por vírgula em linhas?",

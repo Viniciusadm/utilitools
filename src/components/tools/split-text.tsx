@@ -12,9 +12,9 @@ import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
 
 const pt = {
-  title: "Dividir Texto",
+  title: "Separador de Texto",
   intro:
-    "Divida textos de forma rápida utilizando um separador personalizado. Basta inserir o conteúdo e definir como deseja separar as partes. Ideal para organização de dados, listas, programação e manipulação de textos.",
+    "Separe um texto em partes com o separador que quiser: vírgula, ponto e vírgula, barra, espaço ou qualquer outro. Cole o conteúdo, defina o separador e veja cada parte em uma linha. Ideal para listas, planilhas e programação.",
   textLabel: "Texto",
   placeholder: "Digite ou cole o texto que deseja dividir...",
   delimiter: "Separador",
