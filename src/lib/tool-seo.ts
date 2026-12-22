@@ -801,9 +801,9 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "gerar-nomes": {
-    title: "Gerador de Nomes Aleatórios Brasileiros",
+    title: "Gerador de Nomes e Pessoas Fictícias Brasileiras",
     description:
-      "Gere nomes completos aleatórios em português, masculinos ou femininos. Ideal para testes de sistemas, personagens, jogos e dados fictícios.",
+      "Gere nomes brasileiros aleatórios, até 50 de uma vez, ou pessoas fictícias completas com CPF válido, data de nascimento e e-mail para testes.",
     faq: [
       {
         question: "Os nomes gerados são de pessoas reais?",
@@ -812,7 +812,12 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
       },
       {
         question: "Posso escolher entre nomes masculinos e femininos?",
-        answer: "Sim. Escolha o gênero antes de gerar o nome.",
+        answer: "Sim. Escolha masculino, feminino ou ambos antes de gerar.",
+      },
+      {
+        question: "Como gerar uma pessoa fictícia completa?",
+        answer:
+          "Ative Dados completos. Cada nome passa a vir com CPF válido, data de nascimento, idade e um e-mail no domínio example.com, que não pertence a ninguém.",
       },
     ],
   },

@@ -114,9 +114,9 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "gerar-nomes": {
-    title: "Random Brazilian Name Generator – Fake Names for Testing",
+    title: "Brazilian Fake Name Generator – Random Names and People",
     description:
-      "Generate random Brazilian full names in Portuguese, male or female. Ideal for test data, QA, mock users, characters and games.",
+      "Generate random Brazilian names, up to 50 at once, or full fake Brazilian people with a valid CPF, date of birth and email. Free test data for QA and mock users.",
     faq: [
       {
         question: "Are the generated names of real people?",
@@ -125,7 +125,12 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
       },
       {
         question: "Can I choose between male and female names?",
-        answer: "Yes. Choose the gender before generating the name.",
+        answer: "Yes. Choose male, female or both before generating.",
+      },
+      {
+        question: "Can it generate a full fake Brazilian identity?",
+        answer:
+          "Turn on Full details and each name comes with a valid CPF, date of birth, age and an email on example.com, which belongs to no one. It is meant for test data only.",
       },
     ],
   },
