@@ -44,6 +44,30 @@ for (const locale of LOCALES) {
   await writePage(route, `${routePath(route).slice(1)}.html`);
 }
 
+const LEGACY_PATHS = {
+  gerar: ["cpf", "cnpj", "numeros", "nomes", "lorem", "rg", "rj", "cnh"],
+  validar: ["cpf", "cnpj", "rg", "rj", "cnh"],
+  editar: ["texto", "palavras"],
+  dividir: ["texto"],
+  converter: ["numeros", "temperaturas"],
+  cortar: ["texto"],
+  remover: ["acentos"],
+  calcular: ["resto", "tres"],
+  contar: ["dias"],
+  numeros: ["por-extenso"],
+};
+const toolPaths = new Set(routes.map((route) => routePath(route)));
+for (const [prefix, names] of Object.entries(LEGACY_PATHS)) {
+  for (const name of names) {
+    const target = `/${prefix}-${name}/`;
+    if (!toolPaths.has(target)) throw new Error(`Redirecionamento antigo sem destino: ${target}`);
+    const url = absoluteUrl(target);
+    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>UtiliTools</title><meta name="robots" content="noindex"><link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0; url=${target}"><script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script></head><body><a href="${target}">${url}</a></body></html>`;
+    await mkdir(`${dist}${prefix}/${name}`, { recursive: true });
+    await writeFile(`${dist}${prefix}/${name}/index.html`, html);
+  }
+}
+
 const lastmod = new Date().toISOString().slice(0, 10);
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
