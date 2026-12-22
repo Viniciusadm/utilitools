@@ -16,7 +16,7 @@ const MAX_QUANTITY = 100;
 type DocumentGeneratorProps = {
   title: string;
   intro: ReactNode;
-  validateToolId: string;
+  validateToolId?: string;
   resultLabel: string;
   generate: (punctuated: boolean) => string;
   supportsPunctuation?: boolean;
@@ -68,9 +68,11 @@ export function DocumentGenerator({
       title={title}
       intro={intro}
       action={
-        <ToolLink id={validateToolId} className="text-primary text-sm hover:underline inline-block">
-          {copy.generator.switchToValidate}
-        </ToolLink>
+        validateToolId && (
+          <ToolLink id={validateToolId} className="text-primary text-sm hover:underline inline-block">
+            {copy.generator.switchToValidate}
+          </ToolLink>
+        )
       }
     >
       <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">

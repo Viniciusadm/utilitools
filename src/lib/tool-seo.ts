@@ -192,9 +192,9 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "gerar-pis": {
-    title: "Gerador de PIS/PASEP Válido Online",
+    title: "Gerador de PIS/PASEP, NIS e NIT Válido para Testes",
     description:
-      "Gere números de PIS, PASEP e NIS válidos para testes de sistemas de RH e folha de pagamento, com ou sem pontuação. Gere vários de uma vez.",
+      "Gere PIS, PASEP, NIS e NIT válidos para testes de RH, folha de pagamento e eSocial, com ou sem pontuação. Até 100 de uma vez, grátis e sem cadastro.",
     faq: [
       {
         question: "O PIS gerado pertence a um trabalhador real?",
@@ -208,6 +208,11 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
       {
         question: "O gerador também serve para NIS e PASEP?",
         answer: "Sim. PIS, PASEP, NIS e NIT usam o mesmo formato e o mesmo cálculo de dígito verificador.",
+      },
+      {
+        question: "Posso usar o PIS gerado no eSocial?",
+        answer:
+          "Só em testes, como no ambiente de produção restrita. No ambiente de produção, o eSocial exige o número real do trabalhador.",
       },
     ],
   },
@@ -291,8 +296,34 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
         answer:
           "Desde 2013 o RENAVAM tem 11 dígitos. Números antigos, de 9 dígitos, são completados com dois zeros à esquerda.",
       },
+      {
+        question: "Como gerar RENAVAM e placa juntos?",
+        answer:
+          "Gere o RENAVAM aqui e a placa no Gerador de Placa, que cria placas Mercosul ou no modelo antigo. Os dois juntos formam um veículo de teste.",
+      },
+    ],
+  },  "gerar-placa": {
+    title: "Gerador de Placa de Carro Mercosul e Antiga",
+    description:
+      "Gere placas de carro aleatórias no padrão Mercosul (ABC1D23) ou antigo (ABC-1234) para testes, várias de uma vez, e converta placa antiga para Mercosul.",
+    faq: [
+      {
+        question: "Como converter uma placa antiga para Mercosul?",
+        answer:
+          "Troque o segundo número da placa pela letra correspondente: 0 vira A, 1 vira B, até 9, que vira J. ABC-1234 vira ABC1C34. O conversor da página faz isso na hora.",
+      },
+      {
+        question: "As placas geradas existem?",
+        answer:
+          "Elas são criadas ao acaso e podem coincidir com placas de veículos reais. Use apenas em testes de sistemas, nunca para identificar um veículo.",
+      },
+      {
+        question: "Qual o formato da placa Mercosul?",
+        answer: "Três letras, um número, uma letra e dois números, sem hífen, como BRA2E19.",
+      },
     ],
   },
+
   "validar-renavam": {
     title: "Validar RENAVAM Online",
     description:

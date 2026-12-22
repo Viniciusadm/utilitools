@@ -55,9 +55,9 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "gerar-pis": {
-    title: "PIS Generator – Generate Valid Brazilian PIS/PASEP Numbers",
+    title: "PIS Generator – Valid Brazilian PIS/PASEP, NIS and NIT Numbers",
     description:
-      "Generate valid Brazilian PIS, PASEP and NIS numbers to test HR and payroll systems, with or without formatting. Generate many at once, free.",
+      "Generate valid Brazilian PIS, PASEP, NIS and NIT numbers to test HR, payroll and eSocial integrations, with or without formatting. Up to 100 at once, free.",
     faq: [
       {
         question: "Does a generated PIS belong to a real worker?",
@@ -155,7 +155,28 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
           "Since 2013, RENAVAM has 11 digits. Older 9-digit numbers are padded with two leading zeros.",
       },
     ],
+  },  "gerar-placa": {
+    title: "Brazilian License Plate Generator – Mercosur and Old Format",
+    description:
+      "Generate random Brazilian license plates in the Mercosur (ABC1D23) or old (ABC-1234) format for testing, in bulk, and convert old plates to Mercosur.",
+    faq: [
+      {
+        question: "How do I convert an old Brazilian plate to Mercosur?",
+        answer:
+          "Replace the second number of the plate with the matching letter: 0 becomes A, 1 becomes B, up to 9, which becomes J. ABC-1234 becomes ABC1C34. The converter on this page does it instantly.",
+      },
+      {
+        question: "Do the generated plates exist?",
+        answer:
+          "They are created at random and may match real vehicles. Use them only to test software, never to identify a vehicle.",
+      },
+      {
+        question: "What is the Mercosur plate format?",
+        answer: "Three letters, a number, a letter and two numbers, without a hyphen, such as BRA2E19.",
+      },
+    ],
   },
+
   "validar-renavam": {
     title: "RENAVAM Validator – Check Brazilian Vehicle Registration Numbers",
     description:

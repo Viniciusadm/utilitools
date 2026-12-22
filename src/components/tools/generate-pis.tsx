@@ -4,9 +4,9 @@ import { useCopy } from "@/lib/i18n";
 import { generatePIS } from "@/lib/pis";
 
 const pt = {
-  title: "Gerador de PIS/PASEP",
+  title: "Gerador de PIS, PASEP, NIS e NIT",
   intro:
-    "Gere números de PIS/PASEP/NIS válidos para testes de software, com ou sem pontuação. Gere vários de uma vez e copie com um clique.",
+    "Gere números de PIS, PASEP, NIS e NIT válidos para testes de folha de pagamento, RH e integrações com o eSocial, com ou sem pontuação. Gere até 100 de uma vez e copie com um clique.",
   resultLabel: "PIS gerado(s)",
   content: (
     <>
@@ -27,6 +27,14 @@ const pt = {
         </p>
       </ToolSection>
 
+      <ToolSection title="PIS para testes no eSocial">
+        <p>
+          Sistemas de folha e de RH que enviam eventos ao eSocial conferem o dígito verificador do PIS/NIS antes do envio.
+          Os números gerados aqui passam nessa conferência e servem para testar telas, importações e o ambiente de
+          produção restrita do eSocial. No ambiente de produção, o número precisa ser o do trabalhador de verdade.
+        </p>
+      </ToolSection>
+
       <ToolSection title="Para que usar um gerador de PIS?">
         <ul>
           <li>Testar sistemas de folha de pagamento e RH</li>
@@ -42,9 +50,9 @@ const pt = {
 };
 
 const en: typeof pt = {
-  title: "PIS/PASEP Generator",
+  title: "PIS, PASEP, NIS and NIT Generator",
   intro:
-    "Generate valid Brazilian PIS/PASEP/NIS numbers (worker social security IDs) for software testing, with or without formatting. Generate several at once and copy them with one click.",
+    "Generate valid Brazilian PIS, PASEP, NIS and NIT numbers (worker social security IDs) to test payroll, HR and eSocial integrations, with or without formatting. Generate up to 100 at once and copy them with one click.",
   resultLabel: "Generated PIS number(s)",
   content: (
     <>
@@ -63,6 +71,15 @@ const en: typeof pt = {
           multiplying the first 10 digits by the weights 3, 2, 9, 8, 7, 6, 5, 4, 3, 2, adding up the results and taking
           the remainder of the division by 11. If the remainder is 0 or 1, the digit is 0; otherwise, it is 11 minus the
           remainder.
+        </p>
+      </ToolSection>
+
+      <ToolSection title="PIS numbers for eSocial testing">
+        <p>
+          Payroll and HR systems that send events to eSocial, Brazil's employment reporting system, check the PIS/NIS
+          check digit before sending. The numbers generated here pass that check and work for testing screens, imports
+          and eSocial's restricted production (test) environment. In production, the number must belong to the actual
+          worker.
         </p>
       </ToolSection>
 

@@ -1,4 +1,5 @@
 import { DocumentGenerator } from "@/components/document-generator";
+import { ToolLink } from "@/components/tool-link";
 import { ToolSection } from "@/components/tool-section";
 import { useCopy } from "@/lib/i18n";
 import { generateRENAVAM } from "@/lib/renavam";
@@ -6,7 +7,7 @@ import { generateRENAVAM } from "@/lib/renavam";
 const pt = {
   title: "Gerador de RENAVAM",
   intro:
-    "Gere números de RENAVAM válidos com 11 dígitos para testes de sistemas de veículos, despachantes e seguradoras. Gere vários de uma vez e copie com um clique.",
+    "Gere números de RENAVAM válidos com 11 dígitos e dígito verificador correto para testes de sistemas de veículos, despachantes e seguradoras. Gere até 100 de uma vez e copie com um clique.",
   resultLabel: "RENAVAM gerado(s)",
   content: (
     <>
@@ -24,6 +25,20 @@ const pt = {
           completados com zeros à esquerda. O verificador é calculado multiplicando os 10 primeiros dígitos pelos pesos 3,
           2, 9, 8, 7, 6, 5, 4, 3, 2, multiplicando a soma por 10 e pegando o resto da divisão por 11. Se o resultado for
           10, o dígito é 0.
+        </p>
+      </ToolSection>
+
+      <ToolSection title="RENAVAM com placa">
+        <p>
+          Para cadastrar um veículo de teste completo, gere também uma placa no padrão Mercosul ou antigo com o{" "}
+          <ToolLink id="gerar-placa" className="text-primary underline underline-offset-2">
+            gerador de placa
+          </ToolLink>
+          . Para conferir um RENAVAM que você já tem, inclusive os antigos de 9 dígitos, use o{" "}
+          <ToolLink id="validar-renavam" className="text-primary underline underline-offset-2">
+            validador de RENAVAM
+          </ToolLink>
+          .
         </p>
       </ToolSection>
 
@@ -65,6 +80,20 @@ const en: typeof pt = {
         </p>
       </ToolSection>
 
+      <ToolSection title="RENAVAM with a license plate">
+        <p>
+          To set up a complete test vehicle, also generate a Mercosur or old-format plate with the{" "}
+          <ToolLink id="gerar-placa" className="text-primary underline underline-offset-2">
+            license plate generator
+          </ToolLink>
+          . To check a RENAVAM you already have, including old 9-digit ones, use the{" "}
+          <ToolLink id="validar-renavam" className="text-primary underline underline-offset-2">
+            RENAVAM validator
+          </ToolLink>
+          .
+        </p>
+      </ToolSection>
+
       <ToolSection title="Why use a RENAVAM generator?">
         <ul>
           <li>Test systems for vehicle registration services, car rental companies and insurers</li>
@@ -90,7 +119,7 @@ export default function GenerateRENAVAM() {
       generate={generateRENAVAM}
       supportsPunctuation={false}
       toolId="gerar-renavam"
-      related={["validar-renavam", "gerar-cnh", "gerar-cpf", "gerar-cnpj"]}
+      related={["gerar-placa", "validar-renavam", "gerar-cnh", "gerar-cpf", "gerar-cnpj"]}
     >
       {copy.content}
     </DocumentGenerator>

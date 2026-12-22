@@ -237,6 +237,14 @@ export const NAV_TOOLS: readonly NavTool[] = [
     icon: CarFront,
   },
   {
+    id: "gerar-placa",
+    slugs: { pt: "gerar-placa", en: "license-plate-generator" },
+    title: { pt: "Gerar Placa", en: "License Plate Generator" },
+    desc: { pt: "Gere placas Mercosul ou antigas", en: "Generate Mercosur or old plates" },
+    category: "documents",
+    icon: Car,
+  },
+  {
     id: "validar-renavam",
     slugs: { pt: "validar-renavam", en: "renavam-validator" },
     title: { pt: "Validar RENAVAM", en: "RENAVAM Validator" },

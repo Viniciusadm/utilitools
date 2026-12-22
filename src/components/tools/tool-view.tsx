@@ -23,6 +23,7 @@ export const toolLoaders: Record<string, () => Promise<ToolModule>> = {
   "gerar-cpf": () => import("./generate-cpf"),
   "gerar-pis": () => import("./generate-pis"),
   "gerar-renavam": () => import("./generate-renavam"),
+  "gerar-placa": () => import("./generate-plate"),
   "gerar-titulo-de-eleitor": () => import("./generate-voter-id"),
   "gerar-cnh": () => import("./generate-cnh"),
   "gerar-rj": () => import("./generate-rg-rj"),
