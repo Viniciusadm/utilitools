@@ -161,7 +161,7 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
       {
         question: "Posso usar para testar meu gateway de pagamento?",
         answer:
-          "Para testes de ponta a ponta, use os números de teste oficiais do seu gateway (como Stripe, Mercado Pago ou PagSeguro), que simulam aprovações e recusas no ambiente de testes.",
+          "Para testes de ponta a ponta, use os números de teste oficiais do seu gateway, que simulam aprovações e recusas no ambiente de testes. No Stripe, por exemplo, o Visa de teste é 4242 4242 4242 4242, com qualquer validade futura e qualquer CVV.",
       },
     ],
   },

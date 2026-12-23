@@ -59,6 +59,29 @@ const pt = {
           múltipla de 10. Ela detecta a maioria dos erros de digitação.
         </p>
       </ToolSection>
+
+      <ToolSection title="Cartões de teste dos gateways de pagamento">
+        <p>
+          Um número gerado aqui passa na validação de formulários, mas costuma ser recusado pelos gateways, inclusive no
+          ambiente de testes. Para simular um pagamento de ponta a ponta, use os cartões de teste publicados pelo próprio gateway.
+          No Stripe, em modo de teste, estes são os mais usados:
+        </p>
+        <ul>
+          <li>
+            <strong>Visa:</strong> <code>4242 4242 4242 4242</code>
+          </li>
+          <li>
+            <strong>Mastercard:</strong> <code>5555 5555 5555 4444</code>
+          </li>
+          <li>
+            <strong>American Express:</strong> <code>3782 822463 10005</code>
+          </li>
+        </ul>
+        <p>
+          Use qualquer data de validade futura e qualquer CVV (4 dígitos no Amex). Mercado Pago, PagSeguro, Pagar.me e
+          outros têm listas próprias, com cartões que simulam aprovação e recusa, na documentação de cada um.
+        </p>
+      </ToolSection>
     </>
   ),
 };
@@ -104,6 +127,29 @@ const en: typeof pt = {
           It is a checksum formula created by Hans Peter Luhn of IBM in 1954. Moving from right to left, every second
           digit is doubled (subtracting 9 when the result is greater than 9) and all digits are added up. The number is
           valid when the total is a multiple of 10. It catches most typing errors.
+        </p>
+      </ToolSection>
+
+      <ToolSection title="Payment gateway test cards">
+        <p>
+          A number generated here passes form validation, but payment gateways usually decline it, even in test
+          mode. To simulate a payment end to end, use the test cards published by the gateway itself. In Stripe test
+          mode, these are the most common:
+        </p>
+        <ul>
+          <li>
+            <strong>Visa:</strong> <code>4242 4242 4242 4242</code>
+          </li>
+          <li>
+            <strong>Mastercard:</strong> <code>5555 5555 5555 4444</code>
+          </li>
+          <li>
+            <strong>American Express:</strong> <code>3782 822463 10005</code>
+          </li>
+        </ul>
+        <p>
+          Use any future expiration date and any CVV (4 digits for Amex). PayPal, Adyen, Mercado Pago and other gateways
+          publish their own lists, including cards that simulate approvals and declines, in their documentation.
         </p>
       </ToolSection>
     </>

@@ -24,7 +24,7 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
       {
         question: "Can I use these numbers to test my payment gateway?",
         answer:
-          "For end-to-end tests, use your gateway's official test card numbers (such as Stripe, Adyen or PayPal), which simulate approvals and declines in the sandbox environment.",
+          "For end-to-end tests, use your gateway's official test card numbers, which simulate approvals and declines in the sandbox environment. In Stripe, for example, the test Visa is 4242 4242 4242 4242, with any future expiration date and any CVV.",
       },
     ],
   },
