@@ -123,9 +123,9 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "numeros-por-extenso": {
-    title: "Number to Words Converter – Spell Out Numbers in English",
+    title: "Number to Words Converter – Numbers and Dollar Amounts",
     description:
-      "Convert any whole number to words in English, from zero up to quadrillions. Ideal for writing checks, invoices, contracts and documents.",
+      "Convert numbers and dollar amounts to words, including cents, up to the quadrillions. The text appears as you type, ready for checks and invoices.",
     faq: [
       {
         question: "How do I write a number in words?",
@@ -133,8 +133,13 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
           "Type the number and it appears spelled out in English. For example, 123 becomes one hundred twenty-three.",
       },
       {
+        question: "How do I write a dollar amount in words?",
+        answer:
+          "Choose Dollar amount and type the value with a period before the cents. For example, 1,250.50 becomes one thousand two hundred fifty dollars and fifty cents.",
+      },
+      {
         question: "What is the largest number the tool can convert?",
-        answer: "Up to the quadrillions, that is, numbers with up to 18 digits.",
+        answer: "Up to the quadrillions, that is, up to 18 digits before the decimal point, with up to 3 decimal places (2 for dollars).",
       },
       {
         question: "Should I use “and” when writing numbers in words?",

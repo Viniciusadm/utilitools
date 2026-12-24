@@ -1,4 +1,4 @@
-import { MAX_SPELL_OUT_DIGITS, type SpellOutResult } from "@/lib/extenso";
+import { MAX_SPELL_OUT_DIGITS, parseAmount, type SpellOutMode, type SpellOutResult } from "@/lib/extenso";
 
 const ONES = [
   "",
@@ -62,4 +62,27 @@ export function numberToEnglishWords(input: string): SpellOutResult {
   });
 
   return { words: parts.join(" ") };
+}
+
+export function spellOutEnglish(input: string, mode: SpellOutMode): SpellOutResult {
+  const amount = parseAmount(input, ".");
+  if (!amount) return { error: "invalid" };
+
+  const { integer, fraction } = amount;
+  if (fraction.length > (mode === "currency" ? 2 : 3)) return { error: "tooManyDecimals" };
+
+  const whole = numberToEnglishWords(integer);
+  if ("error" in whole) return whole;
+
+  if (mode === "number") {
+    if (!fraction) return whole;
+    const digits = [...fraction].map((digit) => ONES[Number(digit)] || "zero");
+    return { words: `${whole.words} point ${digits.join(" ")}` };
+  }
+
+  const cents = Number(fraction.padEnd(2, "0"));
+  const parts: string[] = [];
+  if (integer !== "0" || cents === 0) parts.push(`${whole.words} ${integer === "1" ? "dollar" : "dollars"}`);
+  if (cents > 0) parts.push(`${belowHundredToWords(cents)} ${cents === 1 ? "cent" : "cents"}`);
+  return { words: parts.join(" and ") };
 }

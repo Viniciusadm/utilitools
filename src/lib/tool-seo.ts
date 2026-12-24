@@ -678,9 +678,9 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "numeros-por-extenso": {
-    title: "Escrever Número por Extenso Online",
+    title: "Número por Extenso Online: Escrever Números e Valores em Reais",
     description:
-      "Escreva qualquer número inteiro por extenso em português, de zero até quatrilhões. Ideal para cheques, contratos, recibos e documentos.",
+      "Escreva números e valores em reais por extenso, com centavos, até quatrilhões. O texto aparece na hora, pronto para cheques, contratos e recibos.",
     faq: [
       {
         question: "Como escrever um número por extenso?",
@@ -688,8 +688,13 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
           "Digite o número e ele aparece escrito por extenso em português. Por exemplo, 123 fica cento e vinte e três.",
       },
       {
+        question: "Como escrever um valor em reais por extenso?",
+        answer:
+          "Escolha Valor em reais e digite o valor com vírgula nos centavos. Por exemplo, 1.250,50 fica mil duzentos e cinquenta reais e cinquenta centavos.",
+      },
+      {
         question: "Até que número a ferramenta escreve por extenso?",
-        answer: "Até a casa dos quatrilhões, ou seja, números com até 18 dígitos.",
+        answer: "Até a casa dos quatrilhões, ou seja, até 18 dígitos antes da vírgula, com até 3 casas decimais (2 em reais).",
       },
       {
         question: "Quando usar o “e” nos números por extenso?",

@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
-import { numberToPortugueseWords, type SpellOutError, type SpellOutResult } from "@/lib/extenso";
-import { numberToEnglishWords } from "@/lib/number-to-words-en";
+import { spellOutPortuguese, type SpellOutError, type SpellOutMode, type SpellOutResult } from "@/lib/extenso";
+import { spellOutEnglish } from "@/lib/number-to-words-en";
 import { Copy } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
@@ -13,30 +13,46 @@ import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
 
 type SpellOutCopy = {
-  spellOut: (input: string) => SpellOutResult;
+  spellOut: (input: string, mode: SpellOutMode) => SpellOutResult;
+  modeLabel: string;
+  modes: Record<SpellOutMode, string>;
+  examples: { title: string; items: [string, SpellOutMode][] };
   errors: Record<SpellOutError, string>;
   title: string;
   intro: string;
   inputLabel: string;
   placeholder: string;
-  convert: string;
   copy: string;
   result: string;
   content: ReactNode;
 };
 
 const pt: SpellOutCopy = {
-  spellOut: numberToPortugueseWords,
+  spellOut: spellOutPortuguese,
+  modeLabel: "Escrever como",
+  modes: { number: "Número", currency: "Valor em reais" },
+  examples: {
+    title: "Exemplos de números e valores por extenso",
+    items: [
+      ...["11", "16", "50", "100", "101", "125", "150", "200", "500", "1.000", "1.001", "1.500", "2.000", "10.000", "100.000", "1.000.000"].map(
+        (value): [string, SpellOutMode] => [value, "number"],
+      ),
+      ["1,00", "currency"],
+      ["250,50", "currency"],
+      ["1.300,00", "currency"],
+      ["1.000.000,00", "currency"],
+    ],
+  },
   errors: {
-    invalid: "Número inválido",
+    invalid: "Número inválido. Use ponto para os milhares e vírgula para os decimais, como em 1.234,56.",
     tooLarge: "Número muito grande (máximo: quatrilhões)",
+    tooManyDecimals: "Casas decimais demais: até 2 em reais e até 3 em números.",
   },
   title: "Número por Extenso",
   intro:
-    "Converta números em texto por extenso de forma rápida e precisa. Basta digitar qualquer número e obter sua escrita completa, ideal para cheques, documentos, contratos e uso acadêmico.",
-  inputLabel: "Número a ser escrito por extenso",
-  placeholder: "Ex: 1234",
-  convert: "Escrever por extenso",
+    "Escreva números e valores em reais por extenso. O texto aparece enquanto você digita, pronto para copiar em cheques, recibos, contratos e trabalhos acadêmicos.",
+  inputLabel: "Número ou valor",
+  placeholder: "Ex: 1.234,56",
   copy: "Copiar",
   result: "Resultado",
   content: (
@@ -52,10 +68,10 @@ const pt: SpellOutCopy = {
       <section>
         <h2 className="text-lg font-semibold text-foreground mb-2">Como escrever números por extenso</h2>
         <ol className="text-[15px] leading-7 text-muted-foreground list-decimal list-inside space-y-1">
-          <li>Digite o número desejado.</li>
-          <li>Clique em <strong className="text-foreground">Escrever por extenso</strong>.</li>
-          <li>Visualize o resultado completo.</li>
-          <li>Copie, se necessário.</li>
+          <li>Escolha <strong className="text-foreground">Número</strong> ou <strong className="text-foreground">Valor em reais</strong>.</li>
+          <li>Digite, usando vírgula para os decimais ou centavos.</li>
+          <li>Confira o texto, que aparece na hora.</li>
+          <li>Clique em <strong className="text-foreground">Copiar</strong>.</li>
         </ol>
       </section>
 
@@ -90,17 +106,31 @@ const pt: SpellOutCopy = {
 };
 
 const en: SpellOutCopy = {
-  spellOut: numberToEnglishWords,
+  spellOut: spellOutEnglish,
+  modeLabel: "Write as",
+  modes: { number: "Number", currency: "Dollar amount" },
+  examples: {
+    title: "Examples of numbers and amounts in words",
+    items: [
+      ...["11", "16", "50", "100", "101", "125", "150", "200", "500", "1,000", "1,001", "1,500", "2,000", "10,000", "100,000", "1,000,000"].map(
+        (value): [string, SpellOutMode] => [value, "number"],
+      ),
+      ["1.00", "currency"],
+      ["250.50", "currency"],
+      ["1,300.00", "currency"],
+      ["1,000,000.00", "currency"],
+    ],
+  },
   errors: {
-    invalid: "Invalid number",
+    invalid: "Invalid number. Use commas for thousands and a period for decimals, as in 1,234.56.",
     tooLarge: "Number too large (maximum: quadrillions)",
+    tooManyDecimals: "Too many decimal places: up to 2 for dollars and 3 for numbers.",
   },
   title: "Number to Words Converter",
   intro:
-    "Convert numbers to words in English quickly and accurately. Type any whole number and get it spelled out in full, ideal for writing checks, invoices, contracts and academic work.",
-  inputLabel: "Number to spell out",
-  placeholder: "e.g. 1234",
-  convert: "Convert to words",
+    "Write numbers and dollar amounts in words. The text appears as you type, ready to copy into checks, invoices, contracts and academic work.",
+  inputLabel: "Number or amount",
+  placeholder: "e.g. 1,234.56",
   copy: "Copy",
   result: "Result",
   content: (
@@ -116,10 +146,10 @@ const en: SpellOutCopy = {
       <section>
         <h2 className="text-lg font-semibold text-foreground mb-2">How to convert a number to words</h2>
         <ol className="text-[15px] leading-7 text-muted-foreground list-decimal list-inside space-y-1">
-          <li>Type the number.</li>
-          <li>Click <strong className="text-foreground">Convert to words</strong>.</li>
-          <li>See the number spelled out in full.</li>
-          <li>Copy it if you need to.</li>
+          <li>Choose <strong className="text-foreground">Number</strong> or <strong className="text-foreground">Dollar amount</strong>.</li>
+          <li>Type it, using a period for decimals or cents.</li>
+          <li>Check the text, which appears right away.</li>
+          <li>Click <strong className="text-foreground">Copy</strong>.</li>
         </ol>
       </section>
 
@@ -158,14 +188,10 @@ export default function NumbersSpellOut() {
   const copy = useCopy({ pt, en });
   const uiCopy = useUiCopy();
   const [numberInput, setNumberInput] = useState("");
-  const [result, setResult] = useState<SpellOutResult | null>(null);
+  const [mode, setMode] = useState<SpellOutMode>("number");
 
-  const output = result ? ("words" in result ? result.words : copy.errors[result.error]) : "";
-
-  const handleConvert = () => {
-    if (!numberInput.trim()) return;
-    setResult(copy.spellOut(numberInput.trim()));
-  };
+  const result = numberInput.trim() ? copy.spellOut(numberInput, mode) : null;
+  const output = result && "words" in result ? result.words : "";
 
   const handleCopy = () => {
     if (!output) return;
@@ -175,34 +201,58 @@ export default function NumbersSpellOut() {
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
+      <div role="group" aria-label={copy.modeLabel} className="flex gap-2">
+        {(["number", "currency"] as const).map((option) => (
+          <Button
+            key={option}
+            variant={mode === option ? "default" : "secondary"}
+            aria-pressed={mode === option}
+            onClick={() => setMode(option)}
+          >
+            {copy.modes[option]}
+          </Button>
+        ))}
+      </div>
+
       <div className="space-y-2">
         <Label htmlFor="field-input-label" className="text-sm font-medium text-foreground">{copy.inputLabel}</Label>
         <Input id="field-input-label"
           type="text"
-          inputMode="numeric"
+          inputMode="decimal"
           placeholder={copy.placeholder}
           value={numberInput}
-          onChange={(e) => setNumberInput(e.target.value.replace(/[^\d]/g, ""))}
-
+          onChange={(e) => setNumberInput(e.target.value)}
         />
       </div>
 
-      <div className="flex gap-3">
-        <Button onClick={handleConvert} className="px-8">{copy.convert}</Button>
-        <Button variant="secondary" onClick={handleCopy} className="gap-2">
-          <Copy className="h-4 w-4" /> {copy.copy}
-        </Button>
+      <div aria-live="polite" className="min-h-28 rounded-lg border border-primary/20 bg-primary/5 p-5">
+        <p className="text-sm font-medium text-muted-foreground mb-2">{copy.result}</p>
+        <p className="text-lg text-foreground font-semibold break-words">
+          {result ? ("words" in result ? result.words : copy.errors[result.error]) : "—"}
+        </p>
       </div>
 
-      {output && (
-        <div className="rounded-lg border border-primary/20 bg-primary/5 p-5">
-          <p className="text-sm font-medium text-muted-foreground mb-2">{copy.result}</p>
-          <p className="text-lg text-foreground font-semibold">{output}</p>
-        </div>
-      )}
+      <Button variant="secondary" onClick={handleCopy} disabled={!output} className="gap-2">
+        <Copy className="h-4 w-4" /> {copy.copy}
+      </Button>
 
       <div className="space-y-8 border-t border-border pt-10">
         {copy.content}
+
+        <section>
+          <h2 className="text-lg font-semibold text-foreground mb-2">{copy.examples.title}</h2>
+          <dl className="divide-y divide-border text-[15px] leading-7">
+            {copy.examples.items.map(([value, itemMode]) => {
+              const example = copy.spellOut(value, itemMode);
+              return (
+                <div key={value} className="grid grid-cols-[7.5rem_1fr] gap-3 py-1">
+                  <dt className="font-medium text-foreground">{value}</dt>
+                  <dd className="min-w-0 break-words text-muted-foreground">{"words" in example && example.words}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </section>
 
         <ToolFaq toolId="numeros-por-extenso" />
 
