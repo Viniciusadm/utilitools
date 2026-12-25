@@ -6,6 +6,7 @@ import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
+import { parseDecimal } from "@/lib/percentage";
 
 const pt = {
   title: "Calculadora de Resto",
@@ -102,9 +103,12 @@ export default function DivideRemainder() {
   const percentFormat = new Intl.NumberFormat(INTL_LOCALE[locale], { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const handleCalculate = () => {
-    const a = Number(dividend);
-    const b = Number(divisor);
-    if (!b) return;
+    const a = parseDecimal(dividend, locale);
+    const b = parseDecimal(divisor, locale);
+    if (a === null || !b) {
+      setResult(null);
+      return;
+    }
     const quotient = Math.trunc(a / b);
     const remainder = a % b;
     const remainderPercent = a !== 0 ? (remainder / a) * 100 : 0;
@@ -117,7 +121,7 @@ export default function DivideRemainder() {
         <div className="space-y-2">
           <Label htmlFor="field-dividend" className="text-sm font-medium text-foreground">{copy.dividend}</Label>
           <Input id="field-dividend"
-            type="number"
+            inputMode="decimal"
             value={dividend}
             onChange={(e) => setDividend(e.target.value)}
             placeholder={copy.dividendPlaceholder}
@@ -126,7 +130,7 @@ export default function DivideRemainder() {
         <div className="space-y-2">
           <Label htmlFor="field-divisor" className="text-sm font-medium text-foreground">{copy.divisor}</Label>
           <Input id="field-divisor"
-            type="number"
+            inputMode="decimal"
             value={divisor}
             onChange={(e) => setDivisor(e.target.value)}
             placeholder={copy.divisorPlaceholder}

@@ -9,6 +9,7 @@ import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { useUiCopy } from "@/i18n/ui";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
+import { parseDecimal } from "@/lib/percentage";
 
 const pt = {
   title: "Calculadora de Regra de Três",
@@ -116,11 +117,11 @@ export default function RuleOfThree() {
   const [b, setB] = useState("");
   const [c, setC] = useState("");
 
-  const va = Number(a);
-  const vb = Number(b);
-  const vc = Number(c);
+  const va = parseDecimal(a, locale);
+  const vb = parseDecimal(b, locale);
+  const vc = parseDecimal(c, locale);
   const output =
-    a && b && c && vb !== 0
+    va !== null && vb !== null && vc !== null && vb !== 0
       ? ((va * vc) / vb).toLocaleString(INTL_LOCALE[locale], { maximumFractionDigits: 6 })
       : null;
 
@@ -136,15 +137,15 @@ export default function RuleOfThree() {
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="field-value-a" className="text-sm font-medium text-foreground">{copy.valueA}</Label>
-          <Input id="field-value-a" type="number" value={a} onChange={(e) => setA(e.target.value)} placeholder={copy.placeholderA} />
+          <Input id="field-value-a" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder={copy.placeholderA} />
         </div>
         <div className="space-y-2">
           <Label htmlFor="field-value-b" className="text-sm font-medium text-foreground">{copy.valueB}</Label>
-          <Input id="field-value-b" type="number" value={b} onChange={(e) => setB(e.target.value)} placeholder={copy.placeholderB} />
+          <Input id="field-value-b" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder={copy.placeholderB} />
         </div>
         <div className="space-y-2">
           <Label htmlFor="field-value-c" className="text-sm font-medium text-foreground">{copy.valueC}</Label>
-          <Input id="field-value-c" type="number" value={c} onChange={(e) => setC(e.target.value)} placeholder={copy.placeholderC} />
+          <Input id="field-value-c" inputMode="decimal" value={c} onChange={(e) => setC(e.target.value)} placeholder={copy.placeholderC} />
         </div>
         <div className="space-y-2">
           <Label htmlFor="field-result-x" className="text-sm font-medium text-foreground">{copy.resultX}</Label>
