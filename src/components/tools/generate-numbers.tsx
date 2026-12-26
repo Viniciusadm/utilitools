@@ -9,7 +9,8 @@ import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { useUiCopy } from "@/i18n/ui";
-import { useCopy } from "@/lib/i18n";
+import { useCopy, useLocale } from "@/lib/i18n";
+import { parseDecimal } from "@/lib/percentage";
 
 const pt = {
   title: "Gerador de Números Aleatórios",
@@ -118,9 +119,10 @@ const en: typeof pt = {
 export default function GenerateRandomNumbers() {
   const copy = useCopy({ pt, en });
   const uiCopy = useUiCopy();
-  const [minVal, setMinVal] = useState(1);
-  const [maxVal, setMaxVal] = useState(100);
-  const [quantity, setQuantity] = useState(1);
+  const locale = useLocale();
+  const [minVal, setMinVal] = useState("1");
+  const [maxVal, setMaxVal] = useState("100");
+  const [quantity, setQuantity] = useState("1");
   const [results, setResults] = useState<number[]>([]);
 
   useEffect(() => {
@@ -128,15 +130,20 @@ export default function GenerateRandomNumbers() {
   }, []);
 
   const handleGenerate = useCallback(() => {
-    const min = Math.min(minVal, maxVal);
-    const max = Math.max(minVal, maxVal);
-    const qty = Math.max(1, Math.min(quantity, 1000));
+    const [from, to, count] = [minVal, maxVal, quantity].map((value) => parseDecimal(value, locale));
+    if (from === null || to === null || count === null) {
+      setResults([]);
+      return;
+    }
+    const min = Math.trunc(Math.min(from, to));
+    const max = Math.trunc(Math.max(from, to));
+    const qty = Math.max(1, Math.min(Math.trunc(count), 1000));
     const nums: number[] = [];
     for (let i = 0; i < qty; i++) {
       nums.push(Math.floor(Math.random() * (max - min + 1)) + min);
     }
     setResults(nums);
-  }, [minVal, maxVal, quantity]);
+  }, [minVal, maxVal, quantity, locale]);
 
   const handleCopy = () => {
     if (results.length === 0) return;
@@ -151,29 +158,27 @@ export default function GenerateRandomNumbers() {
           <div className="space-y-2">
             <Label htmlFor="field-min" className="text-sm font-medium text-foreground">{copy.min}</Label>
             <Input id="field-min"
-              type="number"
+              inputMode="numeric"
               value={minVal}
-              onChange={(e) => setMinVal(Number(e.target.value))}
+              onChange={(e) => setMinVal(e.target.value)}
              
             />
           </div>
           <div className="space-y-2">
             <Label htmlFor="field-max" className="text-sm font-medium text-foreground">{copy.max}</Label>
             <Input id="field-max"
-              type="number"
+              inputMode="numeric"
               value={maxVal}
-              onChange={(e) => setMaxVal(Number(e.target.value))}
+              onChange={(e) => setMaxVal(e.target.value)}
              
             />
           </div>
           <div className="space-y-2">
             <Label htmlFor="field-quantity" className="text-sm font-medium text-foreground">{copy.quantity}</Label>
             <Input id="field-quantity"
-              type="number"
-              min={1}
-              max={1000}
+              inputMode="numeric"
               value={quantity}
-              onChange={(e) => setQuantity(Number(e.target.value))}
+              onChange={(e) => setQuantity(e.target.value)}
              
             />
           </div>
