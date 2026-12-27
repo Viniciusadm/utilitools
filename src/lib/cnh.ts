@@ -8,8 +8,8 @@ export function generateCNH(): string {
   for (let i = 0; i < 9; i++) {
     sum1 += digits[i] * (9 - i);
   }
-  let dv1 = sum1 % 11;
-  if (dv1 >= 10) dv1 = 0;
+  const dv1 = sum1 % 11;
+  if (dv1 === 10) return generateCNH();
 
   let sum2 = 0;
   for (let i = 0; i < 9; i++) {
