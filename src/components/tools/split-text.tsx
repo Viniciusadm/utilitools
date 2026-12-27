@@ -158,12 +158,12 @@ export default function SplitText() {
       <div className="space-y-5">
         <div className="space-y-2">
           <Label htmlFor="field-text-label" className="text-sm font-medium text-foreground">{copy.textLabel}</Label>
-          <Textarea id="field-text-label" value={text} onChange={(e) => setText(e.target.value)} className="min-h-[120px]" placeholder={copy.placeholder} />
+          <Textarea id="field-text-label" value={text} onChange={(e) => { setText(e.target.value); setParts(null); }} className="min-h-[120px]" placeholder={copy.placeholder} />
         </div>
 
         <div className="space-y-2 sm:w-80">
           <Label htmlFor="field-delimiter" className="text-sm font-medium text-foreground">{copy.delimiter}</Label>
-          <Input id="field-delimiter" value={delimiter} onChange={(e) => setDelimiter(e.target.value)} placeholder={copy.delimiterPlaceholder} />
+          <Input id="field-delimiter" value={delimiter} onChange={(e) => { setDelimiter(e.target.value); setParts(null); }} placeholder={copy.delimiterPlaceholder} />
         </div>
       </div>
 

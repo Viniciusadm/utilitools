@@ -12,8 +12,7 @@ import { useCopy } from "@/lib/i18n";
 function transformUrl(text: string, encoding: boolean, component: boolean) {
   try {
     if (encoding) return component ? encodeURIComponent(text) : encodeURI(text);
-    const spaced = text.replace(/\+/g, " ");
-    return component ? decodeURIComponent(spaced) : decodeURI(spaced);
+    return component ? decodeURIComponent(text.replace(/\+/g, " ")) : decodeURI(text);
   } catch {
     return null;
   }

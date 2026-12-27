@@ -38,6 +38,8 @@ export type JwtTimeClaim = (typeof JWT_TIME_CLAIMS)[number];
 export function jwtTimeClaims(payload: Record<string, unknown>) {
   return JWT_TIME_CLAIMS.flatMap((claim) => {
     const value = payload[claim];
-    return typeof value === "number" ? [{ claim, date: new Date(value * 1000) }] : [];
+    if (typeof value !== "number") return [];
+    const date = new Date(value * 1000);
+    return Number.isNaN(date.getTime()) ? [] : [{ claim, date }];
   });
 }

@@ -2,7 +2,18 @@ export type JsonIndent = "2" | "4" | "tab" | "minify";
 
 export type JsonResult = { ok: true; output: string } | { ok: false; line: number | null; column: number | null };
 
+const rawJson = JSON as typeof JSON & {
+  rawJSON?: (text: string) => unknown;
+  isRawJSON?: (value: unknown) => boolean;
+};
+
+function keepNumberText(_key: string, value: unknown, context?: { source?: string }) {
+  if (typeof value !== "number" || !context?.source || !rawJson.rawJSON) return value;
+  return String(value) === context.source ? value : rawJson.rawJSON(context.source);
+}
+
 function sortKeys(value: unknown): unknown {
+  if (rawJson.isRawJSON?.(value)) return value;
   if (Array.isArray(value)) return value.map(sortKeys);
   if (value !== null && typeof value === "object") {
     return Object.fromEntries(
@@ -25,7 +36,7 @@ function errorPosition(text: string, message: string) {
 
 export function formatJson(text: string, indent: JsonIndent, sorted = false): JsonResult {
   try {
-    const parsed: unknown = JSON.parse(text);
+    const parsed: unknown = JSON.parse(text, keepNumberText);
     const value = sorted ? sortKeys(parsed) : parsed;
     const space = indent === "minify" ? undefined : indent === "tab" ? "\t" : Number(indent);
     return { ok: true, output: JSON.stringify(value, null, space) };

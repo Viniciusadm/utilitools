@@ -160,7 +160,7 @@ export default function BusinessDays() {
 
   const count = countMode && start && end && !rangeTooLong ? countBusinessDays(start, end, includeOptional) : null;
   const deadline =
-    !countMode && start && Number.isInteger(amount) && Math.abs(amount) <= 10000
+    !countMode && start && daysToAdd.trim() !== "" && Number.isInteger(amount) && Math.abs(amount) <= 10000
       ? addBusinessDays(start, amount, includeOptional)
       : null;
 

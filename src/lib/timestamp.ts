@@ -23,6 +23,6 @@ export function relativeTime(date: Date, now: Date, locale: string) {
     ["minute", 60],
     ["second", 1],
   ];
-  const [unit, size] = units.find(([, size]) => Math.abs(seconds) >= size) ?? ["second", 1];
+  const [unit, size] = units.find(([, size], index) => Math.abs(seconds) >= size - (units[index + 1]?.[1] ?? 0) / 2) ?? ["second", 1];
   return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(Math.round(seconds / size), unit);
 }

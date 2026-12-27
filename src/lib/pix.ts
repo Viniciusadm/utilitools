@@ -68,7 +68,7 @@ export function pixKeyError(keyType: PixKeyType, key: string): PixKeyError | nul
     case "phone":
       return /^\+55\d{10,11}$/.test(normalized) ? null : "phone";
     case "email":
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized) ? null : "email";
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized) && /^[\x21-\x7e]{1,77}$/.test(normalized) ? null : "email";
     case "random":
       return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(normalized)
         ? null

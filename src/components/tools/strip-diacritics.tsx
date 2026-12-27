@@ -170,7 +170,7 @@ export default function StripDiacritics() {
         <Textarea id="field-text-label"
           placeholder={copy.placeholder}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => { setText(e.target.value); setOutput(""); }}
           className="min-h-[120px]"
         />
       </div>

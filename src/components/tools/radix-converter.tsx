@@ -21,7 +21,7 @@ const patterns: Record<Base, RegExp> = {
   hex: /^[0-9a-fA-F]*$/,
 };
 
-const radixes: Record<Base, number> = { bin: 2, oct: 8, dec: 10, hex: 16 };
+const prefixes: Record<Base, string> = { bin: "0b", oct: "0o", dec: "", hex: "0x" };
 
 const pt = {
   title: "Conversor de Bases Numéricas",
@@ -183,8 +183,7 @@ export default function RadixConverter() {
     }
     if (!patterns[base].test(raw)) return;
 
-    const parsed = parseInt(raw, radixes[base]);
-    if (isNaN(parsed) || parsed < 0) return;
+    const parsed = BigInt(prefixes[base] + raw);
 
     setValues({
       bin: parsed.toString(2),

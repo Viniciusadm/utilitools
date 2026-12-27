@@ -186,7 +186,7 @@ export default function BmiCalculator() {
   const heightM = heightValue === null ? null : parseHeightToMeters(heightValue);
   const valid = weightKg !== null && heightM !== null && weightKg > 0 && heightM >= 0.5 && heightM <= 2.6;
   const bmi = valid ? calculateBmi(weightKg, heightM) : null;
-  const category = bmi === null ? null : bmiCategory(bmi);
+  const category = bmi === null ? null : bmiCategory(Math.round(bmi * 10) / 10);
   const healthy = valid ? healthyWeightRange(heightM) : null;
 
   return (
@@ -212,10 +212,10 @@ export default function BmiCalculator() {
           <p className="text-3xl font-semibold font-mono text-foreground">{formatOne(bmi)}</p>
           <p className="text-base font-semibold text-foreground">{copy.categories[category.code]}</p>
           <p className="text-sm text-muted-foreground">{copy.healthyWeight(formatOne(healthy.min), formatOne(healthy.max))}</p>
-          {weightKg !== null && weightKg > healthy.max && (
+          {category.code !== "normal" && weightKg !== null && weightKg > healthy.max && (
             <p className="text-sm text-muted-foreground">{copy.toLose(formatOne(weightKg - healthy.max))}</p>
           )}
-          {weightKg !== null && weightKg < healthy.min && (
+          {category.code !== "normal" && weightKg !== null && weightKg < healthy.min && (
             <p className="text-sm text-muted-foreground">{copy.toGain(formatOne(healthy.min - weightKg))}</p>
           )}
         </div>

@@ -12,15 +12,7 @@ import { ToolSection } from "@/components/tool-section";
 import { toast } from "@/hooks/use-toast";
 import { useCopy, useLocale } from "@/lib/i18n";
 import { parseDecimal } from "@/lib/percentage";
-import {
-  buildPixPayload,
-  MAX_CITY_LENGTH,
-  MAX_NAME_LENGTH,
-  MAX_TXID_LENGTH,
-  pixKeyError,
-  type PixKeyError,
-  type PixKeyType,
-} from "@/lib/pix";
+import { buildPixPayload, MAX_CITY_LENGTH, MAX_NAME_LENGTH, MAX_TXID_LENGTH, pixKeyError, type PixKeyError, type PixKeyType, toPixText } from "@/lib/pix";
 import { cn } from "@/lib/utils";
 
 const KEY_TYPES: PixKeyType[] = ["document", "phone", "email", "random"];
@@ -209,8 +201,8 @@ export default function PixQrCode() {
 
   const keyError = key ? pixKeyError(keyType, key) : null;
   const parsedAmount = parseDecimal(amount, locale);
-  const amountError = amount && (parsedAmount === null || parsedAmount < 0) ? copy.invalidAmount : null;
-  const ready = key && !keyError && name.trim() && city.trim() && !amountError;
+  const amountError = amount && (parsedAmount === null || parsedAmount < 0 || (parsedAmount > 0 && parsedAmount < 0.01) || parsedAmount > 9999999999.99) ? copy.invalidAmount : null;
+  const ready = key && !keyError && toPixText(name, 25) && toPixText(city, 15) && !amountError;
 
   const payload = useMemo(
     () => (ready ? buildPixPayload({ keyType, key, name, city, amount: parsedAmount, txid, description }) : ""),
