@@ -9,8 +9,9 @@ import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolSection } from "@/components/tool-section";
+import { useRegexRun } from "@/hooks/use-regex-run";
 import { useCopy } from "@/lib/i18n";
-import { compileRegex, findMatches, MAX_MATCHES, REGEX_FLAGS, splitByMatches, type RegexFlag } from "@/lib/regex";
+import { compileRegex, MAX_MATCHES, REGEX_FLAGS, splitByMatches, type RegexFlag } from "@/lib/regex";
 
 const DEFAULT_PATTERN = "[\\w.+-]+@([\\w-]+)\\.[\\w.]+";
 
@@ -40,6 +41,7 @@ const pt = {
   groupsColumn: "Grupos",
   replaced: "Resultado da substituição",
   invalid: "Expressão regular inválida. Confira parênteses, colchetes e barras invertidas.",
+  timeout: "Essa expressão demorou demais e foi interrompida. Repetições aninhadas como (a+)+ causam retrocesso excessivo.",
   content: (
     <>
       <ToolSection title="O que é regex?">
@@ -125,6 +127,7 @@ const en: typeof pt = {
   groupsColumn: "Groups",
   replaced: "Replacement result",
   invalid: "Invalid regular expression. Check your parentheses, brackets and backslashes.",
+  timeout: "This expression took too long and was stopped. Nested repetitions such as (a+)+ cause excessive backtracking.",
   content: (
     <>
       <ToolSection title="What is regex?">
@@ -192,9 +195,8 @@ export default function RegexTester() {
   const [replacement, setReplacement] = useState("");
 
   const regex = useMemo(() => (pattern ? compileRegex(pattern, flags) : null), [pattern, flags]);
-  const matches = useMemo(() => (regex ? findMatches(regex, text) : []), [regex, text]);
-  const segments = useMemo(() => splitByMatches(text, matches), [text, matches]);
-  const replaced = regex && replacement ? text.replace(regex, replacement) : "";
+  const { text: matchedText, matches, replaced, timedOut } = useRegexRun({ pattern, flags, text, replacement });
+  const segments = useMemo(() => splitByMatches(matchedText, matches), [matchedText, matches]);
 
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
@@ -258,6 +260,8 @@ export default function RegexTester() {
 
       {pattern && !regex ? (
         <p className="text-sm text-destructive">{copy.invalid}</p>
+      ) : timedOut ? (
+        <p role="alert" className="text-sm text-destructive">{copy.timeout}</p>
       ) : (
         regex && (
           <div className="space-y-6">

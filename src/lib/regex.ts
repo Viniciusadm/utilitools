@@ -42,3 +42,16 @@ export function splitByMatches(text: string, matches: readonly RegexMatch[]) {
   if (cursor < text.length) segments.push({ text: text.slice(cursor), match: false });
   return segments;
 }
+
+export type RegexJob = { pattern: string; flags: readonly RegexFlag[]; text: string; replacement: string };
+
+export type RegexRun = { text: string; matches: RegexMatch[]; replaced: string };
+
+export function runRegex({ pattern, flags, text, replacement }: RegexJob): RegexRun {
+  const regex = pattern ? compileRegex(pattern, flags) : null;
+  return {
+    text,
+    matches: regex ? findMatches(regex, text) : [],
+    replaced: regex && replacement ? text.replace(regex, replacement) : "",
+  };
+}
