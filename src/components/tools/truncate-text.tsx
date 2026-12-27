@@ -11,6 +11,7 @@ import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
 import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
+import { countCharacters } from "@/lib/text-stats";
 
 const pt = {
   title: "Cortador de Texto",
@@ -150,11 +151,12 @@ export default function TruncateText() {
     const max = parseInt(maxLength, 10);
     if (!text || isNaN(max) || max <= 0) return;
 
-    if (text.length <= max) {
+    const characters = Array.from(text);
+    if (characters.length <= max) {
       setOutput(text);
     } else {
-      const truncated = text.slice(0, ellipsis ? Math.max(max - 3, 0) : max);
-      setOutput(ellipsis ? truncated + "..." : truncated);
+      const suffix = ellipsis && max > 3 ? "..." : "";
+      setOutput(characters.slice(0, max - suffix.length).join("") + suffix);
     }
   };
 
@@ -171,7 +173,7 @@ export default function TruncateText() {
         <div className="space-y-2">
           <Label htmlFor="field-text-label" className="text-sm font-medium text-foreground">{copy.textLabel}</Label>
           <Textarea id="field-text-label" value={text} onChange={(e) => setText(e.target.value)} className="min-h-[120px]" placeholder={copy.placeholder} />
-          <p className="text-xs text-muted-foreground">{copy.characters(text.length)}</p>
+          <p className="text-xs text-muted-foreground">{copy.characters(countCharacters(text))}</p>
         </div>
 
         <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
@@ -199,7 +201,7 @@ export default function TruncateText() {
 
       {output !== null && (
         <div className="rounded-lg border border-primary/20 bg-primary/5 p-5 space-y-1">
-          <p className="text-sm font-medium text-muted-foreground">{copy.result(output.length)}</p>
+          <p className="text-sm font-medium text-muted-foreground">{copy.result(countCharacters(output))}</p>
           <p className="text-sm font-mono text-foreground whitespace-pre-wrap break-all">{output}</p>
         </div>
       )}

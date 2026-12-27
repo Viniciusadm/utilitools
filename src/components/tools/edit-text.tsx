@@ -145,12 +145,12 @@ export default function EditText() {
     [text],
   );
 
-  const reverseChars = () => apply((t) => t.split("").reverse().join(""));
+  const reverseChars = () => apply((t) => Array.from(new Intl.Segmenter().segment(t), (s) => s.segment).reverse().join(""));
   const toUpper = () => apply((t) => t.toUpperCase());
   const toLower = () => apply((t) => t.toLowerCase());
   const capitalizeWords = () =>
     apply((t) =>
-      t.replace(/\b\w/g, (c) => c.toUpperCase()),
+      t.replace(/[\p{L}\p{M}\p{N}_]+(['’][\p{L}\p{M}]+)*/gu, (word) => word.replace(/^./u, (c) => c.toUpperCase())),
     );
   const toggleCase = () =>
     apply((t) =>
