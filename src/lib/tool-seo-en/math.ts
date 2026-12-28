@@ -115,14 +115,19 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "calcular-resto": {
-    title: "Remainder Calculator – Division with Remainder Online",
+    title: "Remainder Calculator – Quotient and Remainder with Steps",
     description:
-      "Calculate the quotient and remainder of a division between two whole numbers. Learn how division with remainder and the modulo operation work.",
+      "Divide two numbers and get the quotient and remainder, the decimal result, the mixed number, a check of the answer and long division steps.",
     faq: [
       {
         question: "How do I calculate the remainder of a division?",
         answer:
           "Divide the dividend by the divisor, take the whole part of the result, multiply it by the divisor and subtract it from the dividend. For 17 ÷ 5, the quotient is 3 and the remainder is 17 − 15 = 2.",
+      },
+      {
+        question: "How do I write a remainder as a fraction or a decimal?",
+        answer:
+          "Put the remainder over the divisor: 17 ÷ 5 is 3 and 2/5. Since 2 ÷ 5 = 0.4, the decimal result is 3.4.",
       },
       {
         question: "What is the modulo operation?",

@@ -1,26 +1,29 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
-import { parseDecimal } from "@/lib/percentage";
+import { divide, formatScaled } from "@/lib/remainder";
 
 const pt = {
   title: "Calculadora de Resto",
   intro:
-    "Calculadora de resto de divisão. Você pode informar o dividendo e o divisor para obter o resultado da divisão. Basta preencher os valores, clicar em calcular e você verá o quociente, o resto da divisão e a porcentagem do resto em relação ao dividendo.",
+    "Calculadora de resto de divisão. Você pode informar o dividendo e o divisor para obter o resultado da divisão. O quociente e o resto aparecem enquanto você digita, junto com o resultado decimal, a fração mista, a prova real e o passo a passo da conta.",
   dividend: "Dividendo",
   divisor: "Divisor",
   dividendPlaceholder: "Ex: 10",
   divisorPlaceholder: "Ex: 3",
-  calculate: "Calcular",
   result: "Resultado",
   quotient: "Quociente",
   remainder: "Resto",
   remainderPercent: "Porcentagem do resto",
+  remainderWord: "resto",
+  decimal: "Resultado decimal",
+  mixed: "Fração mista",
+  check: "Prova real",
+  steps: "Passo a passo",
   content: (
     <>
       <section>
@@ -50,16 +53,20 @@ const pt = {
 const en: typeof pt = {
   title: "Remainder Calculator",
   intro:
-    "Division remainder calculator. Enter the dividend and the divisor to get the result of the division. Fill in the values, click Calculate and you will see the quotient, the remainder and the remainder as a percentage of the dividend.",
+    "Division remainder calculator. Enter the dividend and the divisor to get the result of the division. The quotient and the remainder appear as you type, along with the decimal result, the mixed number, a check of the answer and the long division steps.",
   dividend: "Dividend",
   divisor: "Divisor",
   dividendPlaceholder: "e.g. 10",
   divisorPlaceholder: "e.g. 3",
-  calculate: "Calculate",
   result: "Result",
   quotient: "Quotient",
   remainder: "Remainder",
   remainderPercent: "Remainder percentage",
+  remainderWord: "remainder",
+  decimal: "Decimal result",
+  mixed: "Mixed number",
+  check: "Check",
+  steps: "Long division steps",
   content: (
     <>
       <section>
@@ -86,33 +93,64 @@ const en: typeof pt = {
   ),
 };
 
-type DivisionResult = {
-  quotient: number;
-  remainder: number;
-  remainderPercent: number;
-};
-
 export default function DivideRemainder() {
   const locale = useLocale();
   const copy = useCopy({ pt, en });
   const [dividend, setDividend] = useState("");
   const [divisor, setDivisor] = useState("");
-  const [result, setResult] = useState<DivisionResult | null>(null);
+  const result = divide(dividend, divisor, locale);
 
   const numberFormat = new Intl.NumberFormat(INTL_LOCALE[locale], { maximumFractionDigits: 6 });
   const percentFormat = new Intl.NumberFormat(INTL_LOCALE[locale], { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  const handleCalculate = () => {
-    const a = parseDecimal(dividend, locale);
-    const b = parseDecimal(divisor, locale);
-    if (a === null || !b) {
-      setResult(null);
-      return;
-    }
-    const quotient = Math.trunc(a / b);
-    const remainder = a % b;
-    const remainderPercent = a !== 0 ? (remainder / a) * 100 : 0;
-    setResult({ quotient, remainder, remainderPercent });
+  const renderResult = (division: NonNullable<typeof result>) => {
+    const { scale, quotient, remainder, fraction, steps } = division;
+    const show = (value: bigint) => formatScaled(value, scale, locale);
+    const whole = (value: bigint) => formatScaled(value, 0, locale);
+    const a = show(division.dividend);
+    const b = show(division.divisor);
+    const percent = Number(division.dividend) !== 0 ? (Number(remainder) / Number(division.dividend)) * 100 : 0;
+    const values = [
+      [copy.quotient, whole(quotient)],
+      [copy.remainder, show(remainder)],
+      ...(Math.abs(division.decimal) < 1e15 ? [[copy.decimal, numberFormat.format(division.decimal)]] : []),
+      [copy.remainderPercent, `${percentFormat.format(percent)}%`],
+      ...(fraction
+        ? [[copy.mixed, `${quotient > 0 ? `${whole(quotient)} ` : ""}${whole(fraction.numerator)}/${whole(fraction.denominator)}`]]
+        : []),
+      [copy.check, `${b} × ${whole(quotient)} + ${show(remainder)} = ${a}`],
+    ];
+
+    return (
+      <div className="rounded-lg border border-primary/20 bg-primary/5 p-5 space-y-4 break-words">
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">{copy.result}</p>
+          <p className="text-lg font-semibold font-mono text-foreground">
+            {a} ÷ {b} = {whole(quotient)} {copy.remainderWord} {show(remainder)}
+          </p>
+        </div>
+        <dl className="grid gap-3 sm:grid-cols-2">
+          {values.map(([label, value]) => (
+            <div key={label} className="min-w-0">
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="font-semibold font-mono text-foreground">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {steps.length > 0 && (
+          <div className="space-y-2 border-t border-primary/20 pt-4">
+            <h2 className="text-sm font-semibold text-foreground">{copy.steps}</h2>
+            <ol className="list-decimal list-inside space-y-1 text-sm font-mono text-muted-foreground">
+              {steps.map((step, index) => (
+                <li key={index}>
+                  {whole(step.partial)} ÷ {b} = {whole(step.digit)} → {whole(step.partial)} − {whole(step.product)} = {whole(step.rest)}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </div>
+    );
   };
 
   return (
@@ -138,27 +176,7 @@ export default function DivideRemainder() {
         </div>
       </div>
 
-      <Button onClick={handleCalculate} className="px-8">{copy.calculate}</Button>
-
-      {result && (
-        <div className="rounded-lg border border-primary/20 bg-primary/5 p-5 space-y-3">
-          <p className="text-sm font-medium text-muted-foreground">{copy.result}</p>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div>
-              <p className="text-xs text-muted-foreground">{copy.quotient}</p>
-              <p className="text-lg font-semibold font-mono text-foreground">{numberFormat.format(result.quotient)}</p>
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground">{copy.remainder}</p>
-              <p className="text-lg font-semibold font-mono text-foreground">{numberFormat.format(result.remainder)}</p>
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground">{copy.remainderPercent}</p>
-              <p className="text-lg font-semibold font-mono text-foreground">{percentFormat.format(result.remainderPercent)}%</p>
-            </div>
-          </div>
-        </div>
-      )}
+      <div aria-live="polite">{result && renderResult(result)}</div>
 
       <div className="space-y-8 border-t border-border pt-10">
         {copy.content}

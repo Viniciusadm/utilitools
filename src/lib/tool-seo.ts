@@ -724,14 +724,19 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "calcular-resto": {
-    title: "Calculadora de Resto da Divisão Online",
+    title: "Calculadora de Resto: Quociente e Resto da Divisão",
     description:
-      "Calcule o quociente e o resto de uma divisão entre dois números inteiros. Veja como funciona a divisão com resto e a operação módulo.",
+      "Calcule o quociente e o resto de qualquer divisão, com resultado decimal, fração mista, prova real e o passo a passo da conta.",
     faq: [
       {
         question: "Como calcular o resto de uma divisão?",
         answer:
           "Divida o dividendo pelo divisor, pegue a parte inteira do resultado, multiplique pelo divisor e subtraia do dividendo. Em 17 ÷ 5, o quociente é 3 e o resto é 17 − 15 = 2.",
+      },
+      {
+        question: "Como escrever o resto como fração ou decimal?",
+        answer:
+          "Coloque o resto sobre o divisor: 17 ÷ 5 dá 3 inteiros e 2/5. Como 2 ÷ 5 = 0,4, o resultado decimal é 3,4.",
       },
       {
         question: "O que é a operação módulo?",

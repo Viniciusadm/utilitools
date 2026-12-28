@@ -2,7 +2,7 @@ import { INTL_LOCALE, type Locale } from "@/lib/i18n";
 
 const THOUSANDS_SEPARATOR: Record<Locale, string> = { pt: ".", en: "," };
 
-function normalizeDecimal(value: string, locale: Locale) {
+export function normalizeDecimal(value: string, locale: Locale) {
   const thousands = THOUSANDS_SEPARATOR[locale];
   const decimal = thousands === "." ? "," : ".";
   const escaped = `\\${thousands}`;
