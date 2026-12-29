@@ -15,7 +15,6 @@ import { useCopy, useLocale } from "@/lib/i18n";
 
 const ISO_DATE = "yyyy-MM-dd";
 const MAX_RANGE_DAYS = 365 * 50;
-const HOLIDAY_TABLE_YEAR = 2026;
 
 function parseDateInput(value: string) {
   if (!value) return null;
@@ -74,7 +73,7 @@ const pt = {
       <li>Sábados, domingos e feriados nacionais não são dias úteis.</li>
     </ul>
   ),
-  holidayTableTitle: `Feriados nacionais de ${HOLIDAY_TABLE_YEAR}`,
+  holidayTableTitle: (year: number) => `Feriados nacionais de ${year}`,
   holidayNote:
     "Feriados estaduais e municipais, como o aniversário da cidade, não estão incluídos. Se o seu prazo depende deles, desconte-os manualmente.",
 };
@@ -134,7 +133,7 @@ const en: typeof pt = {
       </li>
     </ul>
   ),
-  holidayTableTitle: `Brazilian national holidays in ${HOLIDAY_TABLE_YEAR}`,
+  holidayTableTitle: (year: number) => `Brazilian national holidays in ${year}`,
   holidayNote:
     "State and municipal holidays in Brazil, such as a city's anniversary, are not included. If your deadline depends on them, subtract them manually.",
 };
@@ -148,9 +147,12 @@ export default function BusinessDays() {
   const [endDate, setEndDate] = useState("");
   const [daysToAdd, setDaysToAdd] = useState("10");
   const [includeOptional, setIncludeOptional] = useState(true);
+  const [currentYear, setCurrentYear] = useState(import.meta.env.VITE_BUILD_YEAR);
 
   useEffect(() => {
-    setStartDate(format(new Date(), ISO_DATE));
+    const today = new Date();
+    setStartDate(format(today, ISO_DATE));
+    setCurrentYear(today.getFullYear());
   }, []);
 
   const start = parseDateInput(startDate);
@@ -243,9 +245,9 @@ export default function BusinessDays() {
       <div className="space-y-8 border-t border-border pt-10">
         <ToolSection title={copy.howTitle}>{copy.how}</ToolSection>
 
-        <ToolSection title={copy.holidayTableTitle}>
+        <ToolSection title={copy.holidayTableTitle(currentYear)}>
           <ul className="!list-none space-y-1">
-            {nationalHolidays(HOLIDAY_TABLE_YEAR).map((holiday) => (
+            {nationalHolidays(currentYear).map((holiday) => (
               <li key={holiday.code}>
                 <strong className="font-mono">{format(holiday.date, copy.shortDateFormat, { locale: dateLocale })}</strong> —{" "}
                 {copy.holidays[holiday.code]}

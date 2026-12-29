@@ -1,5 +1,5 @@
 
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Toaster } from "@/components/ui/toaster";
@@ -7,8 +7,11 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { CommandPalette } from "@/components/command-palette";
 import { homePath, useLocale, type Localized } from "@/lib/i18n";
 
+const subscribeToNothing = () => () => {};
+
 export function AppLayout({ children, alternates }: { children: ReactNode; alternates: Localized<string> }) {
   const locale = useLocale();
+  const currentYear = useSyncExternalStore(subscribeToNothing, () => new Date().getFullYear(), () => import.meta.env.VITE_BUILD_YEAR);
 
   return (
     <SidebarProvider>
@@ -42,7 +45,7 @@ export function AppLayout({ children, alternates }: { children: ReactNode; alter
           <footer className="border-t border-border">
             <div className="max-w-4xl mx-auto px-5 md:px-10 py-6 text-sm text-muted-foreground">
               <span className="font-display font-semibold text-foreground">UtiliTools</span>
-              {" · "}by Viniciusadm{" · "}2023 - 2026
+              {" · "}by Viniciusadm{" · "}2023 - {currentYear}
             </div>
           </footer>
         </div>
