@@ -27,6 +27,7 @@ const pt = {
   related: "Veja também:",
   faq: "Perguntas frequentes",
   copied: "Copiado para a área de transferência",
+  close: "Fechar",
   notFound: {
     message: "Ops! Página não encontrada",
     back: "Voltar para o início",
@@ -80,6 +81,7 @@ const en: typeof pt = {
   related: "See also:",
   faq: "Frequently asked questions",
   copied: "Copied to clipboard",
+  close: "Close",
   notFound: {
     message: "Oops! Page not found",
     back: "Back to home",

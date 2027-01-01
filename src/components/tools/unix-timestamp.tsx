@@ -246,12 +246,13 @@ export default function UnixTimestamp() {
 
       <section className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-4 shadow-xs">
         <h2 className="text-lg font-semibold text-foreground">{copy.toTimestampTitle}</h2>
-        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
           <Field label={copy.dateLabel}>
             {(id) => (
               <Input
                 id={id}
                 type="datetime-local"
+                className="min-w-0"
                 step={1}
                 value={dateInput}
                 onChange={(e) => setDateInput(e.target.value)}

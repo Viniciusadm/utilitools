@@ -1,9 +1,11 @@
 
+import { useUiCopy } from "@/i18n/ui";
 import { useToast } from "@/hooks/use-toast";
 import { Toast, ToastClose, ToastDescription, ToastProvider, ToastTitle, ToastViewport } from "@/components/ui/toast";
 
 export function Toaster() {
   const { toasts } = useToast();
+  const uiCopy = useUiCopy();
 
   return (
     <ToastProvider>
@@ -15,7 +17,7 @@ export function Toaster() {
               {description && <ToastDescription>{description}</ToastDescription>}
             </div>
             {action}
-            <ToastClose />
+            <ToastClose aria-label={uiCopy.close} />
           </Toast>
         );
       })}

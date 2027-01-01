@@ -258,7 +258,7 @@ export default function GenerateNames() {
   return (
     <ToolLayout title={copy.title} intro={copy.intro}>
       <div className="rounded-lg border border-border bg-card p-4 sm:p-6 max-md:flex max-md:flex-col max-md:gap-4 md:space-y-5 shadow-xs">
-        <div className="grid grid-cols-[1fr_auto] gap-4 sm:gap-5">
+        <div className="grid gap-4 sm:gap-5 min-[360px]:grid-cols-[1fr_auto]">
           <div className="space-y-2">
             <span id="gender-label" className="block text-sm font-medium leading-none text-foreground">
               {copy.genderLabel}

@@ -10,7 +10,7 @@ export function LanguageSwitcher({ alternates }: { alternates: Localized<string>
 
   return (
     <nav aria-label={copy.languageLabel} className="flex items-center gap-2">
-      <Languages className="h-4 w-4 text-muted-foreground" aria-hidden />
+      <Languages className="hidden h-4 w-4 text-muted-foreground min-[360px]:block" aria-hidden />
       {targets.map((target) => (
         <a
           key={target}

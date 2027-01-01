@@ -207,7 +207,7 @@ export default function UuidGenerator() {
           <p className="text-sm font-medium text-muted-foreground">{copy.result(formatted.length)}</p>
           <CopyButton value={ready ? formatted.join("\n") : ""} label={formatted.length > 1 ? copy.copyAll : undefined} />
         </div>
-        <ul className="max-h-44 md:max-h-[420px] overflow-auto space-y-1 font-mono text-sm text-foreground">
+        <ul tabIndex={0} aria-label={copy.result(formatted.length)} className="max-h-44 md:max-h-[420px] overflow-auto space-y-1 font-mono text-sm text-foreground">
           {formatted.map((uuid, i) => (
             <li key={i} className={ready ? "break-all" : "invisible break-all"}>
               {uuid}

@@ -257,7 +257,7 @@ export default function GenerateLorem() {
               type="single"
               value={unit}
               onValueChange={(v) => v && setUnit(v as LoremUnit)}
-              className="justify-start"
+              className="flex-wrap justify-start"
             >
               <ToggleGroupItem value="paragraphs" className="px-3 text-sm">{copy.units.paragraphs}</ToggleGroupItem>
               <ToggleGroupItem value="words" className="px-3 text-sm">{copy.units.words}</ToggleGroupItem>

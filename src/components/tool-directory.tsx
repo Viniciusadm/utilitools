@@ -42,7 +42,7 @@ export function ToolDirectory() {
             </div>
             <ul className="grid gap-2 sm:grid-cols-2">
               {tools.map((tool) => (
-                <li key={tool.id}>
+                <li key={tool.id} className="min-w-0">
                   <a
                     href={toolPath(tool.id, locale)}
                     className="group flex items-center gap-3 rounded-lg border border-transparent p-3 transition-colors hover:border-border hover:bg-card focus-visible:border-primary focus-visible:outline-none"

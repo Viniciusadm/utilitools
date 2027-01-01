@@ -18,10 +18,10 @@ export function OptionToggle({ label, value, onChange, trueLabel, falseLabel }: 
         {label}
       </span>
       <div className="flex gap-2">
-        <Button size="sm" aria-pressed={value} variant={value ? "default" : "secondary"} onClick={() => onChange(true)} className="flex-1 max-sm:px-1">
+        <Button size="sm" aria-pressed={value} variant={value ? "default" : "secondary"} onClick={() => onChange(true)} className="h-auto min-h-9 min-w-0 flex-1 whitespace-normal max-sm:px-1">
           {trueLabel}
         </Button>
-        <Button size="sm" aria-pressed={!value} variant={!value ? "default" : "secondary"} onClick={() => onChange(false)} className="flex-1 max-sm:px-1">
+        <Button size="sm" aria-pressed={!value} variant={!value ? "default" : "secondary"} onClick={() => onChange(false)} className="h-auto min-h-9 min-w-0 flex-1 whitespace-normal max-sm:px-1">
           {falseLabel}
         </Button>
       </div>
