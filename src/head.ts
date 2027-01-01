@@ -186,6 +186,7 @@ export function renderHead(route: Route) {
   const { title, description, shareTitle, shareDescription, index, jsonLd } = headData(route);
   const pageUrl = absoluteUrl(routePath(route));
   const otherLocales = LOCALES.filter((locale) => locale !== route.locale);
+  const image = absoluteUrl(`og-${route.locale}.png`);
   return [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
@@ -199,7 +200,12 @@ export function renderHead(route: Route) {
     `<meta property="og:locale" content="${OG_LOCALE[route.locale]}" />`,
     ...otherLocales.map((locale) => `<meta property="og:locale:alternate" content="${OG_LOCALE[locale]}" />`),
     `<meta property="og:type" content="website" />`,
+    `<meta property="og:image" content="${escapeHtml(image)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${siteName}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
     `<meta name="twitter:title" content="${escapeHtml(shareTitle)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(shareDescription)}" />`,
     ...(jsonLd
