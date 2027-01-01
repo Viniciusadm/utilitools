@@ -3,12 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { toast } from "@/hooks/use-toast";
 import { ArrowUpDown, Shuffle, Copy, Undo2, Trash2, ArrowDownUp } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 type WordDelimiter = "space" | "newline" | "comma" | "semicolon";
 
@@ -154,6 +154,7 @@ const en: typeof pt = {
 };
 
 export default function EditWords() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
   const locale = useLocale();
   const [text, setText] = useState("");
@@ -194,8 +195,7 @@ export default function EditWords() {
 
   const copyText = async () => {
     if (!text.trim()) return;
-    await navigator.clipboard.writeText(text);
-    toast({ title: copy.copied });
+    await copyToClipboard(text, copy.copied);
   };
 
   return (

@@ -5,13 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { toast } from "@/hooks/use-toast";
 import { Copy } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
-import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const LOREM_WORDS = [
   "lorem","ipsum","dolor","sit","amet","consectetur","adipiscing","elit","sed","do",
@@ -209,8 +208,8 @@ const en: typeof pt = {
 };
 
 export default function GenerateLorem() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
-  const uiCopy = useUiCopy();
   const [unit, setUnit] = useState<LoremUnit>("paragraphs");
   const [quantity, setQuantity] = useState(3);
   const [output, setOutput] = useState(CLASSIC_LOREM);
@@ -243,8 +242,7 @@ export default function GenerateLorem() {
 
   const handleCopy = () => {
     if (!output) return;
-    navigator.clipboard.writeText(output);
-    toast({ title: uiCopy.copied });
+    copyToClipboard(output);
   };
 
   return (

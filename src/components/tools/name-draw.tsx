@@ -8,9 +8,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
-import { toast } from "@/hooks/use-toast";
 import { INTL_LOCALE, useCopy, useLocale, type Locale } from "@/lib/i18n";
 import { secureShuffle } from "@/lib/random";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 function parseNames(text: string, removeDuplicates: boolean, locale: Locale) {
   const names = text
@@ -126,6 +126,7 @@ const en: typeof pt = {
 };
 
 export default function NameDraw() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
   const locale = useLocale();
   const namesId = useId();
@@ -146,8 +147,7 @@ export default function NameDraw() {
 
   const copyWinners = async () => {
     if (winners.length === 0) return;
-    await navigator.clipboard.writeText(winners.map((name, i) => `${i + 1}. ${name}`).join("\n"));
-    toast({ title: copy.copied });
+    await copyToClipboard(winners.map((name, i) => `${i + 1}. ${name}`).join("\n"), copy.copied);
   };
 
   return (

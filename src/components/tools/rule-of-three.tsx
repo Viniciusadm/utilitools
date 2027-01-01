@@ -2,14 +2,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { toast } from "@/hooks/use-toast";
 import { Copy } from "lucide-react";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
-import { useUiCopy } from "@/i18n/ui";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
 import { parseDecimal } from "@/lib/percentage";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const pt = {
   title: "Calculadora de Regra de Três",
@@ -110,9 +109,9 @@ const en: typeof pt = {
 };
 
 export default function RuleOfThree() {
+  const copyToClipboard = useClipboard();
   const locale = useLocale();
   const copy = useCopy({ pt, en });
-  const uiCopy = useUiCopy();
   const [a, setA] = useState("");
   const [b, setB] = useState("");
   const [c, setC] = useState("");
@@ -127,8 +126,7 @@ export default function RuleOfThree() {
 
   const handleCopy = () => {
     if (output) {
-      navigator.clipboard.writeText(output);
-      toast({ title: uiCopy.copied });
+      copyToClipboard(output);
     }
   };
 

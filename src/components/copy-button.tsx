@@ -1,15 +1,15 @@
 import { Copy } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
-import { toast } from "@/hooks/use-toast";
 import { useUiCopy } from "@/i18n/ui";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 type CopyButtonProps = Omit<ButtonProps, "onClick" | "value"> & { value: string; label?: string };
 
 export function CopyButton({ value, label, variant = "secondary", size = "sm", ...props }: CopyButtonProps) {
+  const copyToClipboard = useClipboard();
   const uiCopy = useUiCopy();
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(value);
-    toast({ title: uiCopy.copied });
+    await copyToClipboard(value);
   };
   return (
     <Button

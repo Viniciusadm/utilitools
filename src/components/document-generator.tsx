@@ -8,8 +8,8 @@ import { RelatedTools } from "@/components/related-tools";
 import { ToolLink } from "@/components/tool-link";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
-import { toast } from "@/hooks/use-toast";
 import { useUiCopy } from "@/i18n/ui";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const MAX_QUANTITY = 100;
 
@@ -38,6 +38,7 @@ export function DocumentGenerator({
   related,
   children,
 }: DocumentGeneratorProps) {
+  const copyToClipboard = useClipboard();
   const copy = useUiCopy();
   const [punctuation, setPunctuation] = useState(true);
   const [newlineSeparator, setNewlineSeparator] = useState(true);
@@ -59,8 +60,7 @@ export function DocumentGenerator({
 
   const handleCopy = () => {
     if (results.length === 0) return;
-    navigator.clipboard.writeText(results.join(separator));
-    toast({ title: copy.copied });
+    copyToClipboard(results.join(separator), copy.copied);
   };
 
   return (

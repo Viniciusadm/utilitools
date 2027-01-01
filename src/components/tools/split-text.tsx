@@ -3,13 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { toast } from "@/hooks/use-toast";
 import { Copy } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
-import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const pt = {
   title: "Separador de Texto",
@@ -134,8 +133,8 @@ const en: typeof pt = {
 };
 
 export default function SplitText() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
-  const uiCopy = useUiCopy();
   const [text, setText] = useState("");
   const [delimiter, setDelimiter] = useState(",");
   const [parts, setParts] = useState<string[] | null>(null);
@@ -148,8 +147,7 @@ export default function SplitText() {
 
   const handleCopy = () => {
     if (parts) {
-      navigator.clipboard.writeText(parts.join("\n"));
-      toast({ title: uiCopy.copied });
+      copyToClipboard(parts.join("\n"));
     }
   };
 

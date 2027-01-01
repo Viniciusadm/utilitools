@@ -9,10 +9,10 @@ import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolLink } from "@/components/tool-link";
 import { ToolSection } from "@/components/tool-section";
-import { toast } from "@/hooks/use-toast";
 import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
 import { CARD_BRANDS, generateCard, type GeneratedCard } from "@/lib/credit-card";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const MAX_QUANTITY = 50;
 
@@ -157,6 +157,7 @@ const en: typeof pt = {
 };
 
 export default function GenerateCreditCard() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
   const ui = useUiCopy();
   const [brandId, setBrandId] = useState("visa");
@@ -175,8 +176,7 @@ export default function GenerateCreditCard() {
 
   const handleCopy = () => {
     if (cards.length === 0) return;
-    navigator.clipboard.writeText(cards.map((c) => `${c.number} | ${c.expiry} | ${c.cvv}`).join("\n"));
-    toast({ title: ui.copied });
+    copyToClipboard(cards.map((c) => `${c.number} | ${c.expiry} | ${c.cvv}`).join("\n"));
   };
 
   return (

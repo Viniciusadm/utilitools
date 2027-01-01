@@ -678,7 +678,7 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "numeros-por-extenso": {
-    title: "Número por Extenso Online: Escrever Números e Valores em Reais",
+    title: "Número por Extenso Online: Números e Valores em Reais",
     description:
       "Escreva números e valores em reais por extenso, com centavos, até quatrilhões. O texto aparece na hora, pronto para cheques, contratos e recibos.",
     faq: [
@@ -1054,7 +1054,7 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
     ],
   },
   "codificar-base64": {
-    title: "Base64 Encode e Decode Online – Codificar e Decodificar Base64",
+    title: "Base64 Encode e Decode Online: Codificar e Decodificar",
     description:
       "Codifique texto para Base64 e decodifique Base64 para texto online, com suporte a acentos (UTF-8) e Base64 URL-safe. Grátis e sem enviar dados.",
     faq: [

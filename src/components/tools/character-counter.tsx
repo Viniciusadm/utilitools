@@ -6,10 +6,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
-import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
 import { formatDuration, textStats } from "@/lib/text-stats";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const LIMITS = [
   { id: "xPost", max: 280 },
@@ -159,6 +159,7 @@ const en: typeof pt = {
 };
 
 export default function CharacterCounter() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
   const locale = useLocale();
   const limitId = useId();
@@ -183,8 +184,7 @@ export default function CharacterCounter() {
 
   const copyText = async () => {
     if (!text) return;
-    await navigator.clipboard.writeText(text);
-    toast({ title: copy.copied });
+    await copyToClipboard(text, copy.copied);
   };
 
   return (

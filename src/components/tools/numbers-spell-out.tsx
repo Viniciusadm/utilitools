@@ -2,15 +2,14 @@ import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { toast } from "@/hooks/use-toast";
 import { spellOutPortuguese, type SpellOutError, type SpellOutMode, type SpellOutResult } from "@/lib/extenso";
 import { spellOutEnglish } from "@/lib/number-to-words-en";
 import { Copy } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
-import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 type SpellOutCopy = {
   spellOut: (input: string, mode: SpellOutMode) => SpellOutResult;
@@ -185,8 +184,8 @@ const en: SpellOutCopy = {
 };
 
 export default function NumbersSpellOut() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
-  const uiCopy = useUiCopy();
   const [numberInput, setNumberInput] = useState("");
   const [mode, setMode] = useState<SpellOutMode>("number");
 
@@ -195,8 +194,7 @@ export default function NumbersSpellOut() {
 
   const handleCopy = () => {
     if (!output) return;
-    navigator.clipboard.writeText(output);
-    toast({ title: uiCopy.copied });
+    copyToClipboard(output);
   };
 
   return (

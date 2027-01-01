@@ -28,6 +28,7 @@ const pt = {
   faq: "Perguntas frequentes",
   copied: "Copiado para a área de transferência",
   close: "Fechar",
+  copyFailed: "Não foi possível copiar. Selecione o texto e copie manualmente.",
   notFound: {
     message: "Ops! Página não encontrada",
     back: "Voltar para o início",
@@ -82,6 +83,7 @@ const en: typeof pt = {
   faq: "Frequently asked questions",
   copied: "Copied to clipboard",
   close: "Close",
+  copyFailed: "Could not copy. Select the text and copy it manually.",
   notFound: {
     message: "Oops! Page not found",
     back: "Back to home",

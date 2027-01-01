@@ -6,9 +6,9 @@ import { Switch } from "@/components/ui/switch";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
-import { toast } from "@/hooks/use-toast";
 import { useCopy } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { useClipboard } from "@/hooks/use-clipboard";
 import {
   generatePassword,
   passwordEntropyBits,
@@ -167,6 +167,7 @@ function OptionSwitch({ label, checked, onChange }: { label: string; checked: bo
 }
 
 export default function PasswordGenerator() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
   const lengthId = useId();
   const [options, setOptions] = useState<PasswordOptions>({
@@ -193,8 +194,7 @@ export default function PasswordGenerator() {
 
   const copyPassword = async () => {
     if (!password) return;
-    await navigator.clipboard.writeText(password);
-    toast({ title: copy.copied });
+    await copyToClipboard(password, copy.copied);
   };
 
   return (

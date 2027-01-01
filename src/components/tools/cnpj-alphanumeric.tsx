@@ -7,10 +7,10 @@ import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolLink } from "@/components/tool-link";
-import { toast } from "@/hooks/use-toast";
 import { useCopy } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { generateCNPJ, isValidCNPJ, normalizeCNPJ } from "@/lib/cnpj";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const EXAMPLE_CNPJ = "12.ABC.345/01DE-35";
 
@@ -178,6 +178,7 @@ const en: typeof pt = {
 };
 
 export default function CnpjAlphanumeric() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
   const inputId = useId();
   const [cnpj, setCnpj] = useState(EXAMPLE_CNPJ);
@@ -193,8 +194,7 @@ export default function CnpjAlphanumeric() {
 
   const copyGenerated = async () => {
     if (!generated) return;
-    await navigator.clipboard.writeText(generated);
-    toast({ title: copy.copied });
+    await copyToClipboard(generated, copy.copied);
   };
 
   const exampleRows = [

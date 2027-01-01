@@ -2,13 +2,12 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/hooks/use-toast";
 import { Copy } from "lucide-react";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
-import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 type Base = "bin" | "oct" | "dec" | "hex";
 
@@ -172,8 +171,8 @@ const en: typeof pt = {
 };
 
 export default function RadixConverter() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
-  const uiCopy = useUiCopy();
   const [values, setValues] = useState<Record<Base, string>>({ bin: "", oct: "", dec: "", hex: "" });
 
   const handleChange = (base: Base, raw: string) => {
@@ -196,8 +195,7 @@ export default function RadixConverter() {
 
   const handleCopy = (base: Base) => {
     if (values[base]) {
-      navigator.clipboard.writeText(values[base]);
-      toast({ title: uiCopy.copied });
+      copyToClipboard(values[base]);
     }
   };
 

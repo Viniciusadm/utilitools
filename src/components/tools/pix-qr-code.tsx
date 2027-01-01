@@ -9,11 +9,11 @@ import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { ToolSection } from "@/components/tool-section";
-import { toast } from "@/hooks/use-toast";
 import { useCopy, useLocale } from "@/lib/i18n";
 import { parseDecimal } from "@/lib/percentage";
 import { buildPixPayload, MAX_CITY_LENGTH, MAX_NAME_LENGTH, MAX_TXID_LENGTH, pixKeyError, type PixKeyError, type PixKeyType, toPixText } from "@/lib/pix";
 import { cn } from "@/lib/utils";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const KEY_TYPES: PixKeyType[] = ["document", "phone", "email", "random"];
 
@@ -187,6 +187,7 @@ const en: typeof pt = {
 };
 
 export default function PixQrCode() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
   const locale = useLocale();
   const [keyType, setKeyType] = useState<PixKeyType>("document");
@@ -221,8 +222,7 @@ export default function PixQrCode() {
   }, [payload]);
 
   const copyPayload = async () => {
-    await navigator.clipboard.writeText(payload);
-    toast({ title: copy.copied });
+    await copyToClipboard(payload, copy.copied);
   };
 
   const keyPlaceholder = keyType === "email" ? copy.emailPlaceholder : KEY_PLACEHOLDERS[keyType];

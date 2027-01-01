@@ -3,14 +3,13 @@ import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { toast } from "@/hooks/use-toast";
 import { Copy } from "lucide-react";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
-import { useUiCopy } from "@/i18n/ui";
 import { useCopy, useLocale } from "@/lib/i18n";
 import { parseDecimal } from "@/lib/percentage";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const pt = {
   title: "Gerador de Números Aleatórios",
@@ -117,8 +116,8 @@ const en: typeof pt = {
 };
 
 export default function GenerateRandomNumbers() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
-  const uiCopy = useUiCopy();
   const locale = useLocale();
   const [minVal, setMinVal] = useState("1");
   const [maxVal, setMaxVal] = useState("100");
@@ -147,8 +146,7 @@ export default function GenerateRandomNumbers() {
 
   const handleCopy = () => {
     if (results.length === 0) return;
-    navigator.clipboard.writeText(results.join(", "));
-    toast({ title: uiCopy.copied });
+    copyToClipboard(results.join(", "));
   };
 
   return (

@@ -2,14 +2,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { toast } from "@/hooks/use-toast";
 import { Copy } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
-import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
 import { stripDiacritics } from "@/lib/slug";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const pt = {
   title: "Remover Acentos",
@@ -147,8 +146,8 @@ const en: typeof pt = {
 };
 
 export default function StripDiacritics() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
-  const uiCopy = useUiCopy();
   const [text, setText] = useState("");
   const [output, setOutput] = useState("");
 
@@ -159,8 +158,7 @@ export default function StripDiacritics() {
 
   const handleCopy = () => {
     if (!output) return;
-    navigator.clipboard.writeText(output);
-    toast({ title: uiCopy.copied });
+    copyToClipboard(output);
   };
 
   return (
@@ -177,7 +175,7 @@ export default function StripDiacritics() {
 
       <div className="flex gap-3">
         <Button onClick={handleStrip} className="px-8">{copy.strip}</Button>
-        <Button variant="secondary" onClick={handleCopy} className="gap-2">
+        <Button variant="secondary" onClick={handleCopy} disabled={!output} className="gap-2">
           <Copy className="h-4 w-4" /> {copy.copy}
         </Button>
       </div>

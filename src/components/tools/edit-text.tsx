@@ -2,12 +2,12 @@ import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { toast } from "@/hooks/use-toast";
 import { Copy, Undo2, Trash2, Shuffle, ArrowDownUp, CaseSensitive, CaseUpper, CaseLower, Type } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
 import { useCopy } from "@/lib/i18n";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const pt = {
   title: "Editor de Texto Online",
@@ -128,6 +128,7 @@ const en: typeof pt = {
 };
 
 export default function EditText() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
   const [text, setText] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -182,8 +183,7 @@ export default function EditText() {
 
   const copyText = async () => {
     if (!text.trim()) return;
-    await navigator.clipboard.writeText(text);
-    toast({ title: copy.copied });
+    await copyToClipboard(text, copy.copied);
   };
 
   return (

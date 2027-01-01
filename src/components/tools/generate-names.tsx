@@ -5,14 +5,13 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Field } from "@/components/form-field";
-import { toast } from "@/hooks/use-toast";
 import { RelatedTools } from "@/components/related-tools";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
-import { useUiCopy } from "@/i18n/ui";
 import { formatCPF, generateCPF } from "@/lib/cpf";
 import { INTL_LOCALE, useCopy, useLocale } from "@/lib/i18n";
 import { secureRandomInt } from "@/lib/random";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const maleFirstNames = [
   "João", "Pedro", "Lucas", "Gabriel", "Rafael", "Carlos", "Fernando", "André",
@@ -216,9 +215,9 @@ const en: typeof pt = {
 };
 
 export default function GenerateNames() {
+  const copyToClipboard = useClipboard();
   const locale = useLocale();
   const copy = useCopy({ pt, en });
-  const uiCopy = useUiCopy();
   const [gender, setGender] = useState<Gender>("any");
   const [quantity, setQuantity] = useState("1");
   const [details, setDetails] = useState(false);
@@ -245,8 +244,7 @@ export default function GenerateNames() {
 
   const handleCopy = () => {
     if (lines.length === 0) return;
-    navigator.clipboard.writeText(lines.join("\n"));
-    toast({ title: uiCopy.copied });
+    copyToClipboard(lines.join("\n"));
   };
 
   const genders: { value: Gender; label: string }[] = [

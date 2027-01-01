@@ -4,14 +4,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { toast } from "@/hooks/use-toast";
 import { Copy } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { ToolFaq } from "@/components/tool-faq";
 import { RelatedTools } from "@/components/related-tools";
-import { useUiCopy } from "@/i18n/ui";
 import { useCopy } from "@/lib/i18n";
 import { countCharacters } from "@/lib/text-stats";
+import { useClipboard } from "@/hooks/use-clipboard";
 
 const pt = {
   title: "Cortador de Texto",
@@ -140,8 +139,8 @@ const en: typeof pt = {
 };
 
 export default function TruncateText() {
+  const copyToClipboard = useClipboard();
   const copy = useCopy({ pt, en });
-  const uiCopy = useUiCopy();
   const [text, setText] = useState("");
   const [maxLength, setMaxLength] = useState("100");
   const [ellipsis, setEllipsis] = useState(true);
@@ -162,8 +161,7 @@ export default function TruncateText() {
 
   const handleCopy = () => {
     if (output) {
-      navigator.clipboard.writeText(output);
-      toast({ title: uiCopy.copied });
+      copyToClipboard(output);
     }
   };
 
