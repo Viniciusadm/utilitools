@@ -1,0 +1,38 @@
+name: Painel
+
+on:
+  push:
+    branches:
+      - "master"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    name: Publicar no painel
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      id-token: write
+    concurrency:
+      group: painel-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - name: Publicar
+        shell: bash
+        env:
+          PAINEL_URL: ${{ secrets.PAINEL_URL }}
+        run: |
+          if [ -z "$PAINEL_URL" ]; then
+            echo "::error::Cadastre o secret PAINEL_URL neste repositório."
+            exit 1
+          fi
+          if ! curl --silent --fail --proto '=https' --max-time 30 \
+            --retry 30 --retry-delay 10 --retry-all-errors \
+            --output "$RUNNER_TEMP/painel.mjs" \
+            "${PAINEL_URL%/}/api/v1/actions/client.mjs"; then
+            echo "::error::O painel não respondeu. Confira o secret PAINEL_URL e se o painel está no ar."
+            exit 1
+          fi
+          node "$RUNNER_TEMP/painel.mjs"
