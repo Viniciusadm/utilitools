@@ -37,6 +37,7 @@ export const toolLoaders: Record<string, () => Promise<ToolModule>> = {
   "remover-acentos": () => import("./strip-diacritics"),
   "sorteador-de-nomes": () => import("./name-draw"),
   "dividir-texto": () => import("./split-text"),
+  "tradutor-binario": () => import("./binary-translator"),
   "validar-cartao-de-credito": () => import("./validate-credit-card"),
   "validar-cnh": () => import("./validate-cnh"),
   "validar-pis": () => import("./validate-pis"),

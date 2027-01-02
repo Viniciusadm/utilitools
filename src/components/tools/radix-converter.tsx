@@ -247,7 +247,7 @@ export default function RadixConverter() {
 
         <ToolFaq toolId="converter-numeros" />
 
-        <RelatedTools ids={["gerar-numeros", "converter-temperaturas"]} />
+        <RelatedTools ids={["tradutor-binario", "gerar-numeros", "converter-temperaturas"]} />
       </div>
     </ToolLayout>
   );

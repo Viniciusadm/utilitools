@@ -190,7 +190,7 @@ export default function Base64Tool() {
       <div className="space-y-8 border-t border-border pt-10">
         {copy.content}
         <ToolFaq toolId="codificar-base64" />
-        <RelatedTools ids={["decodificar-jwt", "codificar-url", "gerador-de-hash", "formatar-json"]} />
+        <RelatedTools ids={["tradutor-binario", "decodificar-jwt", "codificar-url", "gerador-de-hash", "formatar-json"]} />
       </div>
     </ToolLayout>
   );

@@ -21,6 +21,7 @@ import {
   IdCard,
   KeyRound,
   KeySquare,
+  Languages,
   LetterText,
   Link,
   Link2,
@@ -299,6 +300,14 @@ export const NAV_TOOLS: readonly NavTool[] = [
     desc: { pt: "Converta números para extenso", en: "Spell out numbers in words" },
     category: "text",
     icon: SpellCheck,
+  },
+  {
+    id: "tradutor-binario",
+    slugs: { pt: "tradutor-binario", en: "binary-translator" },
+    title: { pt: "Tradutor Binário", en: "Binary Translator" },
+    desc: { pt: "Traduza texto para código binário e vice-versa", en: "Translate text to binary code and back" },
+    category: "text",
+    icon: Languages,
   },
   {
     id: "gerar-lorem",

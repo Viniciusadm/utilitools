@@ -248,7 +248,7 @@ export default function EditText() {
 
         <ToolFaq toolId="editar-texto" />
 
-        <RelatedTools ids={["contador-de-caracteres", "editar-palavras", "dividir-texto", "cortar-texto"]} />
+        <RelatedTools ids={["contador-de-caracteres", "editar-palavras", "dividir-texto", "cortar-texto", "tradutor-binario"]} />
       </div>
     </ToolLayout>
   );

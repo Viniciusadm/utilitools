@@ -153,6 +153,43 @@ export const SEO: Readonly<Record<string, ToolSeo>> = {
       },
     ],
   },
+  "tradutor-binario": {
+    title: "Binary Translator: Binary to Text and Text to Binary",
+    description:
+      "Translate binary code to text and text to binary instantly. Includes the binary alphabet from A to Z and how to write your name in binary. Free, no sign-up.",
+    faq: [
+      {
+        question: "How do I translate binary to text?",
+        answer:
+          "Choose Binary to text and paste the zeros and ones. The text appears instantly, whether the code is separated by spaces or written all together.",
+      },
+      {
+        question: "How do I write my name in binary?",
+        answer:
+          "Type your name in Text to binary and copy the result. Each unaccented letter becomes a group of 8 digits. Anna, for example, is 01000001 01101110 01101110 01100001.",
+      },
+      {
+        question: "What is the letter A in binary?",
+        answer:
+          "Uppercase A is 01000001 (65 in the ASCII table) and lowercase a is 01100001 (97).",
+      },
+      {
+        question: "How do you say “hello” in binary code?",
+        answer:
+          "Hello in binary is 01001000 01100101 01101100 01101100 01101111.",
+      },
+      {
+        question: "Why does each letter have 8 digits?",
+        answer:
+          "Because computers store text in bytes, and each byte has 8 bits. Accented letters and emoji use more than one byte.",
+      },
+      {
+        question: "Is my text sent to a server?",
+        answer:
+          "No. The translation runs in your browser and nothing is sent or stored.",
+      },
+    ],
+  },
   "gerar-lorem": {
     title: "Lorem Ipsum Generator – Placeholder Text Online",
     description:

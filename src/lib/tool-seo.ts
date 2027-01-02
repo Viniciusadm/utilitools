@@ -770,6 +770,43 @@ export const TOOL_SEO: Readonly<Record<string, ToolSeo>> = {
       },
     ],
   },
+  "tradutor-binario": {
+    title: "Tradutor Binário: Texto para Binário e Vice-Versa",
+    description:
+      "Traduza texto para código binário e binário para texto na hora. Veja o alfabeto binário de A a Z e escreva seu nome em binário. Grátis, aceita acentos.",
+    faq: [
+      {
+        question: "Como traduzir código binário para texto?",
+        answer:
+          "Escolha Binário para texto e cole os zeros e uns. O texto aparece na hora, com o código separado por espaços ou todo junto.",
+      },
+      {
+        question: "Como escrever meu nome em binário?",
+        answer:
+          "Digite o nome em Texto para binário e copie o resultado. Cada letra sem acento vira um grupo de 8 dígitos. Ana, por exemplo, é 01000001 01101110 01100001.",
+      },
+      {
+        question: "Como é a letra A em binário?",
+        answer:
+          "A letra A maiúscula é 01000001 (65 na tabela ASCII) e a letra a minúscula é 01100001 (97).",
+      },
+      {
+        question: "Como se escreve “eu te amo” em binário?",
+        answer:
+          "Eu te amo em binário é 01000101 01110101 00100000 01110100 01100101 00100000 01100001 01101101 01101111.",
+      },
+      {
+        question: "Por que cada letra tem 8 dígitos?",
+        answer:
+          "Porque os computadores guardam texto em bytes, e cada byte tem 8 bits. Letras com acento e emojis usam mais de um byte.",
+      },
+      {
+        question: "O texto que eu digito é enviado para algum servidor?",
+        answer:
+          "Não. A tradução é feita no seu navegador e nada é enviado ou armazenado.",
+      },
+    ],
+  },
   "converter-numeros": {
     title: "Conversor Binário, Decimal, Octal e Hexadecimal",
     description:
